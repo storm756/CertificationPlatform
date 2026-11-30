@@ -17,7 +17,8 @@ from .rules import (
     CERTIFICATE_NAME_RULE,
     MIN_AGE,
     age_band,
-    certificate_name_ok,
+    certificate_name_problem,
+    suggested_certificate_name,
 )
 
 _CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f<>]")
@@ -31,10 +32,19 @@ def clean_person_name(value: str) -> str:
 
 
 def clean_certificate_name(value: str) -> str:
-    """A person's name that also passes the certificate rule: English letters only (D37)."""
+    """A person's name the certificate can print as given: English letters (D37) and a capital."""
     value = clean_person_name(value)
-    if not certificate_name_ok(value):
+    problem = certificate_name_problem(value)
+    if problem == "letters":
         raise forms.ValidationError(CERTIFICATE_NAME_RULE)
+    if problem == "capital":
+        raise forms.ValidationError(
+            _(
+                "Start your name with a capital letter, exactly as it should appear on your "
+                "certificate. For example: %(name)s"
+            )
+            % {"name": suggested_certificate_name(value)}
+        )
     return value
 
 
@@ -43,8 +53,8 @@ class RegistrationForm(forms.Form):
         max_length=120,
         label=_("Full name for your certificate"),
         help_text=_(
-            "In English letters. This exact name will be printed on your certificate. "
-            "Check the spelling now."
+            "In English letters, starting with a capital. This exact name will be printed on your "
+            "certificate. Check the spelling and capitals now."
         ),
     )
     email = forms.EmailField(label=_("Email"))

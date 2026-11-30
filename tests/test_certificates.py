@@ -8,6 +8,7 @@ import hashlib
 import io
 import re
 from datetime import timedelta
+from pathlib import Path
 
 import pytest
 from allauth.mfa.models import Authenticator
@@ -657,6 +658,15 @@ def test_the_report_counts_issued_certificates(admin_client, learner, course):
         ("A", False),
         ("-Asha", False),
         ("Ash@ Rao", False),
+        # no capital anywhere: printed exactly as typed, so refused (the 27 Nov "khushi" certificate)
+        ("khushi", False),
+        ("khushi sharma", False),
+        ("élodie", False),
+        # one capitalised word is enough, so lowercase particles and all caps still pass
+        ("Ludwig van Beethoven", True),
+        ("van der Berg", True),
+        ("KHUSHI", True),
+        ("Élodie", True),
     ],
 )
 def test_the_certificate_name_rule(name, ok):
@@ -671,6 +681,42 @@ def test_registration_refuses_a_name_not_in_english_letters():
     form = RegistrationForm({"certificate_name": "आशा राव"})
     form.is_valid()
     assert "English letters" in str(form.errors["certificate_name"])
+
+
+def test_registration_refuses_a_lowercase_name_and_suggests_one_without_changing_it():
+    from apps.accounts.forms import RegistrationForm
+
+    form = RegistrationForm({"certificate_name": "khushi  sharma"})
+    form.is_valid()
+    error = str(form.errors["certificate_name"])
+    assert "capital letter" in error and "Khushi Sharma" in error
+    assert "certificate_name" not in form.cleaned_data  # suggested, never applied
+
+
+def test_a_mentor_cannot_set_a_lowercase_name(batch_mentor_client, learner):
+    before = learner.profile.certificate_name
+    batch_mentor_client.post(
+        reverse("mentor_learner_name", args=[learner.pk]), {"certificate_name": "khushi"}
+    )
+    learner.profile.refresh_from_db()
+    assert learner.profile.certificate_name == before
+
+
+def test_a_lowercase_name_already_stored_is_held_back(batch_mentor_client, learner, course):
+    eligible(learner, course)
+    learner.profile.certificate_name = "khushi"  # registered before the capital rule existed
+    learner.profile.save()
+    with pytest.raises(services.NameNotPrintable):
+        services.issue(learner)
+    batch = learner.enrolment.batch
+    html = batch_mentor_client.get(reverse("mentor_batch", args=[batch.pk])).content.decode()
+    assert "start with a capital letter" in html and not Certificate.objects.exists()
+
+
+def test_the_name_preview_shows_the_case_the_certificate_will_print():
+    css = (Path(__file__).resolve().parents[1] / "static/css/certificate.css").read_text("utf-8")
+    rule = re.search(r"\.print-name\s*\{([^}]*)\}", css).group(1)
+    assert "text-transform" not in rule  # an uppercase preview hid "khushi" from the mentor
 
 
 def test_a_mentor_cannot_set_a_name_in_another_script(batch_mentor_client, learner):

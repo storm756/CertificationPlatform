@@ -12,6 +12,7 @@
 .code-form .field { flex: 1 1 14rem; }
 .code-form .btn { margin-bottom: 1.6rem; }
 .code-form input { text-transform: uppercase; letter-spacing: .12em; }
-.print-name { font-family: var(--font-display); letter-spacing: .02em; text-transform: uppercase; overflow-wrap: anywhere; }
+/* No text-transform: this previews the name as the certificate will print it, case included. */
+.print-name { font-family: var(--font-display); letter-spacing: .02em; overflow-wrap: anywhere; }
 .verify-note { max-width: 36rem; margin-inline: auto; text-align: center; font-size: .92rem; }
 .name-hold { color: var(--terracotta-ink); font-weight: 600; }
