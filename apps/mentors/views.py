@@ -232,7 +232,7 @@ def batch_approve(request, pk):
         messages.warning(
             request,
             _(
-                "%(n)s learner(s) held back: their certificate name is not in English letters. Correct the name on the learner's page, then approve."
+                "%(n)s learner(s) held back: their certificate name must be in English letters and start with a capital letter. Correct the name on the learner's page, then approve."
             )
             % {"n": outcome["held"]},  # fmt: skip
         )

@@ -60,7 +60,24 @@ CERTIFICATE_NAME_RULE = (
 )
 
 
-def certificate_name_ok(name: str) -> bool:
-    """True if the name uses only English letters (D37), so the certificate can print it."""
+def certificate_name_problem(name: str) -> str | None:
+    """Why the certificate cannot print the name as given: "letters" (not English letters, D37),
+    "capital" (no word starts with a capital, so "khushi" would be fixed into the PDF as typed),
+    or None."""
     name = " ".join((name or "").split())
-    return len(name) >= 2 and bool(_CERTIFICATE_NAME.match(name))
+    if len(name) < 2 or not _CERTIFICATE_NAME.match(name):
+        return "letters"
+    # isupper, not an A-Z range, so É, Ø and the other capitals the fonts print count too.
+    if not any(word[:1].isupper() for word in name.split()):
+        return "capital"
+    return None
+
+
+def certificate_name_ok(name: str) -> bool:
+    """True if the certificate can print the name as given (see certificate_name_problem)."""
+    return certificate_name_problem(name) is None
+
+
+def suggested_certificate_name(name: str) -> str:
+    """Each word's first letter capitalised. Only ever offered: it would get D'Souza wrong."""
+    return " ".join(word[:1].upper() + word[1:] for word in (name or "").split())

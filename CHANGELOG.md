@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01: Certificate names must start with a capital
+
+- **The name preview shows the real case.** The mentor's "check the printed name" and the learner's own certificate page styled the name `text-transform: uppercase`, so a name stored as "khushi" was shown as "KHUSHI" and approved. The certificate printed "khushi", and that PDF is fixed. The preview now shows the name exactly as it will print.
+- **A certificate name needs at least one word starting with a capital** (`certificate_name_problem` in `apps/accounts/rules.py`). Registration and the mentor's correct-name form refuse "khushi" and "khushi sharma", and suggest "Khushi Sharma" without applying it. "Ludwig van Beethoven", "van der Berg", "KHUSHI" and "Élodie" still pass: lowercase particles and all-caps are left to the person and the honest preview. Learners who registered a lowercase name earlier are held back at approval with a note, like a name in another script, instead of being printed.
+- Not adopted: requiring a surname (single names are common) and title-casing automatically (it gets D'Souza and van der Berg wrong).
+- The reworded messages are new UI strings, so Hindi, Marathi and Gujarati show them in English until a translator adds them. Prod serves English only.
+- Certificates already issued are unchanged.
+
 ## 2026-12-01: Set checks name the same repeated question every time
 
 - **Check sets and Release walk a set's questions in the order they were added** (`ExamSet.members()` is now ordered by id). When two questions in a set share the same text, the later-added one is the one reported as the repeat. Why: the query had no order, so Postgres returned rows in physical order and the message could name either question, which also made `test_release_rejects_the_same_question_twice_under_different_ids` fail now and then in a full test run.
