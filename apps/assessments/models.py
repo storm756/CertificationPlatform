@@ -266,8 +266,11 @@ class ExamSet(models.Model):
         super().save(*args, **kwargs)
 
     def members(self):
-        """The items that make up the paper (not those held in reserve or rejected)."""
-        return self.items.filter(state=ItemState.MEMBER)
+        """The items that make up the paper (not those held in reserve or rejected), in the order
+        they were added. Ordered explicitly: Postgres otherwise returns rows in whatever physical
+        order they happen to sit in, and the release checks report a repeated question as "the
+        later one", so they need a stable order to name the same question every time."""
+        return self.items.filter(state=ItemState.MEMBER).order_by("pk")
 
 
 class ItemState(models.TextChoices):

@@ -8,6 +8,11 @@
 - The reworded messages are new UI strings, so Hindi, Marathi and Gujarati show them in English until a translator adds them. Prod serves English only.
 - Certificates already issued are unchanged.
 
+## 2026-12-01: Set checks name the same repeated question every time
+
+- **Check sets and Release walk a set's questions in the order they were added** (`ExamSet.members()` is now ordered by id). When two questions in a set share the same text, the later-added one is the one reported as the repeat. Why: the query had no order, so Postgres returned rows in physical order and the message could name either question, which also made `test_release_rejects_the_same_question_twice_under_different_ids` fail now and then in a full test run.
+- A question already in two other sets is now always reported against the earliest set code, for the same reason.
+
 ## 2026-11-27: Certificates are ready to issue
 
 - **`CERTIFICATE_DESIGN_FINAL` is on.** Mentors and admins no longer see "Not ready for real certificates yet" before approving. Why: the warning named two things, and neither stands any more — the final artwork has landed, and the CCFR emblem it also named is gone rather than pending, since the new page 1 carries the two partner logos and has no emblem slot. The signature images are on the servers, so that half of the guard already passed.

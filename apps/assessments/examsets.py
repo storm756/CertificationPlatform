@@ -109,6 +109,7 @@ def release_errors(exam_set: ExamSet) -> list[str]:
     elsewhere = dict(
         ExamSetItem.objects.filter(question__in=[i.question_id for i in items], state="member")
         .exclude(exam_set=exam_set)
+        .order_by("-exam_set__code")  # dict() keeps the last one: name the earliest set, every time
         .values_list("question__stable_id", "exam_set__code")
     )
     seen_here = {}
