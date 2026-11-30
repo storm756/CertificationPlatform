@@ -470,8 +470,9 @@ def test_pretest_flags_of_a_released_set_cannot_be_edited_in_the_admin(world, ad
     assert not inline.has_change_permission(request) and not inline.has_add_permission(request)
 
 
+@pytest.mark.parametrize("original_stored_last", [False, True], ids=["as-added", "rows-moved"])
 def test_release_rejects_the_same_question_twice_under_different_ids(
-    make_question, blueprint_2x3, admin_user
+    make_question, blueprint_2x3, admin_user, original_stored_last
 ):
     from apps.questions import services as qservices
 
@@ -489,6 +490,13 @@ def test_release_rejects_the_same_question_twice_under_different_ids(
             final_questions(make_question, m2, 3, 721),
         ],
     )
+    if original_stored_last:
+        # Changing an indexed column is never an in-place (HOT) update, so the original's row gets
+        # a new physical slot after the twin's, and an unordered query would return the twin
+        # first. Earlier tests' rolled-back rows can leave the table like this in a full run.
+        parked = ExamSet.objects.create(code="PARK", name="Parking")
+        ExamSetItem.objects.filter(question=original).update(exam_set=parked)
+        ExamSetItem.objects.filter(exam_set=parked).update(exam_set=exam_set)
     errors = examsets.release_errors(exam_set)
     assert any("M1-FZ98 repeats" in e and "in this set" in e for e in errors)
     assert examsets.release(exam_set, admin_user) == errors
