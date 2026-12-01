@@ -30,6 +30,8 @@ media/
 *.egg-info/
 .coverage
 htmlcov/
+# fontconfig's cache: the PDF renderer writes it to $HOME, which is the repo (/app) in dev containers
+.fontconfig/
 
 # os / editor
 .DS_Store
