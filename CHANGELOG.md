@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-01: Housekeeping
+
+- **D36 and D37 in `docs/decisions.md` now describe the live certificate.** D36 still said one page with the grade only, the 13 Nov wording, the old titles and a pending emblem; it now records both pages, the final artwork's wording, the certificate-only programme title, marks out of 100, the fixed 60 notional hours, the designer's fonts and colours, what was not reproduced, and what the amendments replaced. D37 records the capital-letter rule from #35.
+- **`pypdfium2` 4.30.1 → 5.15.2** (dev only, `certificate_sample --out *.png`). 4.30.1 was yanked from PyPI. The calls we use are unchanged in 5.x; the landing sample renders identically, and 4.30.1's "library is destroyed" warnings are gone.
+- **`.fontconfig/` is ignored and the stray copy removed.** It is fontconfig's cache, written to `$HOME`, which is the repo (`/app`) in dev containers.
+
 ## 2026-12-01: Certificate names must start with a capital
 
 - **The name preview shows the real case.** The mentor's "check the printed name" and the learner's own certificate page styled the name `text-transform: uppercase`, so a name stored as "khushi" was shown as "KHUSHI" and approved. The certificate printed "khushi", and that PDF is fixed. The preview now shows the name exactly as it will print.
