@@ -62,7 +62,7 @@
               {% else %}
                 <span>{% icon "book" "sm" %}{{ c.topics }} {% translate "topics" %}</span>
                 {% if c.module.hours %}<span>{% icon "clock" "sm" %}≈ {{ c.module.hours|floatformat:"-1" }} h</span>{% endif %}
-                {% if c.counts.mcq %}<span>{% icon "square-check" "sm" %}{{ c.counts.mcq }} MCQs</span>{% endif %}
+                {% if c.counts.mcq %}<span>{% icon "square-check" "sm" %}{% blocktranslate with n=c.counts.mcq %}{{ n }} MCQs{% endblocktranslate %}</span>{% endif %}
                 {% if c.counts.interactive %}<span>{% icon "layers" "sm" %}{{ c.counts.interactive }} {% translate "challenges" %}</span>{% endif %}
               {% endif %}
             </div>

@@ -10,7 +10,7 @@
     <p class="lede">{% translate "You can see your own batches only. Every action here is logged." %}</p>
     <p class="band-meta">
       {% if accepting_now %}{% include "components/badge.html" with text=_("Registration open") colour="teal" icon="unlock" %}{% else %}{% include "components/badge.html" with text=_("Registration closed") colour="terracotta" icon="lock" %}{% endif %}
-      <span>{{ seats }} / {{ batch.seat_limit }} seats used</span>
+      <span>{% blocktranslate with used=seats limit=batch.seat_limit %}{{ used }} / {{ limit }} seats used{% endblocktranslate %}</span>
     </p>
   </div></section>
   <p><a class="link" href="{% url 'mentor_home' %}">{% icon "arrow-left" "sm" %} {% translate "My batches" %}</a></p>
@@ -30,13 +30,13 @@
       {% include "components/field.html" with field=form.opens_at label_extra="" %}
       {% include "components/field.html" with field=form.closes_at %}
       {% include "components/field.html" with field=form.seat_limit %}
-      <p class="help">Learners can register only while this is on, inside the window, and while seats are left.</p>
+      <p class="help">{% translate "Learners can register only while this is on, inside the window, and while seats are left." %}</p>
       <div><button class="btn btn-primary" type="submit">{% translate "Save" %}</button></div>
     </form>
   </section>
 
   <section class="stack">
-    <h2>New sign-ups (last 7 days)</h2>
+    <h2>{% translate "New sign-ups (last 7 days)" %}</h2>
     {% if new_signups %}
       <ul class="result-list">
         {% for e in new_signups %}
@@ -47,7 +47,7 @@
         {% endfor %}
       </ul>
     {% else %}
-      <p>No new sign-ups.</p>
+      <p>{% translate "No new sign-ups." %}</p>
     {% endif %}
   </section>
 
@@ -116,7 +116,7 @@
               {% for c in r.cells %}<td class="heat{% if c.fail %} heat--fail{% elif c.parts and c.value >= 75 %} heat--strong{% elif c.parts %} heat--ok{% endif %}">{% if c.parts %}{{ c.value }}{% if c.fail %} <span class="sr-only">{% translate "below 50" %}</span>{% endif %}{% else %}—{% endif %}</td>{% endfor %}
               <td>{% if r.final is not None %}{{ r.final }}{% else %}—{% endif %}</td>
               <td><strong>{{ r.overall }}</strong></td>
-              <td><span class="chip{% if r.status == 'active' %} chip--ok{% endif %}">{{ r.status }}</span></td>
+              <td><span class="chip{% if r.status == 'active' %} chip--ok{% endif %}">{{ r.status_text }}</span></td>
             </tr>
           {% endfor %}
         </tbody>

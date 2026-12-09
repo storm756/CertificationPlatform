@@ -4,13 +4,16 @@
     draft    + source_hash matches, in learning units    -> the translation, tagged "draft"
     anything else (stale, missing, draft in assessments) -> English
 
-Assessments call `translate_question_body(..., allow_draft=False)` only, so a draft can never show
-there. A translated body is a *copy* of the stored body in which only the string leaves listed in
-keys.QUESTION_TEXT are replaced: ids, keys, answers and flags stay exactly as stored, and scoring
-always uses the stored QuestionVersion body, never a translated copy.
+Assessments never show a draft (D24), except on staging where TRANSLATION_DRAFTS_IN_ASSESSMENTS
+lets reviewers check them live on the real pages. A translated body is a *copy* of the stored
+body in which only the string leaves listed in keys.QUESTION_TEXT are replaced: ids, keys,
+answers and flags stay exactly as stored, and scoring always uses the stored QuestionVersion body,
+never a translated copy.
 """
 
 from dataclasses import dataclass, field
+
+from django.conf import settings
 
 from . import keys
 from .models import TRANSLATED_LANGUAGES, Translation, TranslationStatus
@@ -52,6 +55,11 @@ class Lookup:
         return row.text
 
 
+def assessment_drafts() -> bool:
+    """Drafts in assessments: off everywhere except staging, where reviewers check them live."""
+    return bool(getattr(settings, "TRANSLATION_DRAFTS_IN_ASSESSMENTS", False))
+
+
 def t(key: str, english: str, lang: str, *, allow_draft: bool = False) -> str:
     """One string. For pages with many strings, use Lookup.load once."""
     return Lookup.load(lang, [key], allow_draft=allow_draft).get(key, english)
@@ -72,7 +80,7 @@ def translate_question_body(stable_id: str, fmt: str, body: dict, lang: str) -> 
     if lang not in TRANSLATED_LANGUAGES:
         return body
     pairs = keys.question_texts(stable_id, fmt, body)
-    lookup = Lookup.load(lang, [k for k, _ in pairs], allow_draft=False)
+    lookup = Lookup.load(lang, [k for k, _ in pairs], allow_draft=assessment_drafts())
     if not lookup.rows:
         return body
     copy = keys.deep_copy(body)
@@ -82,7 +90,7 @@ def translate_question_body(stable_id: str, fmt: str, body: dict, lang: str) -> 
 
 def question_hint(stable_id: str, english: str, lang: str) -> str:
     """The hint in `lang` if a reviewed translation exists (hints are assessment text, D24)."""
-    return t(f"q:{stable_id}:hint", english, lang, allow_draft=False)
+    return t(f"q:{stable_id}:hint", english, lang, allow_draft=assessment_drafts())
 
 
 def translate_blocks(prefix: str, blocks: list[dict], lookup: Lookup) -> list[dict]:
@@ -144,4 +152,4 @@ def module_keys(module) -> list[str]:
 
 def note(name: str, lang: str) -> str:
     """A fixed note (keys.NOTES) in `lang`: reviewed wording only, else English (D7)."""
-    return t(f"note:{name}", keys.NOTES[name], lang, allow_draft=False)
+    return t(f"note:{name}", keys.NOTES[name], lang, allow_draft=assessment_drafts())

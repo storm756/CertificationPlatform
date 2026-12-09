@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ccfr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-14 23:04+0530\n"
+"POT-Creation-Date: 2026-12-10 02:56+0530\n"
 "PO-Revision-Date: 2026-11-13 21:00+0530\n"
 "Language-Team: CCFR translators (drafts pending review)\n"
 "Language: gu\n"
@@ -13,102 +13,114 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 # draft: needs review
-#: apps/accounts/adapter.py:31
+#: apps/accounts/adapter.py:38
 msgid "Too many wrong passwords. Please wait 5 minutes and try again, or reset your password."
 msgstr ""
 "ઘણી વાર ખોટો પાસવર્ડ નાખવામાં આવ્યો. કૃપા કરીને 5 મિનિટ રાહ જોઈને ફરી પ્રયાસ કરો, અથવા તમારો "
 "પાસવર્ડ રીસેટ કરો."
 
 # draft: needs review
-#: apps/accounts/forms.py:28
+#: apps/accounts/forms.py:30
 msgid "Please enter a valid name."
 msgstr "કૃપા કરીને માન્ય નામ લખો."
 
 # draft: needs review
 #: apps/accounts/forms.py:43
+#, python-format
+msgid ""
+"Start your name with a capital letter, exactly as it should appear on your certificate. For "
+"example: %(name)s"
+msgstr ""
+"તમારું નામ કૅપિટલ અક્ષરથી શરૂ કરો, બરાબર જેમ તે તમારા પ્રમાણપત્ર પર દેખાવું જોઈએ. ઉદાહરણ: %(name)s"
+
+# draft: needs review
+#: apps/accounts/forms.py:54
 msgid "Full name for your certificate"
 msgstr "પ્રમાણપત્ર માટે તમારું પૂરું નામ"
 
 # draft: needs review
-#: apps/accounts/forms.py:45
+#: apps/accounts/forms.py:56
 msgid ""
-"In English letters. This exact name will be printed on your certificate. Check the spelling now."
-msgstr "અંગ્રેજી અક્ષરોમાં. આ જ નામ તમારા પ્રમાણપત્ર પર છપાશે. હમણાં જ જોડણી તપાસો."
+"In English letters, starting with a capital. This exact name will be printed on your certificate. "
+"Check the spelling and capitals now."
+msgstr ""
+"અંગ્રેજી અક્ષરોમાં, કૅપિટલ અક્ષરથી શરૂ કરીને. આ જ નામ તમારા પ્રમાણપત્ર પર છપાશે. સ્પેલિંગ અને "
+"કૅપિટલ અક્ષરો અત્યારે જ તપાસો."
 
 # draft: needs review
-#: apps/accounts/forms.py:49
+#: apps/accounts/forms.py:60
 msgid "Email"
 msgstr "ઈમેલ"
 
 # draft: needs review
-#: apps/accounts/forms.py:50
+#: apps/accounts/forms.py:61
 msgid "Password"
 msgstr "પાસવર્ડ"
 
 # draft: needs review
-#: apps/accounts/forms.py:51 templates/components/header.html:55
+#: apps/accounts/forms.py:62 templates/components/header.html:57
 msgid "Language"
 msgstr "ભાષા"
 
 # draft: needs review
-#: apps/accounts/forms.py:53
+#: apps/accounts/forms.py:64
 msgid "Date of birth"
 msgstr "જન્મ તારીખ"
 
 # draft: needs review
-#: apps/accounts/forms.py:58 templates/staff/report.html:9
+#: apps/accounts/forms.py:69 templates/staff/report.html:10
 msgid "Batch"
 msgstr "બૅચ"
 
 # draft: needs review
-#: apps/accounts/forms.py:60
+#: apps/accounts/forms.py:71
 msgid "Guardian's full name"
 msgstr "વાલીનું પૂરું નામ"
 
 # draft: needs review
-#: apps/accounts/forms.py:61
+#: apps/accounts/forms.py:72
 msgid "Guardian's email"
 msgstr "વાલીનો ઈમેલ"
 
 # draft: needs review
-#: apps/accounts/forms.py:63
+#: apps/accounts/forms.py:74
 msgid "I have read and accept the privacy notice."
 msgstr "મેં ગોપનીયતા સૂચના વાંચી છે અને સ્વીકારું છું."
 
 # draft: needs review
-#: apps/accounts/forms.py:77
+#: apps/accounts/forms.py:97
 #, python-format
 msgid "%(batch)s (closed)"
 msgstr "%(batch)s (બંધ)"
 
 # draft: needs review
-#: apps/accounts/forms.py:91
+#: apps/accounts/forms.py:111
 msgid "Please check the date of birth."
 msgstr "કૃપા કરીને જન્મ તારીખ તપાસો."
 
 # draft: needs review
-#: apps/accounts/forms.py:94
+#: apps/accounts/forms.py:114
 #, python-format
 msgid "You must be %(age)s or older to join."
 msgstr "જોડાવા માટે તમારી ઉંમર ઓછામાં ઓછી %(age)s વર્ષ હોવી જોઈએ."
 
 # draft: needs review
-#: apps/accounts/forms.py:109
+#: apps/accounts/forms.py:129
 msgid "A guardian is needed if you are 16 or 17."
 msgstr "જો તમારી ઉંમર 16 કે 17 હોય, તો વાલીની જરૂર છે."
 
 # draft: needs review
-#: apps/accounts/forms.py:112
+#: apps/accounts/forms.py:132
 msgid "Your guardian needs their own email address."
 msgstr "તમારા વાલીનું પોતાનું અલગ ઈમેલ સરનામું હોવું જોઈએ."
 
 # draft: needs review
-#: apps/accounts/forms.py:117
+#: apps/accounts/forms.py:137
 msgid "Your full name"
 msgstr "તમારું પૂરું નામ"
 
 # draft: needs review
-#: apps/accounts/forms.py:120
+#: apps/accounts/forms.py:140
 msgid ""
 "I declare that I am the parent or legal guardian of this learner and I consent to the collection "
 "and use of their data as described above."
@@ -117,39 +129,50 @@ msgstr ""
 "ડેટાના સંગ્રહ અને ઉપયોગ માટે સંમતિ આપું છું."
 
 # draft: needs review
-#: apps/accounts/middleware.py:76
+#: apps/accounts/middleware.py:78
 msgid "Your email can't be changed for 7 days after a password reset by your mentor."
 msgstr "મેન્ટર દ્વારા પાસવર્ડ રીસેટ કર્યા પછી 7 દિવસ સુધી તમારો ઈમેલ બદલી શકાશે નહીં."
 
 # draft: needs review
-#: apps/accounts/views.py:118
+#: apps/accounts/views.py:57
+msgid "Sorry, this batch is not accepting registrations."
+msgstr "માફ કરશો, આ બૅચ હાલમાં નોંધણી સ્વીકારતી નથી."
+
+# draft: needs review
+#: apps/accounts/views.py:60
+msgid "We are very busy today. Please try again tomorrow."
+msgstr "આજે અમારે ત્યાં ખૂબ ભીડ છે. કૃપા કરીને આવતીકાલે ફરી પ્રયાસ કરો."
+
+# draft: needs review
+#: apps/accounts/views.py:124
 msgid "We have emailed your guardian again."
 msgstr "અમે તમારા વાલીને ફરીથી ઈમેલ મોકલ્યો છે."
 
 # draft: needs review
-#: apps/accounts/views.py:120
+#: apps/accounts/views.py:126
 msgid "We could not send the email right now. Please try again later."
 msgstr "હમણાં ઈમેલ મોકલી શકાયો નથી. કૃપા કરીને પછીથી ફરી પ્રયાસ કરો."
 
 # draft: needs review
-#: apps/accounts/views.py:169
+#: apps/accounts/views.py:179
 msgid "Your password is changed. Please sign in."
 msgstr "તમારો પાસવર્ડ બદલાઈ ગયો છે. કૃપા કરીને સાઇન ઇન કરો."
 
 # draft: needs review
-#: apps/assessments/examsets.py:245
+#: apps/assessments/examsets.py:246
 msgid "Your batch has not been given a final exam set yet."
 msgstr "તમારી બેચને હજુ અંતિમ પરીક્ષાનો સેટ આપવામાં આવ્યો નથી."
 
 # draft: needs review
-#: apps/assessments/examsets.py:247 apps/assessments/examsets.py:262
+#: apps/assessments/examsets.py:248 apps/assessments/examsets.py:263
 msgid "Your batch's final exam set is not ready yet."
 msgstr "તમારી બેચનો અંતિમ પરીક્ષા સેટ હજુ તૈયાર નથી."
 
 # draft: needs review
 #: apps/assessments/models.py:63 apps/questions/models.py:27
 #: templates/assessments/programme_intro.html:3 templates/assessments/programme_intro.html:7
-#: templates/landing.html:145 templates/learn/catalogue.html:30 templates/progress/dashboard.html:64
+#: templates/certificates/mine.html:38 templates/landing.html:145 templates/learn/catalogue.html:30
+#: templates/progress/dashboard.html:64
 msgid "Final exam"
 msgstr "અંતિમ પરીક્ષા"
 
@@ -181,7 +204,7 @@ msgid "The pre-test is not available yet."
 msgstr "પ્રી-ટેસ્ટ હજુ ઉપલબ્ધ નથી."
 
 # draft: needs review
-#: apps/assessments/programme.py:119 apps/results/policy.py:366
+#: apps/assessments/programme.py:119 apps/results/policy.py:374
 #, python-format
 msgid "Module %(number)s, %(part)s: submit it once with every question answered."
 msgstr "મોડ્યુલ %(number)s, %(part)s: બધા પ્રશ્નોના જવાબ આપીને તેને એક વાર સબમિટ કરો."
@@ -506,7 +529,6 @@ msgstr "આચાર્ય, SAKEC"
 
 # draft: needs review
 #: apps/core/people.py:19
-#| msgid "Head, Department of Cyber Security, SAKEC"
 msgid "Professor, Lead Instructor"
 msgstr "પ્રોફેસર, મુખ્ય પ્રશિક્ષક"
 
@@ -514,6 +536,48 @@ msgstr "પ્રોફેસર, મુખ્ય પ્રશિક્ષક"
 #: apps/core/people.py:21
 msgid "Founder, CyberPeace Foundation"
 msgstr "સ્થાપક, સાયબરપીસ ફાઉન્ડેશન"
+
+# draft: needs review
+#: apps/mentors/dashboard.py:59
+msgid "certificate issued"
+msgstr "પ્રમાણપત્ર આપ્યું"
+
+# draft: needs review
+#: apps/mentors/dashboard.py:60 templates/mentors/batch_detail.html:45
+msgid "email not verified"
+msgstr "ઈમેલ ચકાસાયો નથી"
+
+# draft: needs review
+#: apps/mentors/dashboard.py:61 apps/mentors/dashboard.py:64 templates/mentors/batch_detail.html:46
+msgid "waiting for guardian"
+msgstr "વાલીની રાહ"
+
+# draft: needs review
+#: apps/mentors/dashboard.py:62
+msgid "eligible"
+msgstr "પાત્ર"
+
+# draft: needs review
+#: apps/mentors/dashboard.py:63
+msgid "active"
+msgstr "સક્રિય"
+
+# draft: needs review
+#: apps/mentors/dashboard.py:65
+msgid "disabled"
+msgstr "બંધ કરેલ"
+
+# draft: needs review
+#: apps/mentors/dashboard.py:103
+#, python-format
+msgid "no activity for %(n)s+ days"
+msgstr "%(n)s+ દિવસથી કોઈ પ્રવૃત્તિ નથી"
+
+# draft: needs review
+#: apps/mentors/dashboard.py:108
+#, python-format
+msgid "Module %(n)s, %(part)s: below 50%% after %(tries)s attempts"
+msgstr "મોડ્યુલ %(n)s, %(part)s: %(tries)s પ્રયાસ પછી પણ 50%% થી ઓછું"
 
 # draft: needs review
 #: apps/mentors/forms.py:21
@@ -541,7 +605,7 @@ msgid "Pick a batch."
 msgstr "એક બેચ પસંદ કરો."
 
 # draft: needs review
-#: apps/mentors/forms.py:76
+#: apps/mentors/forms.py:76 templates/mentors/learner.html:12
 msgid "Certificate name"
 msgstr "પ્રમાણપત્ર પરનું નામ"
 
@@ -581,11 +645,11 @@ msgstr "%(n)s પ્રમાણપત્ર જારી કરવામાં 
 #: apps/mentors/views.py:235
 #, python-format
 msgid ""
-"%(n)s learner(s) held back: their certificate name is not in English letters. Correct the name on "
-"the learner's page, then approve."
+"%(n)s learner(s) held back: their certificate name must be in English letters and start with a "
+"capital letter. Correct the name on the learner's page, then approve."
 msgstr ""
-"%(n)s શીખનારને રોકવામાં આવ્યા: તેમનું પ્રમાણપત્ર નામ અંગ્રેજી અક્ષરોમાં નથી. શીખનારના પેજ પર નામ "
-"સુધારો, પછી મંજૂર કરો."
+"%(n)s શીખનારાઓ રોકાયા: તેમના પ્રમાણપત્ર પરનું નામ અંગ્રેજી અક્ષરોમાં અને કૅપિટલ અક્ષરથી શરૂ થતું "
+"હોવું જોઈએ. શીખનારના પેજ પર નામ સુધારો, પછી મંજૂર કરો."
 
 # draft: needs review
 #: apps/mentors/views.py:243
@@ -709,7 +773,7 @@ msgid "All cards are answered. Use Previous to change one."
 msgstr "બધાં કાર્ડના જવાબ અપાઈ ગયા છે. કોઈ બદલવા 'પાછલું' વાપરો."
 
 # draft: needs review
-#: apps/questions/engine_labels.py:33 templates/assessments/_question_panel.html:39
+#: apps/questions/engine_labels.py:33 templates/assessments/_question_panel.html:40
 #: templates/learn/unit.html:24
 msgid "Previous"
 msgstr "પાછલું"
@@ -840,49 +904,49 @@ msgid "Retired"
 msgstr "નિવૃત્ત"
 
 # draft: needs review
-#: apps/results/policy.py:348
+#: apps/results/policy.py:356
 msgid "Your certificate was revoked. Contact the programme team if you have questions."
 msgstr "તમારું પ્રમાણપત્ર રદ કરવામાં આવ્યું છે. કોઈ પ્રશ્ન હોય તો કાર્યક્રમ ટીમનો સંપર્ક કરો."
 
 # draft: needs review
-#: apps/results/policy.py:352
+#: apps/results/policy.py:360
 msgid "Course setup is incomplete, so the final stays locked."
 msgstr "કોર્સની તૈયારી અધૂરી છે, તેથી અંતિમ પરીક્ષા બંધ રહેશે."
 
 # draft: needs review
-#: apps/results/policy.py:357
+#: apps/results/policy.py:365
 msgid "Verify your email address."
 msgstr "તમારું ઈમેલ સરનામું ચકાસો."
 
 # draft: needs review
-#: apps/results/policy.py:359
+#: apps/results/policy.py:367
 msgid "Your account is waiting for your guardian's consent."
 msgstr "તમારું ખાતું તમારા વાલીની સંમતિની રાહ જોઈ રહ્યું છે."
 
 # draft: needs review
-#: apps/results/policy.py:361
+#: apps/results/policy.py:369
 msgid "Take the short pre-test. The final stays locked until it is done."
 msgstr "ટૂંકી પ્રી-ટેસ્ટ આપો. તે પૂરી ન થાય ત્યાં સુધી અંતિમ પરીક્ષા બંધ રહેશે."
 
 # draft: needs review
-#: apps/results/policy.py:372
+#: apps/results/policy.py:380
 #, python-format
 msgid "your best %(part)s is %(score)s%%"
 msgstr "તમારો શ્રેષ્ઠ %(part)s %(score)s%% છે"
 
 # draft: needs review
-#: apps/results/policy.py:376
+#: apps/results/policy.py:384
 #, python-format
 msgid "Module %(number)s is at %(score)s%%."
 msgstr "મોડ્યુલ %(number)s હાલ %(score)s%% પર છે."
 
 # draft: needs review
-#: apps/results/policy.py:381
+#: apps/results/policy.py:389
 msgid "Take the final exam."
 msgstr "અંતિમ પરીક્ષા આપો."
 
 # draft: needs review
-#: apps/results/policy.py:382
+#: apps/results/policy.py:390
 #, python-format
 msgid "Your best final is %(best)s%%. You need %(need)s%%."
 msgstr "અંતિમ પરીક્ષામાં તમારો શ્રેષ્ઠ %(best)s%% છે. તમને %(need)s%% જોઈએ."
@@ -900,7 +964,7 @@ msgid "Final"
 msgstr "અંતિમ"
 
 # draft: needs review
-#: apps/results/views.py:36 templates/certificates/mine.html:7 templates/components/header.html:46
+#: apps/results/views.py:36 templates/certificates/mine.html:7 templates/components/header.html:47
 #: templates/progress/dashboard.html:91
 msgid "Certificate"
 msgstr "પ્રમાણપત્ર"
@@ -964,17 +1028,23 @@ msgid "The question must be an object."
 msgstr "પ્રશ્ન ઓબ્જેક્ટ હોવો જોઈએ."
 
 # draft: needs review
-#: apps/staff/views.py:205
+#: apps/staff/views.py:207
 msgid "Saved as a new version."
 msgstr "નવી આવૃત્તિ તરીકે સાચવ્યું."
 
 # draft: needs review
-#: apps/staff/views.py:246
+#: apps/staff/views.py:245
+#, python-format
+msgid "Cannot publish: %(reason)s"
+msgstr "પ્રકાશિત થઈ શક્યું નહીં: %(reason)s"
+
+# draft: needs review
+#: apps/staff/views.py:248
 msgid "The question is live."
 msgstr "પ્રશ્ન લાઇવ છે."
 
 # draft: needs review
-#: apps/staff/views.py:306
+#: apps/staff/views.py:308
 msgid ""
 "The impact changed since you previewed it (or it was not previewed). Nothing was saved. Check the "
 "new preview and confirm again."
@@ -983,13 +1053,18 @@ msgstr ""
 "પૂર્વાવલોકન જુઓ અને ફરી પુષ્ટિ કરો."
 
 # draft: needs review
-#: apps/staff/views.py:383
+#: apps/staff/views.py:385
 msgid "The real effect differed from the preview, so nothing was saved. Preview again."
 msgstr "વાસ્તવિક અસર પૂર્વાવલોકનથી અલગ હતી, તેથી કંઈ સાચવ્યું નથી. ફરી પૂર્વાવલોકન કરો."
 
 # draft: needs review
+#: apps/staff/views.py:520
+#, python-format
+msgid "Attempt limits saved (%(n)s changed)."
+msgstr "પ્રયાસ મર્યાદાઓ સાચવી (%(n)s બદલાઈ)."
+
+# draft: needs review
 #: templates/403.html:3 templates/403.html:7
-#| msgid "We can't find that page"
 msgid "You can't open this page"
 msgstr "તમે આ પેજ ખોલી શકતા નથી"
 
@@ -1068,8 +1143,8 @@ msgstr ""
 
 # draft: needs review
 #: templates/account/login.html:3 templates/account/login.html:34
-#: templates/assessments/attempt.html:26 templates/components/header.html:70
-#: templates/landing.html:30 templates/landing.html:304 templates/registration/register.html:23
+#: templates/assessments/attempt.html:26 templates/components/header.html:73
+#: templates/landing.html:30 templates/landing.html:308 templates/registration/register.html:23
 msgid "Sign in"
 msgstr "સાઇન ઇન કરો"
 
@@ -1190,6 +1265,16 @@ msgid "Waiting for your guardian"
 msgstr "તમારા વાલીની રાહ"
 
 # draft: needs review
+#: templates/accounts/waiting_for_guardian.html:8
+#, python-format
+msgid ""
+"Because you are under 18, your guardian must agree before you can start. We emailed them at "
+"<strong>%(email)s</strong>."
+msgstr ""
+"તમારી ઉંમર 18 થી ઓછી હોવાથી, શરૂ કરતાં પહેલાં તમારા વાલીની સંમતિ જરૂરી છે. અમે તેમને "
+"<strong>%(email)s</strong> પર ઈમેલ મોકલ્યો છે."
+
+# draft: needs review
 #: templates/accounts/waiting_for_guardian.html:10
 msgid "Send the email again"
 msgstr "ઈમેલ ફરી મોકલો"
@@ -1205,7 +1290,7 @@ msgid "Back to site"
 msgstr "સાઇટ પર પાછા"
 
 # draft: needs review
-#: templates/assessments/_palette.html:8 templates/assessments/_question_panel.html:41
+#: templates/assessments/_palette.html:8 templates/assessments/_question_panel.html:42
 msgid "Review and submit"
 msgstr "તપાસો અને સબમિટ કરો"
 
@@ -1248,31 +1333,36 @@ msgid "Multiple choice"
 msgstr "બહુવિકલ્પ"
 
 # draft: needs review
-#: templates/assessments/_question_panel.html:20
+#: templates/assessments/_question_panel.html:21
 msgid "This kind of question needs JavaScript. Please turn it on, or ask your mentor for help."
 msgstr ""
 "આ પ્રકારના પ્રશ્ન માટે JavaScript જરૂરી છે. કૃપા કરીને તે ચાલુ કરો અથવા તમારા મેન્ટરની મદદ લો."
 
 # draft: needs review
-#: templates/assessments/_question_panel.html:23
+#: templates/assessments/_question_panel.html:24
 msgid "Choose one answer."
 msgstr "એક જવાબ પસંદ કરો."
 
 # draft: needs review
-#: templates/assessments/_question_panel.html:35
+#: templates/assessments/_question_panel.html:36
 msgid "Mark for review"
 msgstr "સમીક્ષા માટે ચિહ્નિત કરો"
 
 # draft: needs review
-#: templates/assessments/_question_panel.html:36
+#: templates/assessments/_question_panel.html:37
 msgid "Save answer"
 msgstr "જવાબ સાચવો"
 
 # draft: needs review
-#: templates/assessments/_question_panel.html:40 templates/learn/unit.html:25
+#: templates/assessments/_question_panel.html:41 templates/learn/unit.html:25
 #: templates/progress/dashboard.html:18
 msgid "Next"
 msgstr "આગળ"
+
+# draft: needs review
+#: templates/assessments/_scene.html:5
+msgid "Scenario"
+msgstr "પરિસ્થિતિ"
 
 # draft: needs review
 #: templates/assessments/attempt.html:14 templates/assessments/intro.html:6
@@ -1480,7 +1570,7 @@ msgid "There are no questions to show yet."
 msgstr "બતાવવા માટે હજુ કોઈ પ્રશ્ન નથી."
 
 # draft: needs review
-#: templates/assessments/preview.html:34
+#: templates/assessments/preview.html:35
 msgid "Back to modules"
 msgstr "મોડ્યુલ પર પાછા"
 
@@ -1772,7 +1862,7 @@ msgid "Not answered"
 msgstr "જવાબ નથી આપ્યો"
 
 # draft: needs review
-#: templates/assessments/result.html:46 templates/staff/question_preview.html:19
+#: templates/assessments/result.html:46 templates/staff/question_preview.html:20
 msgid "Hint"
 msgstr "સંકેત"
 
@@ -1823,7 +1913,7 @@ msgid "marked for review"
 msgstr "સમીક્ષા માટે ચિહ્નિત"
 
 # draft: needs review
-#: templates/assessments/review.html:21 templates/components/header.html:59
+#: templates/assessments/review.html:21 templates/components/header.html:61
 msgid "Change"
 msgstr "બદલો"
 
@@ -1878,6 +1968,11 @@ msgid "Skip to main content"
 msgstr "મુખ્ય સામગ્રી પર જાઓ"
 
 # draft: needs review
+#: templates/base.html:31
+msgid "Review copy: translations on this site are drafts until a native speaker approves them."
+msgstr "સમીક્ષા નકલ: માતૃભાષી મંજૂર ન કરે ત્યાં સુધી આ સાઇટના અનુવાદો ડ્રાફ્ટ છે."
+
+# draft: needs review
 #: templates/certificates/mine.html:3
 msgid "My certificate"
 msgstr "મારું પ્રમાણપત્ર"
@@ -1898,7 +1993,7 @@ msgid "Certificate revoked"
 msgstr "પ્રમાણપત્ર રદ"
 
 # draft: needs review
-#: templates/certificates/mine.html:8 templates/landing.html:225
+#: templates/certificates/mine.html:8 templates/landing.html:229
 msgid "Your certificate"
 msgstr "તમારું પ્રમાણપત્ર"
 
@@ -1956,7 +2051,7 @@ msgstr "પ્રમાણપત્ર નં."
 #: templates/certificates/mine.html:19 templates/certificates/verify.html:24
 #: templates/certificates/verify.html:29 templates/certificates/verify.html:33
 #: templates/certificates/verify.html:41 templates/mentors/batch_detail.html:90
-#: templates/staff/report.html:9
+#: templates/staff/report.html:10
 msgid "Issued"
 msgstr "જારી"
 
@@ -1976,12 +2071,42 @@ msgid "Open the public verification page"
 msgstr "જાહેર ચકાસણી પેજ ખોલો"
 
 # draft: needs review
-#: templates/certificates/mine.html:31
+#: templates/certificates/mine.html:32
+msgid "Your marks"
+msgstr "તમારા ગુણ"
+
+# draft: needs review
+#: templates/certificates/mine.html:34
+msgid "Maximum marks"
+msgstr "મહત્તમ ગુણ"
+
+# draft: needs review
+#: templates/certificates/mine.html:35
+msgid "Marks obtained"
+msgstr "મેળવેલા ગુણ"
+
+# draft: needs review
+#: templates/certificates/mine.html:36
+msgid "Percentage"
+msgstr "ટકાવારી"
+
+# draft: needs review
+#: templates/certificates/mine.html:37
+msgid "Modules average"
+msgstr "મોડ્યુલની સરેરાશ"
+
+# draft: needs review
+#: templates/certificates/mine.html:40
+msgid "These marks are printed on the scorecard page of your certificate PDF."
+msgstr "આ ગુણ તમારા પ્રમાણપત્ર PDF ના સ્કોરકાર્ડ પેજ પર છપાય છે."
+
+# draft: needs review
+#: templates/certificates/mine.html:45
 msgid "You are eligible"
 msgstr "તમે પાત્ર છો"
 
 # draft: needs review
-#: templates/certificates/mine.html:32
+#: templates/certificates/mine.html:46
 #, python-format
 msgid ""
 "Overall %(overall)s%% · Grade %(grade)s. Your mentor will approve your certificate. There is "
@@ -1991,21 +2116,21 @@ msgstr ""
 "કરવાનું નથી."
 
 # draft: needs review
-#: templates/certificates/mine.html:33
+#: templates/certificates/mine.html:47
 msgid ""
-"Your certificate name must be in English letters. Your mentor will correct it before approving; "
-"tell them how you want it spelled."
+"Your certificate name must be in English letters and start with a capital letter. Your mentor will"
+" correct it before approving; tell them how you want it spelled."
 msgstr ""
-"તમારા પ્રમાણપત્ર પરનું નામ અંગ્રેજી અક્ષરોમાં હોવું જોઈએ. મંજૂરી પહેલાં તમારા મેન્ટર તેને સુધારશે;"
-" તમને જોડણી કેવી જોઈએ તે તેમને જણાવો."
+"તમારા પ્રમાણપત્ર પરનું નામ અંગ્રેજી અક્ષરોમાં અને કૅપિટલ અક્ષરથી શરૂ થતું હોવું જોઈએ. મંજૂરી "
+"પહેલાં તમારા મેન્ટર તેને સુધારશે; તમે તેનું સ્પેલિંગ કેવું ઇચ્છો છો તે તેમને જણાવો."
 
 # draft: needs review
-#: templates/certificates/mine.html:37
+#: templates/certificates/mine.html:51
 msgid "This certificate has been revoked"
 msgstr "આ પ્રમાણપત્ર રદ કરવામાં આવ્યું છે"
 
 # draft: needs review
-#: templates/certificates/mine.html:38
+#: templates/certificates/mine.html:52
 #, python-format
 msgid ""
 "The public verification page now shows it as revoked. If you think this is a mistake, contact the "
@@ -2015,12 +2140,12 @@ msgstr ""
 "%(SUPPORT_EMAIL)s પર સંપર્ક કરો."
 
 # draft: needs review
-#: templates/certificates/mine.html:42 templates/progress/dashboard.html:92
+#: templates/certificates/mine.html:56 templates/progress/dashboard.html:92
 msgid "Certificate issued"
 msgstr "પ્રમાણપત્ર જારી"
 
 # draft: needs review
-#: templates/certificates/mine.html:43
+#: templates/certificates/mine.html:57
 msgid ""
 "The PDF and your name were removed at your request. The verification page still confirms that a "
 "certificate was issued."
@@ -2029,18 +2154,18 @@ msgstr ""
 "પ્રમાણપત્ર જારી થયું હતું."
 
 # draft: needs review
-#: templates/certificates/mine.html:47 templates/progress/dashboard.html:39
+#: templates/certificates/mine.html:61 templates/progress/dashboard.html:39
 #: templates/progress/dashboard.html:53
 msgid "Not yet"
 msgstr "હજી નહીં"
 
 # draft: needs review
-#: templates/certificates/mine.html:48 templates/progress/dashboard.html:101
+#: templates/certificates/mine.html:62 templates/progress/dashboard.html:101
 msgid "Your certificate appears here when you have passed every module and the final."
 msgstr "તમે દરેક મોડ્યુલ અને અંતિમ પરીક્ષા પાસ કરશો ત્યારે તમારું પ્રમાણપત્ર અહીં દેખાશે."
 
 # draft: needs review
-#: templates/certificates/mine.html:49
+#: templates/certificates/mine.html:63
 msgid "See what is left"
 msgstr "શું બાકી છે તે જુઓ"
 
@@ -2152,7 +2277,7 @@ msgid "Cancel"
 msgstr "રદ કરો"
 
 # draft: needs review
-#: templates/components/confirm_dialog.html:10 templates/landing.html:27 templates/landing.html:301
+#: templates/components/confirm_dialog.html:10 templates/landing.html:27 templates/landing.html:305
 #: templates/learn/module.html:23
 msgid "Continue"
 msgstr "આગળ વધો"
@@ -2238,56 +2363,56 @@ msgid "My batches"
 msgstr "મારી બેચ"
 
 # draft: needs review
-#: templates/components/header.html:29
+#: templates/components/header.html:30
 msgid "Staff tools"
 msgstr "સ્ટાફ ટૂલ્સ"
 
 # draft: needs review
-#: templates/components/header.html:31 templates/landing.html:281
+#: templates/components/header.html:32 templates/landing.html:285
 #: templates/staff/question_edit.html:7 templates/staff/question_list.html:3
 #: templates/staff/question_list.html:7 templates/staff/question_list.html:15
 msgid "Questions"
 msgstr "પ્રશ્નો"
 
 # draft: needs review
-#: templates/components/header.html:33 templates/learn/module.html:63
+#: templates/components/header.html:34 templates/learn/module.html:63
 #: templates/staff/marks_edit.html:11
 msgid "Marks"
 msgstr "ગુણ"
 
 # draft: needs review
-#: templates/components/header.html:34 templates/learn/module.html:63
+#: templates/components/header.html:35 templates/learn/module.html:63
 msgid "Attempts"
 msgstr "પ્રયાસો"
 
 # draft: needs review
-#: templates/components/header.html:35 templates/learn/_blocks.html:14
+#: templates/components/header.html:36 templates/learn/_blocks.html:14
 #: templates/learn/module.html:47 templates/staff/report.html:3 templates/staff/report.html:7
 msgid "Report"
 msgstr "ફરિયાદ કરો"
 
 # draft: needs review
-#: templates/components/header.html:37
+#: templates/components/header.html:38
 msgid "Admin dashboard"
 msgstr "એડમિન ડેશબોર્ડ"
 
 # draft: needs review
-#: templates/components/header.html:44 templates/progress/dashboard.html:3
+#: templates/components/header.html:45 templates/progress/dashboard.html:3
 msgid "My progress"
 msgstr "મારી પ્રગતિ"
 
 # draft: needs review
-#: templates/components/header.html:49
+#: templates/components/header.html:50
 msgid "Privacy"
 msgstr "ગોપનીયતા"
 
 # draft: needs review
-#: templates/components/header.html:67
+#: templates/components/header.html:70
 msgid "Sign out"
 msgstr "સાઇન આઉટ"
 
 # draft: needs review
-#: templates/components/header.html:71
+#: templates/components/header.html:74
 msgid "Enrol now"
 msgstr "હમણાં નોંધણી કરો"
 
@@ -2390,7 +2515,7 @@ msgstr ""
 "તમારી ગતિએ, તમારા ફોન પર, ચકાસી શકાય તેવું %(short)s પ્રમાણપત્ર મેળવો."
 
 # draft: needs review
-#: templates/landing.html:29 templates/landing.html:303
+#: templates/landing.html:29 templates/landing.html:307
 msgid "Start certification"
 msgstr "પ્રમાણન શરૂ કરો"
 
@@ -2916,7 +3041,7 @@ msgid "Learn in the language you think in."
 msgstr "જે ભાષામાં તમે વિચારો છો તેમાં શીખો."
 
 # draft: needs review
-#: templates/landing.html:205
+#: templates/landing.html:206
 msgid ""
 "Study in English, Hindi, Marathi or Gujarati and switch any time, even during an assessment. Pages"
 " are light, large and easy to tap, so they work well on an everyday Android phone over 4G."
@@ -2925,32 +3050,42 @@ msgstr ""
 "હળવાં, મોટાં અને ટેપ કરવામાં સરળ છે, તેથી રોજિંદા Android ફોન પર 4G પર પણ સારી રીતે ચાલે છે."
 
 # draft: needs review
-#: templates/landing.html:208
+#: templates/landing.html:209
 msgid "Choose a language"
 msgstr "ભાષા પસંદ કરો"
 
 # draft: needs review
-#: templates/landing.html:213
+#: templates/landing.html:214
+msgid ""
+"The course is in English for now; Hindi, Marathi and Gujarati follow once the translations are "
+"reviewed. Pages are light, large and easy to tap, so they work well on an everyday Android phone "
+"over 4G."
+msgstr ""
+"હાલ કોર્સ અંગ્રેજીમાં છે; અનુવાદોની સમીક્ષા થયા પછી હિન્દી, મરાઠી અને ગુજરાતી આવશે. પેજ હળવા, મોટા"
+" અને ટૅપ કરવામાં સરળ છે, તેથી તે સામાન્ય Android ફોન પર 4G માં પણ સારી રીતે ચાલે છે."
+
+# draft: needs review
+#: templates/landing.html:217
 msgid "Mobile-first, with large tap targets"
 msgstr "મોબાઇલ માટે પહેલાં, મોટા ટૅપ બટનો સાથે"
 
 # draft: needs review
-#: templates/landing.html:214
+#: templates/landing.html:218
 msgid "Answers save to your account as you go, so you can pick up on any device"
 msgstr "જવાબો સાથે-સાથે તમારા ખાતામાં સચવાય છે, જેથી તમે કોઈ પણ ડિવાઇસ પર આગળ વધી શકો"
 
 # draft: needs review
-#: templates/landing.html:215
+#: templates/landing.html:219
 msgid "Certificates are issued in English"
 msgstr "પ્રમાણપત્રો અંગ્રેજીમાં આપવામાં આવે છે"
 
 # draft: needs review
-#: templates/landing.html:226
+#: templates/landing.html:230
 msgid "A certificate anyone can verify."
 msgstr "કોઈ પણ ચકાસી શકે તેવું પ્રમાણપત્ર."
 
 # draft: needs review
-#: templates/landing.html:227
+#: templates/landing.html:231
 msgid ""
 "When you are eligible, your certificate appears on your dashboard, ready to download. Every "
 "certificate carries a QR code that opens a public verification page."
@@ -2959,27 +3094,27 @@ msgstr ""
 "પ્રમાણપત્ર પર એક QR કોડ હોય છે જે જાહેર ચકાસણી પાનું ખોલે છે."
 
 # draft: needs review
-#: templates/landing.html:229
+#: templates/landing.html:233
 msgid "Download it securely from the site. It is never sent by email."
 msgstr "તેને સાઇટ પરથી સુરક્ષિત રીતે ડાઉનલોડ કરો. તે ક્યારેય ઈમેલથી મોકલાતું નથી."
 
 # draft: needs review
-#: templates/landing.html:230
+#: templates/landing.html:234
 msgid "The verification page shows only your name, qualification, grade, issue date and status"
 msgstr "ચકાસણી પાના પર ફક્ત તમારું નામ, લાયકાત, ગ્રેડ, તારીખ અને સ્થિતિ દેખાય છે"
 
 # draft: needs review
-#: templates/landing.html:231
+#: templates/landing.html:235
 msgid "Your mentor approves it, or it is issued automatically for your batch"
 msgstr "તમારા મેન્ટર તેને મંજૂર કરે છે, અથવા તમારી બેચ માટે તે આપમેળે જારી થાય છે"
 
 # draft: needs review
-#: templates/landing.html:233
+#: templates/landing.html:237
 msgid "NSQF level and credits shown after approval by the competent authority."
 msgstr "સક્ષમ સત્તાધિકારીની મંજૂરી પછી NSQF સ્તર અને ક્રેડિટ દર્શાવાશે."
 
 # draft: needs review
-#: templates/landing.html:236
+#: templates/landing.html:240
 #, python-format
 msgid ""
 "A sample %(short)s certificate with an invented name, showing the SAKEC and CyberPeace logos, the "
@@ -2989,75 +3124,75 @@ msgstr ""
 "સહીકર્તાઓ અને એક QR કોડ દેખાય છે"
 
 # draft: needs review
-#: templates/landing.html:237
+#: templates/landing.html:241
 msgid "The certificate design. Your name and details are added when it is issued."
 msgstr "પ્રમાણપત્રની ડિઝાઇન. આપતી વખતે તમારું નામ અને વિગતો ઉમેરાય છે."
 
 # draft: needs review
-#: templates/landing.html:246
+#: templates/landing.html:250
 msgid "Leadership"
 msgstr "નેતૃત્વ"
 
 # draft: needs review
-#: templates/landing.html:247
+#: templates/landing.html:251
 msgid "Who runs it"
 msgstr "તેને કોણ ચલાવે છે"
 
 # draft: needs review
-#: templates/landing.html:248
+#: templates/landing.html:252
 msgid "Delivered by the SAKEC Department of Cyber Security with the CyberPeace Foundation."
 msgstr "SAKEC સાયબર સુરક્ષા વિભાગ દ્વારા સાયબરપીસ ફાઉન્ડેશન સાથે સંચાલિત."
 
 # draft: needs review
-#: templates/landing.html:253
+#: templates/landing.html:257
 #, python-format
 msgid "Photo of %(name)s, %(role)s"
 msgstr "%(name)s નો ફોટો, %(role)s"
 
 # draft: needs review
-#: templates/landing.html:258
+#: templates/landing.html:262
 msgid "Leadership team"
 msgstr "નેતૃત્વ ટીમ"
 
 # draft: needs review
-#: templates/landing.html:258
+#: templates/landing.html:262
 msgid "The people who lead the programme will be introduced here soon."
 msgstr "કાર્યક્રમનું નેતૃત્વ કરનાર લોકોનો પરિચય અહીં જલ્દી આપવામાં આવશે."
 
 # draft: needs review
-#: templates/landing.html:267
+#: templates/landing.html:271
 msgid "Delivered together by"
 msgstr "સંયુક્ત રીતે સંચાલિત"
 
 # draft: needs review
-#: templates/landing.html:273
+#: templates/landing.html:277
 msgid ""
 "A CSR initiative by CyberPeace Foundation and Shah & Anchor Kutchhi Engineering College (SAKEC), "
 "Mumbai."
 msgstr "સાયબરપીસ ફાઉન્ડેશન અને શાહ એન્ડ એન્કર કચ્છી એન્જિનિયરિંગ કૉલેજ (SAKEC), મુંબઈની CSR પહેલ."
 
 # draft: needs review
-#: templates/landing.html:282
+#: templates/landing.html:286
 msgid "Good to know before you start"
 msgstr "શરૂ કરતા પહેલાં જાણવા જેવું"
 
 # draft: needs review
-#: templates/landing.html:283
+#: templates/landing.html:287
 msgid "Help centre"
 msgstr "મદદ કેન્દ્ર"
 
 # draft: needs review
-#: templates/landing.html:283
+#: templates/landing.html:287
 msgid "Email the support team"
 msgstr "સહાય ટીમને ઈમેલ કરો"
 
 # draft: needs review
-#: templates/landing.html:297
+#: templates/landing.html:301
 msgid "Ready to become a Cyber First Responder?"
 msgstr "સાયબર ફર્સ્ટ રિસ્પોન્ડર બનવા તૈયાર છો?"
 
 # draft: needs review
-#: templates/landing.html:298
+#: templates/landing.html:302
 msgid ""
 "Pick an open batch, preview the name on your certificate, and start your first module today. It is"
 " free."
@@ -3393,6 +3528,12 @@ msgid "Classroom simulation"
 msgstr "વર્ગખંડ સિમ્યુલેશન"
 
 # draft: needs review
+#: templates/learn/catalogue.html:65
+#, python-format
+msgid "%(n)s MCQs"
+msgstr "%(n)s બહુવિકલ્પ પ્રશ્નો"
+
+# draft: needs review
 #: templates/learn/catalogue.html:66
 msgid "challenges"
 msgstr "પડકારો"
@@ -3621,6 +3762,12 @@ msgid "Registration closed"
 msgstr "નોંધણી બંધ"
 
 # draft: needs review
+#: templates/mentors/batch_detail.html:13 templates/mentors/home.html:19
+#, python-format
+msgid "%(used)s / %(limit)s seats used"
+msgstr "%(used)s / %(limit)s બેઠકો ભરાઈ"
+
+# draft: needs review
 #: templates/mentors/batch_detail.html:19
 msgid "Learners"
 msgstr "શીખનારાઓ"
@@ -3641,19 +3788,24 @@ msgid "New sign-ups this week"
 msgstr "આ અઠવાડિયે નવી નોંધણી"
 
 # draft: needs review
-#: templates/mentors/batch_detail.html:26 templates/staff/report.html:17
+#: templates/mentors/batch_detail.html:26 templates/staff/report.html:18
 msgid "Registration"
 msgstr "નોંધણી"
 
 # draft: needs review
-#: templates/mentors/batch_detail.html:45
-msgid "email not verified"
-msgstr "ઈમેલ ચકાસાયો નથી"
+#: templates/mentors/batch_detail.html:33
+msgid "Learners can register only while this is on, inside the window, and while seats are left."
+msgstr "આ ચાલુ હોય, નક્કી સમયગાળામાં હોય અને બેઠકો બાકી હોય ત્યારે જ શીખનારાઓ નોંધણી કરી શકે છે."
 
 # draft: needs review
-#: templates/mentors/batch_detail.html:46
-msgid "waiting for guardian"
-msgstr "વાલીની રાહ"
+#: templates/mentors/batch_detail.html:39
+msgid "New sign-ups (last 7 days)"
+msgstr "નવી નોંધણીઓ (છેલ્લા 7 દિવસ)"
+
+# draft: needs review
+#: templates/mentors/batch_detail.html:50
+msgid "No new sign-ups."
+msgstr "કોઈ નવી નોંધણી નથી."
 
 # draft: needs review
 #: templates/mentors/batch_detail.html:55 templates/public/terms.html:12
@@ -3724,8 +3876,8 @@ msgstr "કુલ %(overall)s%% · છપાનાર નામ તપાસો"
 
 # draft: needs review
 #: templates/mentors/batch_detail.html:78
-msgid "Correct the name first: it must be in English letters."
-msgstr "પહેલાં નામ સુધારો: તે અંગ્રેજી અક્ષરોમાં હોવું જોઈએ."
+msgid "Correct the name first: it must be in English letters and start with a capital letter."
+msgstr "પહેલાં નામ સુધારો: તે અંગ્રેજી અક્ષરોમાં અને કૅપિટલ અક્ષરથી શરૂ થતું હોવું જોઈએ."
 
 # draft: needs review
 #: templates/mentors/batch_detail.html:79
@@ -3775,7 +3927,7 @@ msgid "Roster"
 msgstr "યાદી"
 
 # draft: needs review
-#: templates/mentors/batch_detail.html:108
+#: templates/mentors/batch_detail.html:108 templates/staff/report.html:11
 msgid "Download CSV"
 msgstr "CSV ડાઉનલોડ કરો"
 
@@ -3822,6 +3974,11 @@ msgid "Create a batch"
 msgstr "બેચ બનાવો"
 
 # draft: needs review
+#: templates/mentors/batch_new.html:6
+msgid "A new batch starts with registration closed. You open it on the next page."
+msgstr "નવી બૅચ નોંધણી બંધ સાથે શરૂ થાય છે. તમે તેને આગલા પેજ પર ખોલો છો."
+
+# draft: needs review
 #: templates/mentors/batch_new.html:10
 msgid "Create batch"
 msgstr "બેચ બનાવો"
@@ -3837,14 +3994,48 @@ msgid "You do not have any batches yet."
 msgstr "તમારી પાસે હજુ કોઈ બેચ નથી."
 
 # draft: needs review
+#: templates/mentors/learner.html:8
+#, python-format
+msgid "%(email)s · batch %(code)s"
+msgstr "%(email)s · બૅચ %(code)s"
+
+# draft: needs review
+#: templates/mentors/learner.html:13
+msgid "The change is logged."
+msgstr "આ ફેરફાર નોંધાય છે."
+
+# draft: needs review
 #: templates/mentors/learner.html:17
 msgid "Change name"
 msgstr "નામ બદલો"
 
 # draft: needs review
+#: templates/mentors/learner.html:22
+msgid "Move to another batch"
+msgstr "બીજી બૅચમાં ખસેડો"
+
+# draft: needs review
 #: templates/mentors/learner.html:26
 msgid "Move"
 msgstr "ખસેડો"
+
+# draft: needs review
+#: templates/mentors/learner.html:29
+msgid "You have no other batch to move this learner to."
+msgstr "આ શીખનારને ખસેડવા માટે તમારી પાસે બીજી કોઈ બૅચ નથી."
+
+# draft: needs review
+#: templates/mentors/learner.html:34
+msgid "One-time password reset link"
+msgstr "એક વાર વાપરી શકાય તેવી પાસવર્ડ રીસેટ લિંક"
+
+# draft: needs review
+#: templates/mentors/learner.html:35
+msgid ""
+"Valid for 1 hour. Using it signs the learner out everywhere and blocks an email change for 7 days."
+msgstr ""
+"1 કલાક માટે માન્ય. તેનો ઉપયોગ કરવાથી શીખનાર બધે જ સાઇન આઉટ થાય છે અને 7 દિવસ સુધી ઈમેલ બદલી શકાતો "
+"નથી."
 
 # draft: needs review
 #: templates/mentors/learner.html:36
@@ -3865,6 +4056,27 @@ msgstr "લિંક બનાવો"
 #: templates/mentors/reset_link.html:3
 msgid "Reset link"
 msgstr "રીસેટ લિંક"
+
+# draft: needs review
+#: templates/mentors/reset_link.html:5
+#, python-format
+msgid "Reset link for %(name)s"
+msgstr "%(name)s માટે રીસેટ લિંક"
+
+# draft: needs review
+#: templates/mentors/reset_link.html:6
+msgid "Give this link to the learner in person. It works once, for 1 hour."
+msgstr "આ લિંક શીખનારને રૂબરૂ આપો. તે એક જ વાર, 1 કલાક માટે ચાલે છે."
+
+# draft: needs review
+#: templates/mentors/reset_link.html:6
+msgid "It is shown only now."
+msgstr "તે ફક્ત અત્યારે જ બતાવવામાં આવી રહી છે."
+
+# draft: needs review
+#: templates/mentors/reset_link.html:8
+msgid "Back to the learner"
+msgstr "શીખનાર પર પાછા"
 
 # draft: needs review
 #: templates/progress/dashboard.html:10
@@ -4237,9 +4449,45 @@ msgid "Guardian consent"
 msgstr "વાલીની સંમતિ"
 
 # draft: needs review
+#: templates/registration/guardian_confirm.html:9
+#, python-format
+msgid ""
+"<strong>%(name)s</strong> has asked to join the %(programme)s programme by CyberPeace Foundation "
+"and SAKEC. They are under 18, so we need your consent."
+msgstr ""
+"<strong>%(name)s</strong> એ CyberPeace Foundation અને SAKEC ના %(programme)s કાર્યક્રમમાં જોડાવાની"
+" વિનંતી કરી છે. તેમની ઉંમર 18 થી ઓછી છે, તેથી અમને તમારી સંમતિ જોઈએ છે."
+
+# draft: needs review
 #: templates/registration/guardian_confirm.html:11
 msgid "What we collect, and why"
 msgstr "અમે શું એકત્ર કરીએ છીએ, અને શા માટે"
+
+# draft: needs review
+#: templates/registration/guardian_confirm.html:13
+msgid ""
+"Name, email, date of birth and preferred language: to run the course and print the certificate."
+msgstr "નામ, ઈમેલ, જન્મતારીખ અને પસંદગીની ભાષા: કોર્સ ચલાવવા અને પ્રમાણપત્ર છાપવા માટે."
+
+# draft: needs review
+#: templates/registration/guardian_confirm.html:14
+msgid "Quiz and exam answers and scores: to grade the learner and decide the certificate."
+msgstr "ક્વિઝ અને પરીક્ષાના જવાબો અને ગુણ: શીખનારનું મૂલ્યાંકન કરવા અને પ્રમાણપત્ર નક્કી કરવા માટે."
+
+# draft: needs review
+#: templates/registration/guardian_confirm.html:15
+msgid "We do <strong>not</strong> track time spent or behaviour for under-18s."
+msgstr "18 થી ઓછી ઉંમરના લોકો માટે અમે વિતાવેલો સમય કે વર્તન ટ્રૅક <strong>નથી</strong> કરતા."
+
+# draft: needs review
+#: templates/registration/guardian_confirm.html:17
+#, python-format
+msgid ""
+"Full privacy notice: <a class=\"link\" href=\"%(url)s\">read it here</a>. Data is kept for 3 years"
+" after the programme ends."
+msgstr ""
+"સંપૂર્ણ ગોપનીયતા સૂચના: <a class=\"link\" href=\"%(url)s\">અહીં વાંચો</a>. કાર્યક્રમ પૂરો થયા પછી "
+"ડેટા 3 વર્ષ સુધી રાખવામાં આવે છે."
 
 # draft: needs review
 #: templates/registration/guardian_confirm.html:24
@@ -4423,23 +4671,23 @@ msgid "At least 10 characters. A short sentence works well."
 msgstr "ઓછામાં ઓછા 10 અક્ષરો. ટૂંકું વાક્ય સારું ચાલે છે."
 
 # draft: needs review
-#: templates/registration/register.html:46
+#: templates/registration/register.html:49
 msgid "Preferred language"
 msgstr "પસંદગીની ભાષા"
 
 # draft: needs review
-#: templates/registration/register.html:48
+#: templates/registration/register.html:52
 msgid "You must be 16 or older. If you are 16 or 17, your guardian must agree."
 msgstr ""
 "તમારી ઉંમર 16 કે તેથી વધુ હોવી જોઈએ. જો તમે 16 કે 17 વર્ષના હો, તો તમારા વાલીની સંમતિ જરૂરી છે."
 
 # draft: needs review
-#: templates/registration/register.html:52
+#: templates/registration/register.html:56
 msgid "Parent or guardian"
 msgstr "માતા-પિતા અથવા વાલી"
 
 # draft: needs review
-#: templates/registration/register.html:53
+#: templates/registration/register.html:57
 msgid ""
 "Because you are 16 or 17, a parent or guardian needs to confirm by email before your account "
 "starts. We don't track time-on-task for learners under 18."
@@ -4448,12 +4696,12 @@ msgstr ""
 "કરવી પડશે. 18 વર્ષથી નાના શીખનારાઓનો અભ્યાસ સમય અમે નોંધતા નથી."
 
 # draft: needs review
-#: templates/registration/register.html:59
+#: templates/registration/register.html:63
 msgid "Your batch"
 msgstr "તમારી બેચ"
 
 # draft: needs review
-#: templates/registration/register.html:61
+#: templates/registration/register.html:65
 msgid ""
 "Only batches accepting registrations are listed. Seats and dates come from the batch your mentor "
 "opened."
@@ -4461,22 +4709,22 @@ msgstr ""
 "માત્ર નોંધણી ખુલ્લી હોય તેવી બેચ બતાવી છે. બેઠકો અને તારીખો તમારા મેન્ટરે ખોલેલી બેચ પરથી આવે છે."
 
 # draft: needs review
-#: templates/registration/register.html:65
+#: templates/registration/register.html:69
 msgid "Consent"
 msgstr "સંમતિ"
 
 # draft: needs review
-#: templates/registration/register.html:68
+#: templates/registration/register.html:72
 msgid "I have read and accept the"
 msgstr "મેં વાંચ્યું છે અને સ્વીકારું છું:"
 
 # draft: needs review
-#: templates/registration/register.html:68
+#: templates/registration/register.html:72
 msgid "privacy notice"
 msgstr "ગોપનીયતા સૂચના"
 
 # draft: needs review
-#: templates/registration/register.html:74
+#: templates/registration/register.html:78
 msgid "Create my account"
 msgstr "મારું ખાતું બનાવો"
 
@@ -4792,101 +5040,115 @@ msgid ""
 msgstr "કંઈ સચવાતું નથી અને કંઈ ગણાતું નથી. શીખનારના બ્રાઉઝરને બરાબર આ જ મળે છે: કોઈ જવાબ નહીં."
 
 # draft: needs review
-#: templates/staff/question_preview.html:19
+#: templates/staff/question_preview.html:20
 msgid "Staff only: hint and explanation"
 msgstr "માત્ર સ્ટાફ: સંકેત અને સમજૂતી"
 
 # draft: needs review
-#: templates/staff/question_preview.html:19
+#: templates/staff/question_preview.html:20
 msgid "Why"
 msgstr "શા માટે"
 
 # draft: needs review
-#: templates/staff/report.html:8 templates/staff/report.html:9
+#: templates/staff/report.html:8 templates/staff/report.html:10
 msgid "Batches"
 msgstr "બેચ"
 
 # draft: needs review
 #: templates/staff/report.html:9
+msgid ""
+"Knowledge gain is the points gained on the shared pre-test questions, from the pre-test to the "
+"learner's first final. The CSV has one row per learner: pre-test, first and best final, gain, "
+"modules passed, hours and certificate number. Hours are engaged time for adults and the nominal "
+"time of finished lessons for under-18s."
+msgstr ""
+"જ્ઞાનમાં વધારો એટલે પ્રી-ટેસ્ટથી શીખનારની પહેલી ફાઇનલ સુધી, સહિયારા પ્રી-ટેસ્ટ પ્રશ્નો પર વધેલા "
+"ગુણ. CSV માં દરેક શીખનારની એક હરોળ છે: પ્રી-ટેસ્ટ, પહેલી અને શ્રેષ્ઠ ફાઇનલ, વધારો, પાસ કરેલા "
+"મોડ્યુલ, કલાકો અને પ્રમાણપત્ર નંબર. પુખ્તો માટે કલાકો એટલે સક્રિય સમય, અને 18 થી ઓછી ઉંમરના લોકો "
+"માટે પૂરા કરેલા પાઠોનો નિર્ધારિત સમય."
+
+# draft: needs review
+#: templates/staff/report.html:10
 msgid "Registered"
 msgstr "નોંધાયેલા"
 
 # draft: needs review
-#: templates/staff/report.html:9
+#: templates/staff/report.html:10
 msgid "Active"
 msgstr "સક્રિય"
 
 # draft: needs review
-#: templates/staff/report.html:9
+#: templates/staff/report.html:10
 msgid "Eligible"
 msgstr "પાત્ર"
 
 # draft: needs review
-#: templates/staff/report.html:9
+#: templates/staff/report.html:10
 msgid "Knowledge gain"
 msgstr "જ્ઞાનમાં વધારો"
 
 # draft: needs review
-#: templates/staff/report.html:9
+#: templates/staff/report.html:10
 msgid "target"
 msgstr "લક્ષ્ય"
 
 # draft: needs review
 #: templates/staff/report.html:10
+msgid "Learner report"
+msgstr "શીખનાર અહેવાલ"
+
+# draft: needs review
+#: templates/staff/report.html:11
 msgid "learners"
 msgstr "શીખનારાઓ"
 
 # draft: needs review
-#: templates/staff/report.html:12
+#: templates/staff/report.html:13
 msgid "Item statistics (hardest first)"
 msgstr "પ્રશ્ન આંકડા (સૌથી અઘરા પહેલાં)"
 
 # draft: needs review
-#: templates/staff/report.html:13
+#: templates/staff/report.html:14
 msgid "Item statistics"
 msgstr "પ્રશ્ન આંકડા"
 
 # draft: needs review
-#: templates/staff/report.html:13
+#: templates/staff/report.html:14
 #, python-format
 msgid "%% correct"
 msgstr "%% સાચા"
 
 # draft: needs review
-#: templates/staff/report.html:13
+#: templates/staff/report.html:14
 msgid "Answers"
 msgstr "જવાબો"
 
 # draft: needs review
-#: templates/staff/report.html:13
+#: templates/staff/report.html:14
 msgid "By language"
 msgstr "ભાષા મુજબ"
 
 # draft: needs review
-#: templates/staff/report.html:14
+#: templates/staff/report.html:15
 msgid "No counted attempts yet."
 msgstr "હજુ કોઈ ગણાયેલો પ્રયાસ નથી."
 
 # draft: needs review
-#: templates/staff/report.html:16
+#: templates/staff/report.html:17
 msgid "Email budget today"
 msgstr "આજનું ઈમેલ બજેટ"
 
 # draft: needs review
-#: templates/staff/report.html:17
+#: templates/staff/report.html:18
 msgid "Reset and guardian"
 msgstr "રીસેટ અને વાલી"
 
 # draft: needs review
-#: templates/staff/report.html:17
+#: templates/staff/report.html:18
 msgid "Reserve"
 msgstr "અનામત"
 
 # draft: needs review
-#: templates/staff/report.html:17
+#: templates/staff/report.html:18
 msgid "Total"
 msgstr "કુલ"
-
-# draft: needs review
-#~ msgid "The certification programme by CyberPeace Foundation and SAKEC."
-#~ msgstr "સાયબરપીસ ફાઉન્ડેશન અને SAKEC નો પ્રમાણન કાર્યક્રમ."

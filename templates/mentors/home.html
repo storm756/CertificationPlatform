@@ -16,7 +16,7 @@
         <h2><a class="link" href="{% url 'mentor_batch' row.batch.pk %}">{{ row.batch.code }} · {{ row.batch.name }}</a></h2>
         <p>
           {% if row.open %}{% include "components/badge.html" with text=_("Registration open") colour="teal" icon="unlock" %}{% else %}{% include "components/badge.html" with text=_("Registration closed") colour="terracotta" icon="lock" %}{% endif %}
-          {{ row.seats }} / {{ row.batch.seat_limit }} seats used
+          {% blocktranslate with used=row.seats limit=row.batch.seat_limit %}{{ used }} / {{ limit }} seats used{% endblocktranslate %}
         </p>
         {% widthratio row.seats row.batch.seat_limit 100 as used_pct %}
         {% include "components/progress_bar.html" with value=used_pct label=row.batch.name %}

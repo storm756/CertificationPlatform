@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-10: Every word translatable, and live review on staging
+
+- **Staging shows draft translations everywhere, including questions, hints, part names and notes**, so native reviewers can check the whole site live in Hindi, Marathi and Gujarati before anything is approved. A "Review copy" banner says so on every non-English page. Prod keeps D24: assessments show reviewed wording only. Scoring is unchanged: it always uses the stored English body.
+- **English that could not be translated now can**: the guardian consent page, the waiting-for-guardian page, the catalogue's MCQ count, the mentor batch, learner and reset-link pages, mentor statuses and stuck-learner reasons, two registration errors and two staff messages. The CSV export keeps English statuses.
+- **All 923 site-text lines are drafted in all three languages** (48 new or changed since the last pass), marked "draft: needs review" for Rosetta.
+
 ## 2026-12-01: Housekeeping
 
 - **D36 and D37 in `docs/decisions.md` now describe the live certificate.** D36 still said one page with the grade only, the 13 Nov wording, the old titles and a pending emblem; it now records both pages, the final artwork's wording, the certificate-only programme title, marks out of 100, the fixed 60 notional hours, the designer's fonts and colours, what was not reproduced, and what the amendments replaced. D37 records the capital-letter rule from #35.

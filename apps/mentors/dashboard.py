@@ -9,6 +9,7 @@ from datetime import timedelta
 from allauth.account.models import EmailAddress
 from django.db.models import Max
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from apps.accounts.rules import certificate_name_ok
 from apps.assessments.models import Attempt
@@ -52,6 +53,19 @@ def status_label(enrolment, result, verified) -> str:
     return enrolment.user.status
 
 
+def status_text(status: str) -> str:
+    """The status in the reader's language. `status` itself stays English (CSV export, checks)."""
+    return {
+        "certificate issued": _("certificate issued"),
+        "email not verified": _("email not verified"),
+        "waiting for guardian": _("waiting for guardian"),
+        "eligible": _("eligible"),
+        "active": _("active"),
+        "pending_guardian": _("waiting for guardian"),
+        "disabled": _("disabled"),
+    }.get(status, status)
+
+
 def batch_overview(batch, now=None) -> dict:
     now = now or timezone.now()
     enrolments = list(
@@ -86,12 +100,13 @@ def batch_overview(batch, now=None) -> dict:
         reasons = []
         idle_since = last or e.joined_at
         if idle_since < now - timedelta(days=STUCK_INACTIVE_DAYS):
-            reasons.append(f"no activity for {STUCK_INACTIVE_DAYS}+ days")
+            reasons.append(_("no activity for %(n)s+ days") % {"n": STUCK_INACTIVE_DAYS})
         for m in r.modules:
             for p in m.parts:
                 if p.attempts >= STUCK_ATTEMPTS and round1(p.best) < HEAT_FAIL:
                     reasons.append(
-                        f"Module {m.number}, {p.name}: below 50% after {p.attempts} attempts"
+                        _("Module %(n)s, %(part)s: below 50%% after %(tries)s attempts")
+                        % {"n": m.number, "part": p.name, "tries": p.attempts}
                     )
         row = {
             "enrolment": e,
@@ -101,6 +116,7 @@ def batch_overview(batch, now=None) -> dict:
             "final": r.final_shown if r.final_attempts else None,
             "overall": r.overall_shown,
             "status": status_label(e, r, e.user_id in verified),
+            "status_text": status_text(status_label(e, r, e.user_id in verified)),
             "eligible": r.eligible,
             "name_ok": certificate_name_ok(e.user.profile.certificate_name),
             "last_activity": last,
