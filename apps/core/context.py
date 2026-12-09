@@ -25,4 +25,7 @@ def programme(request):
         ],
         "SHOW_LANGUAGE_SWITCHER": languages.switcher_shown(),
         "CURRENT_LANGUAGE": get_language() or settings.LANGUAGE_CODE,
+        # Staging review copy: drafts may show anywhere, so say so on every non-English page.
+        "TRANSLATION_REVIEW_COPY": settings.TRANSLATION_DRAFTS_IN_ASSESSMENTS
+        and (get_language() or "en").split("-")[0] != "en",
     }

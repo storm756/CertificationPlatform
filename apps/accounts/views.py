@@ -54,10 +54,10 @@ def register_view(request):
             result = register(form.cleaned_data, request)
             if result.outcome == Outcome.BATCH_CLOSED:
                 form.keep_posted_batch_choice()
-                form.add_error(None, "Sorry, this batch is not accepting registrations.")
+                form.add_error(None, _("Sorry, this batch is not accepting registrations."))
             elif result.outcome == Outcome.BUDGET_EXHAUSTED:
                 form.keep_posted_batch_choice()
-                form.add_error(None, "We are very busy today. Please try again tomorrow.")
+                form.add_error(None, _("We are very busy today. Please try again tomorrow."))
             else:
                 # CREATED and EXISTING_EMAIL look identical: no account fishing.
                 return render(request, "registration/check_inbox.html")

@@ -291,3 +291,6 @@ html { scroll-behavior: auto; }
 .nav-actions { gap: .4rem; padding-left: .9rem; }
 .user-chip > span:last-child { max-width: 7rem; }
 }
+
+/* Staging only: says translations may be drafts (TRANSLATION_DRAFTS_IN_ASSESSMENTS). */
+.review-copy { margin: 0; padding: .5rem 1rem; text-align: center; background: var(--mustard-tint); color: var(--mustard-ink); border-bottom: 1px solid var(--mustard-deep); font-size: .9rem; }

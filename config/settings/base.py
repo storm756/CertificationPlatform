@@ -331,3 +331,7 @@ TASKS_PING_URL = env("TASKS_PING_URL", "")
 # content-data/people/ locally and in PEOPLE_PHOTO_DIR on the server.
 PEOPLE_CONSENT_GIVEN = env_bool("PEOPLE_CONSENT_GIVEN", False)
 PEOPLE_PHOTO_DIR = Path(env("PEOPLE_PHOTO_DIR", str(BASE_DIR / "content-data" / "people")))
+
+# Staging only: show draft translations in assessments too, so native reviewers can check every
+# question on the real pages. Prod keeps D24 (reviewed wording only in assessments).
+TRANSLATION_DRAFTS_IN_ASSESSMENTS = False

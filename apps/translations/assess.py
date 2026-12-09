@@ -2,7 +2,8 @@
 
 The single entry point for showing a question in another language. Rules:
 
-* Reviewed translations only. A draft is never shown in an assessment or a practice check.
+* Reviewed translations only (D24). A draft is never shown in an assessment or a practice check,
+  except on staging (TRANSLATION_DRAFTS_IN_ASSESSMENTS) where native reviewers check them live.
 * A translation applies only while the English it was made from is still the English in this
   version (source_hash), so an edited or re-ordered question falls back to English.
 * The result is a display copy. Only the text leaves in keys.QUESTION_TEXT change; option ids,

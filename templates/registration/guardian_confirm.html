@@ -6,15 +6,15 @@
     <p class="eyebrow">{{ PROGRAMME_SHORT }}</p>
     <h1>{% translate "Guardian consent" %}</h1>
   </div>
-  <p><strong>{{ learner.certificate_name }}</strong> has asked to join the {{ PROGRAMME_NAME }} programme by CyberPeace Foundation and SAKEC. They are under 18, so we need your consent.</p>
+  <p>{% blocktranslate with name=learner.certificate_name programme=PROGRAMME_NAME %}<strong>{{ name }}</strong> has asked to join the {{ programme }} programme by CyberPeace Foundation and SAKEC. They are under 18, so we need your consent.{% endblocktranslate %}</p>
   <section class="card stack">
     <h2>{% translate "What we collect, and why" %}</h2>
     <ul class="ticks">
-      <li>{% icon "check-circle" %} Name, email, date of birth and preferred language: to run the course and print the certificate.</li>
-      <li>{% icon "check-circle" %} Quiz and exam answers and scores: to grade the learner and decide the certificate.</li>
-      <li>{% icon "shield" %} <span>We do <strong>not</strong> track time spent or behaviour for under-18s.</span></li>
+      <li>{% icon "check-circle" %} {% translate "Name, email, date of birth and preferred language: to run the course and print the certificate." %}</li>
+      <li>{% icon "check-circle" %} {% translate "Quiz and exam answers and scores: to grade the learner and decide the certificate." %}</li>
+      <li>{% icon "shield" %} <span>{% blocktranslate %}We do <strong>not</strong> track time spent or behaviour for under-18s.{% endblocktranslate %}</span></li>
     </ul>
-    <p class="help">Full privacy notice: <a class="link" href="{% url 'privacy' %}">read it here</a>. Data is kept for 3 years after the programme ends.</p>
+    {% url 'privacy' as privacy_url %}<p class="help">{% blocktranslate with url=privacy_url %}Full privacy notice: <a class="link" href="{{ url }}">read it here</a>. Data is kept for 3 years after the programme ends.{% endblocktranslate %}</p>
   </section>
   <form class="form-stack" method="post" novalidate>
     {% csrf_token %}

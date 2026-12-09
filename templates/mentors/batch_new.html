@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "New batch" %}{% endblock %}
 {% block content %}
   <h1>{% translate "Create a batch" %}</h1>
-  <p class="help">A new batch starts with registration closed. You open it on the next page.</p>
+  <p class="help">{% translate "A new batch starts with registration closed. You open it on the next page." %}</p>
   <form class="form-stack" method="post" novalidate>{% csrf_token %}
     {% include "components/form_errors.html" with form=form %}
     {% for field in form %}{% include "components/field.html" with field=field %}{% endfor %}

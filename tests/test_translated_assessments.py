@@ -265,3 +265,51 @@ def test_display_body_is_a_copy(make_question, reviewer):
     version.refresh_from_db()
     assert json.dumps(version.body, sort_keys=True) == before
     assert Attempt.objects.count() == 0
+
+
+# --- staging review copy: drafts may show so native reviewers can check them live ---------------
+
+
+def test_staging_flag_shows_draft_questions_and_hints(settings, reviewer):
+    fmt, body = invented_body(invented_ids()[0], image_id=1)
+    translate_all("M1-X01", fmt, body, status=TranslationStatus.DRAFT, reviewer=reviewer)
+    assert translate_question_body("M1-X01", fmt, body, "hi") is body  # prod rule (D24)
+    settings.TRANSLATION_DRAFTS_IN_ASSESSMENTS = True
+    shown = translate_question_body("M1-X01", fmt, body, "hi")
+    assert shown is not body
+    assert any(isinstance(v, str) and v.startswith(T) for _p, _a, v in walk_pairs(body, shown))
+
+
+def test_staging_flag_draft_questions_show_in_an_attempt_and_score_the_same(
+    settings, learner, learner_client, make_part, reviewer
+):
+    settings.TRANSLATION_DRAFTS_IN_ASSESSMENTS = True
+    part = make_part(questions=6, draw_n=3, min_per_tag=0)
+    attempt, _new = services.start(learner, part)
+    _translate_part_questions(attempt, reviewer, status=TranslationStatus.DRAFT)
+    learner.profile.preferred_language = "hi"
+    learner.profile.save()
+    html = learner_client.get(reverse("attempt_question", args=[attempt.pk, 1])).content.decode()
+    assert T in html
+    items = list(attempt.items.select_related("question_version__question"))
+    for item, token in zip(items, [right_token(items[0]), right_token(items[1]), wrong_token(items[2])], strict=True):  # fmt: skip
+        services.save_answer(attempt.pk, learner, item.position, choice=token)
+    services.submit(attempt.pk, learner.pk)
+    attempt.refresh_from_db()
+    assert abs(attempt.score - Decimal(2) / Decimal(3) * 100) < Decimal("0.1")
+
+
+def test_review_copy_banner_only_with_the_flag_and_another_language(settings, client):
+    assert "Review copy" not in client.get("/", HTTP_ACCEPT_LANGUAGE="hi").content.decode()
+    settings.TRANSLATION_DRAFTS_IN_ASSESSMENTS = True
+    assert 'class="review-copy"' not in client.get("/").content.decode()  # English
+    client.cookies["django_language"] = "hi"
+    assert 'class="review-copy"' in client.get("/").content.decode()
+
+
+def test_staging_settings_turn_the_flag_on_and_prod_does_not():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1] / "config" / "settings"
+    assert "TRANSLATION_DRAFTS_IN_ASSESSMENTS = True" in (root / "staging.py").read_text()
+    assert "TRANSLATION_DRAFTS_IN_ASSESSMENTS" not in (root / "prod.py").read_text()

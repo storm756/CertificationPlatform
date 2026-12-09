@@ -242,7 +242,7 @@ def question_publish(request, pk):
     try:
         qservices.publish(question)
     except qservices.PublishError as exc:
-        messages.error(request, f"Cannot publish: {exc}")
+        messages.error(request, _("Cannot publish: %(reason)s") % {"reason": exc})
     else:
         audit("question.published", actor=request.user, target=question, request=request, pool=question.pool)  # fmt: skip
         messages.success(request, _("The question is live."))
@@ -517,7 +517,7 @@ def attempt_limits(request):
                         obj.save()
                         aservices.audit_limit_change(obj, old, actor=request.user, request=request)
                         changed += 1
-            messages.success(request, f"Attempt limits saved ({changed} changed).")
+            messages.success(request, _("Attempt limits saved (%(n)s changed).") % {"n": changed})
             return redirect("staff_attempts")
     for r in rows:
         r["value"] = posted.get(r["key"], "") if posted is not None else r["obj"].max_attempts

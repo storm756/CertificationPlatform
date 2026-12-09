@@ -13,7 +13,7 @@ from django.utils import translation
 
 from . import keys
 from .models import TRANSLATED_LANGUAGES
-from .service import Lookup, translate_module
+from .service import Lookup, assessment_drafts, translate_module
 
 
 def current_language() -> str:
@@ -62,6 +62,8 @@ def localise_parts(parts, lang=None) -> None:
     parts = list(parts)
     if lang not in TRANSLATED_LANGUAGES or not parts:
         return
-    lookup = Lookup.load(lang, [f"part:{p.pk}:name" for p in parts], allow_draft=False)
+    lookup = Lookup.load(
+        lang, [f"part:{p.pk}:name" for p in parts], allow_draft=assessment_drafts()
+    )
     for part in parts:
         part.name = lookup.get(f"part:{part.pk}:name", part.name)

@@ -28,6 +28,7 @@
 <body{% block body_attrs %}{% endblock %}>
   <a class="skip-link" href="#main">{% translate "Skip to main content" %}</a>
   {% include "components/header.html" %}
+  {% if TRANSLATION_REVIEW_COPY %}<p class="review-copy" role="note">{% translate "Review copy: translations on this site are drafts until a native speaker approves them." %}</p>{% endif %}
   {% block body %}
   <main id="main" tabindex="-1">
     {% if user.is_authenticated and user.profile.mentor_reset_notice %}
