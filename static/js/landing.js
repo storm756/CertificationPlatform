@@ -35,6 +35,27 @@
     });
   });
 
+  // Learners so far: count up once from 0, slowing at the end. The real number is already in
+  // the page, so without JavaScript, or with reduced motion, it simply shows.
+  $$("[data-count-to]").forEach(function (el) {
+    var target = parseInt(el.getAttribute("data-count-to"), 10);
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!target || still || !window.requestAnimationFrame) { return; }
+    var duration = 1600;
+    var start = null;
+    el.style.display = "inline-block";
+    el.style.minWidth = el.offsetWidth + "px";  // no jump in width while the digits change
+    function frame(now) {
+      if (start === null) { start = now; }
+      var t = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(target * eased) + "+";
+      if (t < 1) { window.requestAnimationFrame(frame); }
+    }
+    el.textContent = "0+";
+    window.requestAnimationFrame(frame);
+  });
+
   var faqs = $$("[data-faq] details");
   faqs.forEach(function (d) {
     d.addEventListener("toggle", function () {

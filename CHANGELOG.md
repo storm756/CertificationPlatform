@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10: Learner counter on the homepage
+
+- **The hero shows how many learners have joined** ("250+ learners have joined so far"), counting up once when the page opens. The number is real (learners, not mentors, admins or disabled accounts), counted every 10 minutes, rounded down (to 10s under 100, 50s above) and hidden below 50. Without JavaScript or with reduced motion it simply shows the number. Translated in all three languages.
+
 ## 2026-12-10: Every word translatable, and live review on staging
 
 - **Staging shows draft translations everywhere, including questions, hints, part names and notes**, so native reviewers can check the whole site live in Hindi, Marathi and Gujarati before anything is approved. A "Review copy" banner says so on every non-English page. Prod keeps D24: assessments show reviewed wording only. Scoring is unchanged: it always uses the stored English body.

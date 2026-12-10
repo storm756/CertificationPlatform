@@ -37,6 +37,14 @@
 }
 .hero-facts .icon { color: var(--teal-bright); }
 
+/* Learners so far: a big number that counts up once (landing.js), then the line beside it. */
+.hero-count { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .6rem; margin-top: 1.75rem; color: #c9d8f0; font-size: 1.05rem; }
+.hero-count__num {
+  font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1; color: var(--teal-bright);
+  font-variant-numeric: tabular-nums; letter-spacing: -.01em;
+}
+.hero-count + .hero-facts { margin-top: 1rem; }
+
 .hero-trace { width: min(100% - 2 * var(--gutter), var(--content)); margin: 0 auto 2rem; display: flex; align-items: center; gap: .5rem; }
 .hero-trace span { flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--cyan) 30%); }
 .hero-trace i { display: block; height: .6rem; transform: skewX(-35deg); border-radius: 2px; }
