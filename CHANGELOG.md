@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-10: Direct certificates: long lists, no duplicates, no grade on page 1
+
+- **Long lists no longer time out.** Uploading now creates everyone first, then issues certificates a few at a time; the page carries on by itself until all are done. If it is closed midway, "Issue the rest" finishes the job.
+- **The same person can't be imported twice into a batch**: re-uploading a list skips names already imported there.
+- **Page 1 of a direct certificate no longer shows the grade** ("Achievement Category").
+
 ## 2026-12-10: Direct certificates from a CSV
 
 - **Mentors and admins can issue certificates to people from a list**, without the course: on a batch, **Direct certificates** takes a CSV (`name`, optional `institution` and `email`), shows how each name will print and flags problems, then creates each person as a learner and issues a normal, numbered, verifiable certificate.

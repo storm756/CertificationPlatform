@@ -193,3 +193,32 @@ def test_imported_learners_are_never_stuck(mentor_client, batch):
     assert overview["stuck"] == []
     assert all(row["status"] == "certificate issued" for row in overview["rows"])
     assert not any(cell["fail"] for row in overview["rows"] for cell in row["cells"])
+
+
+# --- rounds, re-imports, page 1 wording (staging feedback) -----------------------------------
+
+
+def test_a_long_list_is_issued_in_rounds_that_carry_on(monkeypatch, mentor_client, batch):
+    monkeypatch.setattr(direct, "ISSUE_ROUND", 1)
+    response = _issue_all(mentor_client, batch)
+    assert response.url.endswith("?working=1")
+    assert Certificate.objects.count() == 1 and direct.waiting(batch).count() == 2
+    page = mentor_client.get(response.url).content.decode()
+    assert "data-auto-submit" in page
+    url = reverse("mentor_direct_continue", args=[batch.pk])
+    mentor_client.post(url)
+    last = mentor_client.post(url)
+    assert "working" not in last.url and Certificate.objects.count() == 3
+
+
+def test_the_same_people_cannot_be_imported_twice_into_a_batch(mentor_client, batch):
+    _issue_all(mentor_client, batch)
+    rows = direct.parse_csv(CSV, batch)
+    assert not any(r.ok for r in rows if r.name in ("Asha Patel", "Ravi Kumar"))
+
+
+def test_page_one_has_no_grade_line(mentor_client, batch):
+    _issue_all(mentor_client, batch)
+    cert = Certificate.objects.filter(snapshot__direct=True).first()
+    text = pages(services.checked_pdf(cert))[0]
+    assert "Grade" not in text and "Achievement Category" not in text

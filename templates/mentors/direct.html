@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load static i18n ccfr %}
 {% block head_title %}{% translate "Direct certificates" %} · {{ batch.code }}{% endblock %}
+{% block scripts %}<script src="{% static 'js/direct.js' %}" defer></script>{% endblock %}
 {% block page_class %} page--wide{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'css/staff.css' %}">{% endblock %}
 {% block content %}
@@ -9,6 +10,20 @@
     <h1>{% translate "Direct certificates" %}</h1>
     <p class="lede">{% translate "Upload a list of people to issue each of them a certificate in this batch, without the course. Each person becomes a learner account with a placeholder email; their certificate is the normal, verifiable one, and their PDF has the certificate page only." %}</p>
   </div>
+
+  {% if waiting %}
+    <section class="card stack" aria-live="polite">
+      <h2>{% blocktranslate count n=waiting %}{{ n }} certificate still to issue{% plural %}{{ n }} certificates still to issue{% endblocktranslate %}</h2>
+      {% if working %}
+        <p>{% translate "Issuing a few at a time. Keep this page open; it carries on by itself." %}</p>
+      {% else %}
+        <p class="help">{% translate "These people were imported but their certificates are not issued yet." %}</p>
+      {% endif %}
+      <form method="post" action="{% url 'mentor_direct_continue' batch.pk %}"{% if working %} data-auto-submit{% endif %}>{% csrf_token %}
+        <button class="btn btn-primary" type="submit">{% icon "award" %}{% translate "Issue the rest" %}</button>
+      </form>
+    </section>
+  {% endif %}
 
   {% if preview %}
     <section class="card stack" aria-labelledby="preview-title">
