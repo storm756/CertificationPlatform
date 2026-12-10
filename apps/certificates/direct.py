@@ -137,6 +137,12 @@ def _check(rows: list[Row], batch) -> None:
         )
         if n
     }
+    imported = {
+        n.lower()
+        for n in DirectAward.objects.filter(user__enrolment__batch=batch).values_list(
+            "user__profile__certificate_name", flat=True
+        )
+    }
     for row in rows:
         problem = certificate_name_problem(row.name)
         if problem == "letters":
@@ -166,37 +172,53 @@ def _check(rows: list[Row], batch) -> None:
             )
         else:
             seen_names[lowered] = row.line
-        if lowered in in_batch:
+        if lowered in imported:
+            row.errors.append(_("Already imported into this batch: skipped, so nobody gets two."))
+        elif lowered in in_batch:
             row.warnings.append(_("Someone with this name is already in the batch."))
 
 
-@dataclass
-class ImportResult:
-    issued: list = field(default_factory=list)  # Certificate
-    failed: list = field(default_factory=list)  # (name, reason)
+# Each certificate is rendered twice (full and page 1), about a second each, so a page request
+# issues a few at a time and the page carries on by itself: never near the server's 30 s limit.
+ISSUE_ROUND = 6
 
 
-def import_and_issue(batch, rows: list[dict], actor, request=None) -> ImportResult:
-    """Create each person and issue their certificate. One person at a time: a failure (say a
-    name that slipped through) is reported and the others still go ahead."""
-    result = ImportResult()
-    for data in rows:
-        try:
-            with transaction.atomic():
-                user = _create(batch, data, actor)
-            cert = services.issue(user, actor=actor, request=request)
-        except Exception as exc:  # noqa: BLE001 - reported per person, never silently
-            result.failed.append((data["name"], str(exc) or exc.__class__.__name__))
-            continue
-        result.issued.append(cert)
-    audit(
-        "certificate.direct_import",
-        actor=actor,
-        target=batch,
-        request=request,
-        issued=len(result.issued),
-        failed=len(result.failed),
+def import_people(batch, rows: list[dict], actor, request=None) -> int:
+    """Create every person (fast, one transaction); their certificates are issued afterwards by
+    issue_waiting, in rounds."""
+    with transaction.atomic():
+        for data in rows:
+            _create(batch, data, actor)
+    audit("certificate.direct_import", actor=actor, target=batch, request=request, people=len(rows))  # fmt: skip
+    return len(rows)
+
+
+def waiting(batch):
+    """Imported people in the batch who have no certificate yet (a revoked one is not waiting)."""
+    return (
+        DirectAward.objects.filter(user__enrolment__batch=batch, user__certificates__isnull=True)
+        .select_related("user")
+        .order_by("pk")
     )
+
+
+@dataclass
+class RoundResult:
+    issued: int = 0
+    failed: list = field(default_factory=list)  # (name, reason)
+    left: int = 0
+
+
+def issue_waiting(batch, actor, request=None, limit: int | None = None) -> RoundResult:
+    result = RoundResult()
+    for award in list(waiting(batch)[: limit or ISSUE_ROUND]):
+        try:
+            services.issue(award.user, actor=actor, request=request)
+        except Exception as exc:  # noqa: BLE001 - reported per person, never silently
+            result.failed.append((award.user.profile.certificate_name, str(exc) or exc.__class__.__name__))  # fmt: skip
+        else:
+            result.issued += 1
+    result.left = waiting(batch).count()
     return result
 
 

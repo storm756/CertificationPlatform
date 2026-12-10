@@ -159,7 +159,7 @@ Rules for whoever edits it:
       <p class="role">{{ sig.designation }}{% if sig.organisation %}, {{ sig.organisation }}{% endif %}</p>
     </div>{% endfor %}</div>
 
-  <div class="cat-pill"><span>Achievement Category: Grade {{ s.grade }}</span></div>
+  {% if not one_page %}<div class="cat-pill"><span>Achievement Category: Grade {{ s.grade }}</span></div>{% endif %}
   {% if not one_page %}<p class="overleaf">Detailed scorecard overleaf</p>{% endif %}
   <svg class="band" viewBox="0 0 297 18" preserveAspectRatio="none">
     <polygon points="0,18 92,18 0,3" fill="#8A8F98"/>

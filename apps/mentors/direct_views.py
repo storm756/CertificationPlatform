@@ -11,6 +11,7 @@ from django.contrib import messages
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
@@ -71,6 +72,8 @@ def direct_page(request, pk):
             "preview": preview,
             "ready": sum(1 for r in preview if r.ok) if preview else 0,
             "people": _direct_rows(batch),
+            "waiting": direct.waiting(batch).count(),
+            "working": request.GET.get("working") == "1",
             "full_allowed": _full_allowed(),
             "max_rows": direct.MAX_ROWS,
         },
@@ -85,14 +88,29 @@ def direct_issue(request, pk):
     if not pending or pending.get("batch") != batch.pk or not pending.get("rows"):
         messages.error(request, _("Upload the CSV again: the checked list has expired."))
         return redirect("mentor_direct", pk=batch.pk)
-    result = direct.import_and_issue(batch, pending["rows"], request.user, request)
-    if result.issued:
-        messages.success(request, _("%(n)s certificates issued.") % {"n": len(result.issued)})
+    direct.import_people(batch, pending["rows"], request.user, request)
+    return _issue_round(request, batch)
+
+
+@mentor_required
+@require_POST
+def direct_continue(request, pk):
+    batch = batches.scoped_batch(request.user, pk, request)
+    return _issue_round(request, batch)
+
+
+def _issue_round(request, batch):
+    result = direct.issue_waiting(batch, request.user, request)
     for name, reason in result.failed:
         messages.error(
             request, _("Not issued for %(name)s: %(reason)s") % {"name": name, "reason": reason}
         )
-    return redirect("mentor_direct", pk=batch.pk)
+    url = reverse("mentor_direct", args=[batch.pk])
+    if result.left and not result.failed:
+        return redirect(f"{url}?working=1")  # the page posts the next round by itself
+    if not result.left:
+        messages.success(request, _("All certificates are issued."))
+    return redirect(url)
 
 
 @mentor_required

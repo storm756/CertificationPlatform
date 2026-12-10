@@ -13,6 +13,11 @@ urlpatterns = [
     path("batches/<int:pk>/direct/", direct_views.direct_page, name="mentor_direct"),
     path("batches/<int:pk>/direct/issue/", direct_views.direct_issue, name="mentor_direct_issue"),
     path(
+        "batches/<int:pk>/direct/continue/",
+        direct_views.direct_continue,
+        name="mentor_direct_continue",
+    ),
+    path(
         "batches/<int:pk>/direct/template.csv",
         direct_views.direct_template,
         name="mentor_direct_template",
