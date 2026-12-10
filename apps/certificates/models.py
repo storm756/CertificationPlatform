@@ -129,3 +129,34 @@ class CertificateSettings(models.Model):
 
         if self.nsqf_approved and not (self.nsqf_level.strip() and self.nsqf_credits.strip()):
             raise ValidationError("Fill in the NSQF level and credits before turning this on.")
+
+
+class DirectAward(models.Model):
+    """A learner imported for a direct certificate (CSV upload by a mentor or admin).
+
+    They did not take the course here, so their certificate is not computed from attempts: it uses
+    the overall mark stored here, chosen at import (a passing mark). The mark is for admins only:
+    the learner's PDF is the certificate page alone (page 1). No Attempt is ever created for them,
+    so question statistics, knowledge gain and reports stay clean.
+    """
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="direct_award"
+    )
+    institution = models.CharField(max_length=200, blank=True)
+    overall = models.DecimalField(max_digits=4, decimal_places=1)
+    extra = models.JSONField(default=dict, blank=True)  # other CSV columns, kept for the record
+    imported_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    imported_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(overall__gte=50) & Q(overall__lte=100), name="direct_award_passing"
+            )
+        ]
+
+    def __str__(self):
+        return f"Direct award for user {self.user_id}"

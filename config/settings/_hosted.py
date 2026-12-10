@@ -13,7 +13,8 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "same-origin"
 X_FRAME_OPTIONS = "DENY"
 
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_BACKEND = "apps.core.mail.SkipPlaceholderBackend"  # drops .invalid placeholders (D38)
+EMAIL_INNER_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 ACCOUNT_DEFAULT_HTTP_PROTOCOL = "https"
 
 # allauth works out the client IP for its sign-in and reset limits. Behind Caddy, REMOTE_ADDR is

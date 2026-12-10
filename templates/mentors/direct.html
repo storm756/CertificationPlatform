@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static i18n ccfr %}
+{% block head_title %}{% translate "Direct certificates" %} · {{ batch.code }}{% endblock %}
+{% block page_class %} page--wide{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/staff.css' %}">{% endblock %}
+{% block content %}
+  <p><a class="link" href="{% url 'mentor_batch' batch.pk %}">{% icon "arrow-left" "sm" %} {{ batch.code }} · {{ batch.name }}</a></p>
+  <div>
+    <h1>{% translate "Direct certificates" %}</h1>
+    <p class="lede">{% translate "Upload a list of people to issue each of them a certificate in this batch, without the course. Each person becomes a learner account with a placeholder email; their certificate is the normal, verifiable one, and their PDF has the certificate page only." %}</p>
+  </div>
+
+  {% if preview %}
+    <section class="card stack" aria-labelledby="preview-title">
+      <h2 id="preview-title">{% translate "Check the list" %}</h2>
+      <p class="help">{% translate "Names are printed exactly as shown here. Rows with a problem are skipped: fix them in the file and upload it again." %}</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="preview-title">
+        <table class="table">
+          <thead><tr><th>{% translate "Line" %}</th><th>{% translate "Name as printed" %}</th><th>{% translate "Institution" %}</th><th>{% translate "Email" %}</th><th>{% translate "Check" %}</th></tr></thead>
+          <tbody>
+            {% for r in preview %}
+              <tr>
+                <td>{{ r.line }}</td>
+                <td><strong>{{ r.name }}</strong></td>
+                <td>{{ r.institution|default:"—" }}</td>
+                <td>{{ r.email|default:_("placeholder") }}</td>
+                <td>
+                  {% for e in r.errors %}<p class="field-error">{% icon "alert" "sm" %}<span>{{ e }}</span></p>{% endfor %}
+                  {% for w in r.warnings %}<p class="muted">{% icon "info" "sm" %} {{ w }}</p>{% endfor %}
+                  {% if r.ok and not r.warnings %}<span class="chip chip--ok">{% translate "OK" %}</span>{% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if ready %}
+        <form method="post" action="{% url 'mentor_direct_issue' batch.pk %}" data-confirm="{% blocktranslate with n=ready %}Issue {{ n }} certificates?{% endblocktranslate %}" data-confirm-body="{% translate 'Each gets a certificate number that is never reused. A wrong name can only be fixed by revoking and issuing again.' %}" data-confirm-yes="{% translate 'Issue' %}">{% csrf_token %}
+          <button class="btn btn-primary btn-lg" type="submit">{% icon "award" %}{% blocktranslate with n=ready %}Create the learners and issue {{ n }} certificates{% endblocktranslate %}</button>
+        </form>
+      {% else %}
+        <p class="field-error">{% icon "alert" "sm" %}<span>{% translate "No row can be issued yet. Fix the file and upload it again." %}</span></p>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  <section class="card stack" aria-labelledby="upload-title">
+    <h2 id="upload-title">{% translate "Upload a CSV" %}</h2>
+    <p class="help">{% blocktranslate with n=max_rows %}Columns: <strong>name</strong> (required, in English letters, starting with a capital), <strong>institution</strong> and <strong>email</strong> (both optional). Any other column is kept for the record. Up to {{ n }} people per file.{% endblocktranslate %}</p>
+    <p><a class="link" href="{% url 'mentor_direct_template' batch.pk %}">{% icon "download" "sm" %} {% translate "Download a template CSV" %}</a></p>
+    <form class="form-stack" method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+      <div class="field"><label for="direct-file">{% translate "CSV file" %}</label>
+        <input id="direct-file" type="file" name="file" accept=".csv,text/csv" required></div>
+      <div><button class="btn btn-outline" type="submit">{% translate "Check the list" %}</button></div>
+    </form>
+  </section>
+
+  <section class="card stack" aria-labelledby="issued-title">
+    <div class="row row--between">
+      <h2 id="issued-title">{% translate "Issued in this batch" %}</h2>
+      {% if people %}
+        <p class="row">
+          <a class="btn btn-primary btn-sm" href="{% url 'mentor_direct_zip' batch.pk %}">{% icon "download" %}{% translate "Download all (ZIP)" %}</a>
+          {% if full_allowed %}<a class="btn btn-outline btn-sm" href="{% url 'mentor_direct_zip' batch.pk %}?pages=all">{% translate "All, both pages (ZIP)" %}</a>{% endif %}
+        </p>
+      {% endif %}
+    </div>
+    {% if people %}
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="issued-title">
+        <table class="table">
+          <thead><tr><th>{% translate "Name" %}</th><th>{% translate "Institution" %}</th><th>{% translate "Certificate no." %}</th><th>{% translate "Status" %}</th><th><span class="sr-only">{% translate "Download" %}</span></th></tr></thead>
+          <tbody>
+            {% for p in people %}
+              <tr>
+                <td><a class="link" href="{% url 'mentor_learner' p.user.pk %}">{{ p.user.profile.certificate_name }}</a></td>
+                <td>{{ p.award.institution|default:"—" }}</td>
+                <td class="mono">{{ p.cert.certificate_no|default:"—" }}</td>
+                <td>{% if not p.cert %}{% translate "not issued" %}{% elif p.cert.status == "issued" %}<span class="chip chip--ok">{% translate "issued" %}</span>{% else %}{% translate "revoked" %}{% endif %}</td>
+                <td>{% if p.cert and p.cert.status == "issued" %}<a class="link" href="{% url 'mentor_direct_download' p.cert.pk %}">{% icon "download" "sm" %} {% translate "PDF" %}</a>{% if full_allowed %} · <a class="link" href="{% url 'mentor_direct_download' p.cert.pk %}?pages=all">{% translate "both pages" %}</a>{% endif %}{% endif %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="muted">{% translate "Nobody has been issued a direct certificate in this batch yet." %}</p>
+    {% endif %}
+  </section>
+{% endblock %}

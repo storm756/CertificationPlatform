@@ -132,8 +132,38 @@ def pdf_file(cert: Certificate) -> Path | None:
     return path
 
 
-def _write_pdf(certificate_no: str, year: int, data: bytes) -> tuple[str, Path]:
-    relative = f"certificates/{year}/{certificate_no}.pdf"
+def page1_file(cert: Certificate) -> Path | None:
+    """A direct certificate's page-1-only PDF (stored beside the full one), or None."""
+    if not cert.pdf_path or not cert.snapshot.get("page1_sha256"):
+        return None
+    root = (private_root() / "certificates").resolve()
+    path = (private_root() / cert.pdf_path.replace(".pdf", ".p1.pdf")).resolve()
+    if root not in path.parents or not path.is_file():
+        return None
+    return path
+
+
+def checked_pdf(cert: Certificate, *, pages: str = "default") -> bytes | None:
+    """The bytes to hand out, checked against the hash fixed at issue, or None.
+
+    A direct certificate hands out page 1 only unless pages="all" (admins and mentors)."""
+    if cert.holder_erased:
+        return None
+    if cert.snapshot.get("direct") and pages != "all":
+        path, digest = page1_file(cert), cert.snapshot.get("page1_sha256")
+    else:
+        path, digest = pdf_file(cert), cert.pdf_sha256
+    if path is None:
+        return None
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != digest:
+        logger.error("certificate %s: a stored PDF does not match its sha256", cert.pk)
+        return None
+    return data
+
+
+def _write_pdf(certificate_no: str, year: int, data: bytes, suffix: str = "") -> tuple[str, Path]:
+    relative = f"certificates/{year}/{certificate_no}{suffix}.pdf"
     path = private_root() / relative
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("xb") as handle:  # never overwrite: a number is used once
@@ -152,23 +182,50 @@ def _unused_code() -> str:
 # --- issue -------------------------------------------------------------------------------------
 
 
+def _direct_result(award, now):
+    """A result-shaped record for build_snapshot from a direct award (no attempts exist)."""
+    from types import SimpleNamespace
+
+    overall = policy.round1(award.overall)
+    return SimpleNamespace(
+        achieved_at=now,
+        grade=policy.grade(overall),
+        overall_shown=overall,
+        modules_shown=overall,
+        final_shown=overall,
+        modules=[],
+        eligible=True,
+        blockers=[],
+    )
+
+
 def issue(user, *, actor=None, auto=False, request=None, now=None) -> Certificate:
     """Issue the learner's certificate, or raise NotEligible / AlreadyIssued.
 
     The serial is taken inside the transaction; if anything fails after that, the serial is
-    skipped (never reused) and the PDF written so far is deleted.
+    skipped (never reused) and the PDFs written so far are deleted.
+
+    A learner with a DirectAward gets a direct certificate: the same number, code, design and
+    verify page, but the result comes from the award, and a page-1-only PDF is kept beside the
+    full one (the learner's copy). The full PDF is for admins and mentors.
     """
+    from .models import DirectAward
+
     now = now or timezone.now()
-    written = None
+    written = []
     try:
         with transaction.atomic():
             User.objects.select_for_update().get(pk=user.pk)
             existing = Certificate.objects.filter(user_id=user.pk, status=CertificateStatus.ISSUED).first()  # fmt: skip
             if existing:
                 raise AlreadyIssued(existing)
-            result = compute_results([user.pk])[user.pk]
-            if not result.eligible:
-                raise NotEligible(result.blockers)
+            award = DirectAward.objects.filter(user_id=user.pk).first()
+            if award is not None:
+                result = _direct_result(award, now)
+            else:
+                result = compute_results([user.pk])[user.pk]
+                if not result.eligible:
+                    raise NotEligible(result.blockers)
             batch = Enrolment.objects.select_related("batch").get(user_id=user.pk).batch
             learner = User.objects.select_related("profile").get(pk=user.pk)
             if not certificate_name_ok(learner.profile.certificate_name):
@@ -178,8 +235,17 @@ def issue(user, *, actor=None, auto=False, request=None, now=None) -> Certificat
             number = codes.certificate_number(settings.CERTIFICATE_PREFIX, local.year, batch.centre_code, serial)  # fmt: skip
             code = _unused_code()
             snapshot = build_snapshot(learner, result, batch, local)
+            if award is not None:
+                snapshot["direct"] = True
+                snapshot["institution"] = award.institution
+                one, _ = pdf.render(
+                    snapshot, certificate_no=number, verify_code=code, one_page=True
+                )
+                written.append(_write_pdf(number, local.year, one, ".p1")[1])
+                snapshot["page1_sha256"] = hashlib.sha256(one).hexdigest()
             data, _ = pdf.render(snapshot, certificate_no=number, verify_code=code)
-            relative, written = _write_pdf(number, local.year, data)
+            relative, path = _write_pdf(number, local.year, data)
+            written.append(path)
             cert = Certificate.objects.create(
                 user_id=user.pk,
                 serial=serial,
@@ -201,10 +267,11 @@ def issue(user, *, actor=None, auto=False, request=None, now=None) -> Certificat
                 batch=batch.pk,
                 serial=serial,
                 auto=auto,
+                direct=award is not None,
             )
     except Exception:
-        if written is not None:
-            written.unlink(missing_ok=True)
+        for path in written:
+            path.unlink(missing_ok=True)
         raise
     return cert
 

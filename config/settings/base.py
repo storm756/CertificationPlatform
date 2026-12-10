@@ -335,3 +335,9 @@ PEOPLE_PHOTO_DIR = Path(env("PEOPLE_PHOTO_DIR", str(BASE_DIR / "content-data" / 
 # Staging only: show draft translations in assessments too, so native reviewers can check every
 # question on the real pages. Prod keeps D24 (reviewed wording only in assessments).
 TRANSLATION_DRAFTS_IN_ASSESSMENTS = False
+
+# The real mail backend behind apps.core.mail.SkipPlaceholderBackend (set per environment).
+EMAIL_INNER_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+# Direct certificates (D38): learners get page 1 only. Turn on to let admins and mentors also
+# download both pages (the scorecard with the awarded marks).
+DIRECT_CERTIFICATE_FULL_DOWNLOAD = False

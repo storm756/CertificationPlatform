@@ -81,6 +81,9 @@ def batch_overview(batch, now=None) -> dict:
         )
     )
     activity = _last_activity(ids)
+    from apps.certificates.models import DirectAward
+
+    imported = set(DirectAward.objects.filter(user_id__in=ids).values_list("user_id", flat=True))
     modules = []
     if results:
         modules = [(m.number, m.title) for m in next(iter(results.values())).modules]
@@ -91,8 +94,8 @@ def batch_overview(batch, now=None) -> dict:
             {
                 "number": m.number,
                 "value": m.shown,
-                "fail": bool(m.parts) and m.shown < HEAT_FAIL,
-                "parts": bool(m.parts),
+                "fail": bool(m.parts) and m.shown < HEAT_FAIL and e.user_id not in imported,
+                "parts": bool(m.parts) and e.user_id not in imported,
             }
             for m in r.modules
         ]
@@ -122,6 +125,8 @@ def batch_overview(batch, now=None) -> dict:
             "last_activity": last,
         }
         rows.append(row)
+        if e.user_id in imported:
+            reasons = []  # a direct certificate: never "stuck" (D38)
         if reasons and e.user.status == "active":
             stuck.append({**row, "reasons": reasons})
         if r.eligible:
