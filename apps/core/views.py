@@ -13,6 +13,29 @@ from .faq import FAQ
 
 PUBLIC_CACHE = "public, max-age=300"
 
+LEARNER_COUNT_CACHE = "landing:learner-count"
+LEARNER_COUNT_MIN = 50  # below this the homepage shows no count at all
+
+
+def shown_learner_count() -> int | None:
+    """Learners registered so far, rounded down for the homepage ("250+"), or None while small.
+
+    Under 100 it rounds to 10s, above to 50s, so the number is honest ("at least") and tidy.
+    Counted once every 10 minutes: mentors, admins and disabled accounts are not learners.
+    """
+    from django.core.cache import cache
+
+    from apps.accounts.models import Role, User, UserStatus
+
+    count = cache.get(LEARNER_COUNT_CACHE)
+    if count is None:
+        count = User.objects.filter(role=Role.LEARNER).exclude(status=UserStatus.DISABLED).count()
+        cache.set(LEARNER_COUNT_CACHE, count, 600)
+    if count < LEARNER_COUNT_MIN:
+        return None
+    step = 10 if count < 100 else 50
+    return count // step * step
+
 
 def home(request):
     """The public landing page (Stage 9).
@@ -36,6 +59,7 @@ def home(request):
             "faq": [(q, a) for q, a, on_landing in FAQ if on_landing],
             "people": people.people_to_show(),
             "signed_in": request.user.is_authenticated,
+            "learner_count": shown_learner_count(),
         },
     )
 

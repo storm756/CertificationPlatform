@@ -30,6 +30,9 @@
             <a class="btn btn-ghost-dark btn-lg" href="{{ login_url }}">{% translate "Sign in" %}</a>
           {% endif %}
         </div>
+        {% if learner_count %}
+          <p class="hero-count"><strong class="hero-count__num" data-count-to="{{ learner_count }}">{{ learner_count }}+</strong> <span>{% translate "learners have joined so far" %}</span></p>
+        {% endif %}
         <ul class="hero-facts" aria-label="{% translate 'Programme at a glance' %}">
           <li>{% icon "layers" %} <span>{% translate "9 modules + capstone" %}</span></li>
           <li>{% icon "lock" %} <span>{% translate "Free, sign in to learn" %}</span></li>

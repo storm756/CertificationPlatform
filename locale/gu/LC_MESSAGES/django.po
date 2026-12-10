@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ccfr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 02:56+0530\n"
+"POT-Creation-Date: 2026-12-10 13:20+0530\n"
 "PO-Revision-Date: 2026-11-13 21:00+0530\n"
 "Language-Team: CCFR translators (drafts pending review)\n"
 "Language: gu\n"
@@ -171,7 +171,7 @@ msgstr "તમારી બેચનો અંતિમ પરીક્ષા �
 # draft: needs review
 #: apps/assessments/models.py:63 apps/questions/models.py:27
 #: templates/assessments/programme_intro.html:3 templates/assessments/programme_intro.html:7
-#: templates/certificates/mine.html:38 templates/landing.html:145 templates/learn/catalogue.html:30
+#: templates/certificates/mine.html:38 templates/landing.html:148 templates/learn/catalogue.html:30
 #: templates/progress/dashboard.html:64
 msgid "Final exam"
 msgstr "અંતિમ પરીક્ષા"
@@ -311,7 +311,7 @@ msgid "Read"
 msgstr "વાંચો"
 
 # draft: needs review
-#: apps/content/views.py:27 templates/landing.html:45
+#: apps/content/views.py:27 templates/landing.html:48
 msgid "Practise"
 msgstr "અભ્યાસ કરો"
 
@@ -1144,7 +1144,7 @@ msgstr ""
 # draft: needs review
 #: templates/account/login.html:3 templates/account/login.html:34
 #: templates/assessments/attempt.html:26 templates/components/header.html:73
-#: templates/landing.html:30 templates/landing.html:308 templates/registration/register.html:23
+#: templates/landing.html:30 templates/landing.html:311 templates/registration/register.html:23
 msgid "Sign in"
 msgstr "સાઇન ઇન કરો"
 
@@ -1328,7 +1328,7 @@ msgstr "ઇન્ટરઍક્ટિવ"
 
 # draft: needs review
 #: templates/assessments/_question_panel.html:11 templates/assessments/preview.html:27
-#: templates/landing.html:173 templates/learn/module.html:61
+#: templates/landing.html:176 templates/learn/module.html:61
 msgid "Multiple choice"
 msgstr "બહુવિકલ્પ"
 
@@ -1758,19 +1758,19 @@ msgid "Module"
 msgstr "મોડ્યુલ"
 
 # draft: needs review
-#: templates/assessments/programme_result.html:33 templates/landing.html:149
+#: templates/assessments/programme_result.html:33 templates/landing.html:152
 #: templates/progress/dashboard.html:67 templates/registration/register.html:42
 msgid "Strong"
 msgstr "મજબૂત"
 
 # draft: needs review
-#: templates/assessments/programme_result.html:33 templates/landing.html:150
+#: templates/assessments/programme_result.html:33 templates/landing.html:153
 #: templates/progress/dashboard.html:67
 msgid "OK"
 msgstr "ઠીક"
 
 # draft: needs review
-#: templates/assessments/programme_result.html:33 templates/landing.html:151
+#: templates/assessments/programme_result.html:33 templates/landing.html:154
 #: templates/progress/dashboard.html:67
 msgid "Needs work"
 msgstr "સુધારાની જરૂર"
@@ -1784,7 +1784,7 @@ msgstr ""
 
 # draft: needs review
 #: templates/assessments/programme_result.html:42 templates/assessments/result.html:56
-#: templates/landing.html:155
+#: templates/landing.html:158
 msgid "Try again"
 msgstr "ફરી પ્રયાસ કરો"
 
@@ -1993,7 +1993,7 @@ msgid "Certificate revoked"
 msgstr "પ્રમાણપત્ર રદ"
 
 # draft: needs review
-#: templates/certificates/mine.html:8 templates/landing.html:229
+#: templates/certificates/mine.html:8 templates/landing.html:232
 msgid "Your certificate"
 msgstr "તમારું પ્રમાણપત્ર"
 
@@ -2277,7 +2277,7 @@ msgid "Cancel"
 msgstr "રદ કરો"
 
 # draft: needs review
-#: templates/components/confirm_dialog.html:10 templates/landing.html:27 templates/landing.html:305
+#: templates/components/confirm_dialog.html:10 templates/landing.html:27 templates/landing.html:308
 #: templates/learn/module.html:23
 msgid "Continue"
 msgstr "આગળ વધો"
@@ -2368,7 +2368,7 @@ msgid "Staff tools"
 msgstr "સ્ટાફ ટૂલ્સ"
 
 # draft: needs review
-#: templates/components/header.html:32 templates/landing.html:285
+#: templates/components/header.html:32 templates/landing.html:288
 #: templates/staff/question_edit.html:7 templates/staff/question_list.html:3
 #: templates/staff/question_list.html:7 templates/staff/question_list.html:15
 msgid "Questions"
@@ -2515,284 +2515,289 @@ msgstr ""
 "તમારી ગતિએ, તમારા ફોન પર, ચકાસી શકાય તેવું %(short)s પ્રમાણપત્ર મેળવો."
 
 # draft: needs review
-#: templates/landing.html:29 templates/landing.html:307
+#: templates/landing.html:29 templates/landing.html:310
 msgid "Start certification"
 msgstr "પ્રમાણન શરૂ કરો"
 
 # draft: needs review
-#: templates/landing.html:33
+#: templates/landing.html:34
+msgid "learners have joined so far"
+msgstr "શીખનારાઓ અત્યાર સુધીમાં જોડાયા છે"
+
+# draft: needs review
+#: templates/landing.html:36
 msgid "Programme at a glance"
 msgstr "કાર્યક્રમ એક નજરે"
 
 # draft: needs review
-#: templates/landing.html:34
+#: templates/landing.html:37
 msgid "9 modules + capstone"
 msgstr "9 મોડ્યુલ + કેપસ્ટોન"
 
 # draft: needs review
-#: templates/landing.html:35
+#: templates/landing.html:38
 msgid "Free, sign in to learn"
 msgstr "મફત, શીખવા માટે સાઇન ઇન કરો"
 
 # draft: needs review
-#: templates/landing.html:36
+#: templates/landing.html:39
 msgid "4 languages"
 msgstr "4 ભાષાઓ"
 
 # draft: needs review
-#: templates/landing.html:41
+#: templates/landing.html:44
 msgid "Your route to certification. Choose a stage to see what it involves."
 msgstr "પ્રમાણન સુધીનો તમારો માર્ગ. કોઈ તબક્કો પસંદ કરો અને જુઓ કે તેમાં શું છે."
 
 # draft: needs review
-#: templates/landing.html:43
+#: templates/landing.html:46
 msgid "Learn"
 msgstr "શીખો"
 
 # draft: needs review
-#: templates/landing.html:47 templates/learn/_outline.html:12
+#: templates/landing.html:50 templates/learn/_outline.html:12
 msgid "Assess"
 msgstr "મૂલ્યાંકન"
 
 # draft: needs review
-#: templates/landing.html:49
+#: templates/landing.html:52
 msgid "Certify"
 msgstr "પ્રમાણિત થાઓ"
 
 # draft: needs review
-#: templates/landing.html:52
+#: templates/landing.html:55
 msgid "Stage 1 of 4"
 msgstr "તબક્કો 1 / 4"
 
 # draft: needs review
-#: templates/landing.html:53
+#: templates/landing.html:56
 msgid "Learn at your own pace"
 msgstr "તમારી ગતિએ શીખો"
 
 # draft: needs review
-#: templates/landing.html:54
+#: templates/landing.html:57
 msgid "A short film, six or seven readings and a handout for every module"
 msgstr "દરેક મોડ્યુલમાં એક ટૂંકી ફિલ્મ, છ-સાત પાઠ અને એક હેન્ડઆઉટ"
 
 # draft: needs review
-#: templates/landing.html:54
+#: templates/landing.html:57
 msgid "Once you are signed in, nothing is locked, so revisit any topic whenever you like"
 msgstr "સાઇન ઇન કર્યા પછી કંઈ પણ બંધ નથી, તેથી ગમે ત્યારે કોઈ પણ વિષય પર પાછા ફરો"
 
 # draft: needs review
-#: templates/landing.html:54
+#: templates/landing.html:57
 msgid "Designed for a phone screen and a 4G connection"
 msgstr "ફોન સ્ક્રીન અને 4G કનેક્શન માટે બનાવેલું"
 
 # draft: needs review
-#: templates/landing.html:57
+#: templates/landing.html:60
 msgid "Stage 2 of 4"
 msgstr "તબક્કો 2 / 4"
 
 # draft: needs review
-#: templates/landing.html:58
+#: templates/landing.html:61
 msgid "Practise with real situations"
 msgstr "વાસ્તવિક પરિસ્થિતિઓ સાથે અભ્યાસ કરો"
 
 # draft: needs review
-#: templates/landing.html:59
+#: templates/landing.html:62
 msgid "Myth-or-fact checks and a practice quiz in every module"
 msgstr "દરેક મોડ્યુલમાં માન્યતા-કે-હકીકત તપાસ અને અભ્યાસ ક્વિઝ"
 
 # draft: needs review
-#: templates/landing.html:59
+#: templates/landing.html:62
 msgid "Interactive challenges: spot, sort, match, chat and more"
 msgstr "ઇન્ટરેક્ટિવ પડકારો: ઓળખો, વર્ગીકરણ કરો, જોડો, વાતચીત કરો અને ઘણું બધું"
 
 # draft: needs review
-#: templates/landing.html:59
+#: templates/landing.html:62
 msgid "Get ready for the final with plenty of practice"
 msgstr "ભરપૂર પ્રેક્ટિસ સાથે અંતિમ પરીક્ષાની તૈયારી કરો"
 
 # draft: needs review
-#: templates/landing.html:62
+#: templates/landing.html:65
 msgid "Stage 3 of 4"
 msgstr "તબક્કો 3 / 4"
 
 # draft: needs review
-#: templates/landing.html:63
+#: templates/landing.html:66
 msgid "Show what you know"
 msgstr "તમે શું જાણો છો તે બતાવો"
 
 # draft: needs review
-#: templates/landing.html:64
+#: templates/landing.html:67
 msgid "Each module ends with a multiple-choice part and an interactive part"
 msgstr "દરેક મોડ્યુલના અંતે એક બહુવિકલ્પ ભાગ અને એક ઇન્ટરેક્ટિવ ભાગ હોય છે"
 
 # draft: needs review
-#: templates/landing.html:64
+#: templates/landing.html:67
 #, python-format
 msgid "The pass mark is 50%% and your best attempt counts"
 msgstr "પાસ ગુણ 50%% છે અને તમારો શ્રેષ્ઠ પ્રયત્ન ગણાય છે"
 
 # draft: needs review
-#: templates/landing.html:64
+#: templates/landing.html:67
 msgid "You get your score and a hint for every question to revisit"
 msgstr "તમને તમારો સ્કોર અને ફરી જોવાના દરેક પ્રશ્ન માટે એક સંકેત મળે છે"
 
 # draft: needs review
-#: templates/landing.html:67
+#: templates/landing.html:70
 msgid "Stage 4 of 4"
 msgstr "તબક્કો 4 / 4"
 
 # draft: needs review
-#: templates/landing.html:68
+#: templates/landing.html:71
 msgid "Earn a verifiable certificate"
 msgstr "ચકાસી શકાય તેવું પ્રમાણપત્ર મેળવો"
 
 # draft: needs review
-#: templates/landing.html:69
+#: templates/landing.html:72
 #, python-format
 msgid "Final result: 50%% module assessments + 50%% final exam"
 msgstr "અંતિમ પરિણામ: 50%% મોડ્યુલ મૂલ્યાંકન + 50%% અંતિમ પરીક્ષા"
 
 # draft: needs review
-#: templates/landing.html:69
+#: templates/landing.html:72
 msgid "Download your certificate from your dashboard"
 msgstr "તમારું પ્રમાણપત્ર ડેશબોર્ડ પરથી ડાઉનલોડ કરો"
 
 # draft: needs review
-#: templates/landing.html:69
+#: templates/landing.html:72
 msgid "A QR code lets anyone confirm it is genuine"
 msgstr "QR કોડથી કોઈ પણ ખાતરી કરી શકે કે તે અસલી છે"
 
 # draft: needs review
-#: templates/landing.html:77
+#: templates/landing.html:80
 msgid "Programme facts"
 msgstr "કાર્યક્રમની હકીકતો"
 
 # draft: needs review
-#: templates/landing.html:79
+#: templates/landing.html:82
 msgid "counted modules, plus a capstone simulation"
 msgstr "ગણાતા મોડ્યુલ, સાથે એક કેપસ્ટોન સિમ્યુલેશન"
 
 # draft: needs review
-#: templates/landing.html:80
+#: templates/landing.html:83
 msgid "marks per module: multiple choice 50 + interactive 50"
 msgstr "દરેક મોડ્યુલના ગુણ: બહુવિકલ્પ 50 + ઇન્ટરેક્ટિવ 50"
 
 # draft: needs review
-#: templates/landing.html:81
+#: templates/landing.html:84
 msgid "pass mark for every module and for the final"
 msgstr "દરેક મોડ્યુલ અને અંતિમ પરીક્ષા માટે પાસ થવાના ગુણ"
 
 # draft: needs review
-#: templates/landing.html:82
+#: templates/landing.html:85
 msgid "interactive challenge formats, as well as multiple choice"
 msgstr "ઇન્ટરેક્ટિવ પડકાર પ્રકારો, સાથે બહુવિકલ્પ"
 
 # draft: needs review
-#: templates/landing.html:91
+#: templates/landing.html:94
 msgid "A quick first-response check"
 msgstr "પ્રાથમિક પ્રતિસાદની ઝડપી તપાસ"
 
 # draft: needs review
-#: templates/landing.html:92
+#: templates/landing.html:95
 msgid "Something just happened. What first?"
 msgstr "હમણાં જ કંઈક બન્યું છે. પહેલા શું કરવું?"
 
 # draft: needs review
-#: templates/landing.html:93
+#: templates/landing.html:96
 msgid "Situations"
 msgstr "પરિસ્થિતિઓ"
 
 # draft: needs review
-#: templates/landing.html:94
+#: templates/landing.html:97
 msgid "Money just left my account"
 msgstr "મારા ખાતામાંથી હમણાં જ પૈસા ગયા"
 
 # draft: needs review
-#: templates/landing.html:95
+#: templates/landing.html:98
 msgid "A video call says I am arrested"
 msgstr "વિડિયો કૉલમાં કહ્યું કે મારી ધરપકડ થઈ છે"
 
 # draft: needs review
-#: templates/landing.html:96
+#: templates/landing.html:99
 msgid "Someone asked for my WhatsApp code"
 msgstr "કોઈએ મારો WhatsApp કોડ માગ્યો"
 
 # draft: needs review
-#: templates/landing.html:97
+#: templates/landing.html:100
 msgid "A strange SMS, nothing lost"
 msgstr "એક વિચિત્ર SMS, કંઈ ગુમાવ્યું નથી"
 
 # draft: needs review
-#: templates/landing.html:101
+#: templates/landing.html:104
 msgid "Within the hour"
 msgstr "એક કલાકની અંદર"
 
 # draft: needs review
-#: templates/landing.html:101
+#: templates/landing.html:104
 msgid "Call 1930, then your bank's own number."
 msgstr "1930 પર કૉલ કરો, પછી તમારી બેંકના પોતાના નંબર પર."
 
 # draft: needs review
-#: templates/landing.html:101
+#: templates/landing.html:104
 msgid "The first hour gives the best chance of a hold."
 msgstr "પહેલા કલાકમાં પૈસા અટકાવવાની સૌથી સારી તક હોય છે."
 
 # draft: needs review
-#: templates/landing.html:102
+#: templates/landing.html:105
 msgid "Right now"
 msgstr "હમણાં જ"
 
 # draft: needs review
-#: templates/landing.html:102
+#: templates/landing.html:105
 msgid "Hang up. There is no digital arrest."
 msgstr "કૉલ કાપી નાખો. ડિજિટલ ધરપકડ જેવું કંઈ હોતું નથી."
 
 # draft: needs review
-#: templates/landing.html:102
+#: templates/landing.html:105
 msgid "If you paid, call 1930. If you feel unsafe, call 112."
 msgstr "જો તમે પૈસા ચૂકવ્યા હોય, તો 1930 પર કૉલ કરો. જો તમને અસુરક્ષિત લાગે, તો 112 પર કૉલ કરો."
 
 # draft: needs review
-#: templates/landing.html:103
+#: templates/landing.html:106
 msgid "Today"
 msgstr "આજે જ"
 
 # draft: needs review
-#: templates/landing.html:103
+#: templates/landing.html:106
 msgid "Never read it out. Turn on two-step verification."
 msgstr "કોડ ક્યારેય ન કહો. ટૂ-સ્ટેપ વેરિફિકેશન ચાલુ કરો."
 
 # draft: needs review
-#: templates/landing.html:103
+#: templates/landing.html:106
 msgid "That code moves your WhatsApp to their phone."
 msgstr "એ કોડ તમારું WhatsApp તેમના ફોન પર લઈ જાય છે."
 
 # draft: needs review
-#: templates/landing.html:104
+#: templates/landing.html:107
 msgid "Within two days"
 msgstr "બે દિવસની અંદર"
 
 # draft: needs review
-#: templates/landing.html:104
+#: templates/landing.html:107
 msgid "Report it on Chakshu at sancharsaathi.gov.in."
 msgstr "sancharsaathi.gov.in પર ચક્ષુ પર તેની ફરિયાદ કરો."
 
 # draft: needs review
-#: templates/landing.html:104
+#: templates/landing.html:107
 msgid "Then delete it. Never open its link again."
 msgstr "પછી તેને ડિલીટ કરો. તેની લિંક ફરી ક્યારેય ન ખોલો."
 
 # draft: needs review
-#: templates/landing.html:114
+#: templates/landing.html:117
 msgid "The programme"
 msgstr "કાર્યક્રમ"
 
 # draft: needs review
-#: templates/landing.html:115
+#: templates/landing.html:118
 msgid "Nine modules and a capstone"
 msgstr "નવ મોડ્યુલ અને એક કેપસ્ટોન"
 
 # draft: needs review
-#: templates/landing.html:116
+#: templates/landing.html:119
 msgid ""
 "Each module has a short film, six or seven readings, a handout and practice checks, and ends in a "
 "two-part assessment. Sign in to open any module."
@@ -2801,58 +2806,58 @@ msgstr ""
 "ભાગનું મૂલ્યાંકન હોય છે. કોઈ પણ મોડ્યુલ ખોલવા માટે સાઇન ઇન કરો."
 
 # draft: needs review
-#: templates/landing.html:124
+#: templates/landing.html:127
 msgid "Not graded."
 msgstr "ગુણ આપવામાં આવતા નથી."
 
 # draft: needs review
-#: templates/landing.html:124
+#: templates/landing.html:127
 #, python-format
 msgid "About %(h)s h · 100 marks"
 msgstr "લગભગ %(h)s કલાક · 100 ગુણ"
 
 # draft: needs review
-#: templates/landing.html:124
+#: templates/landing.html:127
 msgid "100 marks"
 msgstr "100 ગુણ"
 
 # draft: needs review
-#: templates/landing.html:129
+#: templates/landing.html:132
 msgid "Open the modules"
 msgstr "મોડ્યુલ ખોલો"
 
 # draft: needs review
-#: templates/landing.html:129
+#: templates/landing.html:132
 msgid "Register to start learning"
 msgstr "શીખવાનું શરૂ કરવા નોંધણી કરો"
 
 # draft: needs review
-#: templates/landing.html:137
+#: templates/landing.html:140
 msgid "How certification works"
 msgstr "પ્રમાણન કેવી રીતે થાય છે"
 
 # draft: needs review
-#: templates/landing.html:138
+#: templates/landing.html:141
 msgid "Fair, transparent and built to help you pass."
 msgstr "ન્યાયી, પારદર્શક અને તમને પાસ થવામાં મદદ કરવા માટે બનાવેલું."
 
 # draft: needs review
-#: templates/landing.html:142
+#: templates/landing.html:145
 msgid "Your final result"
 msgstr "તમારું અંતિમ પરિણામ"
 
 # draft: needs review
-#: templates/landing.html:143
+#: templates/landing.html:146
 msgid "Your result is 50 percent module assessments and 50 percent final exam"
 msgstr "તમારું પરિણામ 50 ટકા મોડ્યુલ મૂલ્યાંકન અને 50 ટકા અંતિમ પરીક્ષાથી બને છે"
 
 # draft: needs review
-#: templates/landing.html:144
+#: templates/landing.html:147
 msgid "Module assessments"
 msgstr "મોડ્યુલ મૂલ્યાંકન"
 
 # draft: needs review
-#: templates/landing.html:147
+#: templates/landing.html:150
 msgid ""
 "Your best attempt at each module counts. After the final, you see how you did in each module as a "
 "band:"
@@ -2861,30 +2866,30 @@ msgstr ""
 "પ્રદર્શન એક શ્રેણી તરીકે જુઓ છો:"
 
 # draft: needs review
-#: templates/landing.html:155
+#: templates/landing.html:158
 msgid "Try again as often as your batch allows. Only your best attempt counts."
 msgstr ""
 "તમારી બેચ જેટલી વાર પરવાનગી આપે તેટલી વાર ફરી પ્રયત્ન કરો. ફક્ત તમારો શ્રેષ્ઠ પ્રયત્ન ગણાય છે."
 
 # draft: needs review
-#: templates/landing.html:156
+#: templates/landing.html:159
 msgid "Hints, not answers"
 msgstr "સંકેત, જવાબ નહીં"
 
 # draft: needs review
-#: templates/landing.html:156
+#: templates/landing.html:159
 msgid ""
 "After each module assessment you see your score, which questions to revisit, and a hint for each."
 msgstr ""
 "દરેક મોડ્યુલ મૂલ્યાંકન પછી તમે તમારો સ્કોર, ફરી જોવાના પ્રશ્નો અને દરેક માટે એક સંકેત જુઓ છો."
 
 # draft: needs review
-#: templates/landing.html:157
+#: templates/landing.html:160
 msgid "A clear route to the final"
 msgstr "અંતિમ પરીક્ષા સુધીનો સ્પષ્ટ માર્ગ"
 
 # draft: needs review
-#: templates/landing.html:157
+#: templates/landing.html:160
 msgid ""
 "The final unlocks once you have done the pre-test and answered every question in every counted "
 "module part."
@@ -2893,27 +2898,27 @@ msgstr ""
 "છે."
 
 # draft: needs review
-#: templates/landing.html:158
+#: templates/landing.html:161
 msgid "Scored securely"
 msgstr "સુરક્ષિત ગુણાંકન"
 
 # draft: needs review
-#: templates/landing.html:158
+#: templates/landing.html:161
 msgid "All marking happens on the server, so results are fair and consistent for everyone."
 msgstr "બધું ગુણાંકન સર્વર પર થાય છે, તેથી પરિણામો બધા માટે ન્યાયી અને એકસરખા રહે છે."
 
 # draft: needs review
-#: templates/landing.html:168
+#: templates/landing.html:171
 msgid "Interactive learning"
 msgstr "ઇન્ટરેક્ટિવ શિક્ષણ"
 
 # draft: needs review
-#: templates/landing.html:169
+#: templates/landing.html:172
 msgid "Practise by doing, not just reading."
 msgstr "ફક્ત વાંચીને નહીં, કરીને પ્રેક્ટિસ કરો."
 
 # draft: needs review
-#: templates/landing.html:170
+#: templates/landing.html:173
 msgid ""
 "Challenges put you in realistic situations: spot the warning signs, sort the evidence, talk to "
 "someone who has just been scammed. Everything works with a tap or the keyboard."
@@ -2922,102 +2927,102 @@ msgstr ""
 "છેતરાયેલી વ્યક્તિ સાથે વાત કરો. બધું ટૅપ અથવા કીબોર્ડથી ચાલે છે."
 
 # draft: needs review
-#: templates/landing.html:173
+#: templates/landing.html:176
 msgid "Choose the best response to a situation."
 msgstr "પરિસ્થિતિ માટે શ્રેષ્ઠ જવાબ પસંદ કરો."
 
 # draft: needs review
-#: templates/landing.html:174
+#: templates/landing.html:177
 msgid "Spot the signs"
 msgstr "સંકેતો ઓળખો"
 
 # draft: needs review
-#: templates/landing.html:174
+#: templates/landing.html:177
 msgid "Read a message and tap every warning sign."
 msgstr "સંદેશ વાંચો અને દરેક ચેતવણી સંકેત પર ટૅપ કરો."
 
 # draft: needs review
-#: templates/landing.html:175
+#: templates/landing.html:178
 msgid "Tap the picture"
 msgstr "ચિત્ર પર ટૅપ કરો"
 
 # draft: needs review
-#: templates/landing.html:175
+#: templates/landing.html:178
 msgid "Tap the risky devices or settings in a picture."
 msgstr "ચિત્રમાં જોખમી ઉપકરણો અથવા સેટિંગ્સ પર ટૅપ કરો."
 
 # draft: needs review
-#: templates/landing.html:176
+#: templates/landing.html:179
 msgid "Sort board"
 msgstr "વર્ગીકરણ બોર્ડ"
 
 # draft: needs review
-#: templates/landing.html:176
+#: templates/landing.html:179
 msgid "Place each item into the right group."
 msgstr "દરેક વસ્તુને યોગ્ય જૂથમાં મૂકો."
 
 # draft: needs review
-#: templates/landing.html:177
+#: templates/landing.html:180
 msgid "Connect the pairs"
 msgstr "જોડીઓ મેળવો"
 
 # draft: needs review
-#: templates/landing.html:177
+#: templates/landing.html:180
 msgid "Connect each item with the one it belongs to."
 msgstr "દરેક વસ્તુને તેની યોગ્ય જોડી સાથે મેળવો."
 
 # draft: needs review
-#: templates/landing.html:178
+#: templates/landing.html:181
 msgid "Put in order"
 msgstr "ક્રમમાં ગોઠવો"
 
 # draft: needs review
-#: templates/landing.html:178
+#: templates/landing.html:181
 msgid "Put response steps in sequence with the move buttons."
 msgstr "ખસેડવાના બટનોથી પ્રતિસાદના પગલાં ક્રમમાં ગોઠવો."
 
 # draft: needs review
-#: templates/landing.html:179
+#: templates/landing.html:182
 msgid "Build the reply"
 msgstr "જવાબ બનાવો"
 
 # draft: needs review
-#: templates/landing.html:179
+#: templates/landing.html:182
 msgid "Assemble a reply from cards, one for each step."
 msgstr "દરેક પગલા માટે એક કાર્ડ પસંદ કરીને જવાબ બનાવો."
 
 # draft: needs review
-#: templates/landing.html:180
+#: templates/landing.html:183
 msgid "Fix the settings"
 msgstr "સેટિંગ્સ સુધારો"
 
 # draft: needs review
-#: templates/landing.html:180
+#: templates/landing.html:183
 msgid "Change the unsafe settings on a mock device."
 msgstr "નમૂના ઉપકરણ પર અસુરક્ષિત સેટિંગ્સ બદલો."
 
 # draft: needs review
-#: templates/landing.html:181
+#: templates/landing.html:184
 msgid "Dial it in"
 msgstr "સાચી સંખ્યા પસંદ કરો"
 
 # draft: needs review
-#: templates/landing.html:181
+#: templates/landing.html:184
 msgid "Set the right number: hours, days, limits."
 msgstr "સાચી સંખ્યા નક્કી કરો: કલાક, દિવસ, મર્યાદા."
 
 # draft: needs review
-#: templates/landing.html:182
+#: templates/landing.html:185
 msgid "Talk to the person"
 msgstr "વ્યક્તિ સાથે વાત કરો"
 
 # draft: needs review
-#: templates/landing.html:182
+#: templates/landing.html:185
 msgid "Reply step by step to someone who needs help."
 msgstr "મદદની જરૂર હોય તેવી વ્યક્તિને પગલે પગલે જવાબ આપો."
 
 # draft: needs review
-#: templates/landing.html:184
+#: templates/landing.html:187
 msgid ""
 "And more: evidence bags, verdict cards and crosswords. This is an illustration, not real "
 "assessment questions."
@@ -3026,22 +3031,22 @@ msgstr ""
 "નથી."
 
 # draft: needs review
-#: templates/landing.html:194
+#: templates/landing.html:197
 msgid "Module 1"
 msgstr "મોડ્યુલ 1"
 
 # draft: needs review
-#: templates/landing.html:203
+#: templates/landing.html:206
 msgid "Made for your phone, in your language"
 msgstr "તમારા ફોન માટે, તમારી ભાષામાં"
 
 # draft: needs review
-#: templates/landing.html:204
+#: templates/landing.html:207
 msgid "Learn in the language you think in."
 msgstr "જે ભાષામાં તમે વિચારો છો તેમાં શીખો."
 
 # draft: needs review
-#: templates/landing.html:206
+#: templates/landing.html:209
 msgid ""
 "Study in English, Hindi, Marathi or Gujarati and switch any time, even during an assessment. Pages"
 " are light, large and easy to tap, so they work well on an everyday Android phone over 4G."
@@ -3050,12 +3055,12 @@ msgstr ""
 "હળવાં, મોટાં અને ટેપ કરવામાં સરળ છે, તેથી રોજિંદા Android ફોન પર 4G પર પણ સારી રીતે ચાલે છે."
 
 # draft: needs review
-#: templates/landing.html:209
+#: templates/landing.html:212
 msgid "Choose a language"
 msgstr "ભાષા પસંદ કરો"
 
 # draft: needs review
-#: templates/landing.html:214
+#: templates/landing.html:217
 msgid ""
 "The course is in English for now; Hindi, Marathi and Gujarati follow once the translations are "
 "reviewed. Pages are light, large and easy to tap, so they work well on an everyday Android phone "
@@ -3065,27 +3070,27 @@ msgstr ""
 " અને ટૅપ કરવામાં સરળ છે, તેથી તે સામાન્ય Android ફોન પર 4G માં પણ સારી રીતે ચાલે છે."
 
 # draft: needs review
-#: templates/landing.html:217
+#: templates/landing.html:220
 msgid "Mobile-first, with large tap targets"
 msgstr "મોબાઇલ માટે પહેલાં, મોટા ટૅપ બટનો સાથે"
 
 # draft: needs review
-#: templates/landing.html:218
+#: templates/landing.html:221
 msgid "Answers save to your account as you go, so you can pick up on any device"
 msgstr "જવાબો સાથે-સાથે તમારા ખાતામાં સચવાય છે, જેથી તમે કોઈ પણ ડિવાઇસ પર આગળ વધી શકો"
 
 # draft: needs review
-#: templates/landing.html:219
+#: templates/landing.html:222
 msgid "Certificates are issued in English"
 msgstr "પ્રમાણપત્રો અંગ્રેજીમાં આપવામાં આવે છે"
 
 # draft: needs review
-#: templates/landing.html:230
+#: templates/landing.html:233
 msgid "A certificate anyone can verify."
 msgstr "કોઈ પણ ચકાસી શકે તેવું પ્રમાણપત્ર."
 
 # draft: needs review
-#: templates/landing.html:231
+#: templates/landing.html:234
 msgid ""
 "When you are eligible, your certificate appears on your dashboard, ready to download. Every "
 "certificate carries a QR code that opens a public verification page."
@@ -3094,27 +3099,27 @@ msgstr ""
 "પ્રમાણપત્ર પર એક QR કોડ હોય છે જે જાહેર ચકાસણી પાનું ખોલે છે."
 
 # draft: needs review
-#: templates/landing.html:233
+#: templates/landing.html:236
 msgid "Download it securely from the site. It is never sent by email."
 msgstr "તેને સાઇટ પરથી સુરક્ષિત રીતે ડાઉનલોડ કરો. તે ક્યારેય ઈમેલથી મોકલાતું નથી."
 
 # draft: needs review
-#: templates/landing.html:234
+#: templates/landing.html:237
 msgid "The verification page shows only your name, qualification, grade, issue date and status"
 msgstr "ચકાસણી પાના પર ફક્ત તમારું નામ, લાયકાત, ગ્રેડ, તારીખ અને સ્થિતિ દેખાય છે"
 
 # draft: needs review
-#: templates/landing.html:235
+#: templates/landing.html:238
 msgid "Your mentor approves it, or it is issued automatically for your batch"
 msgstr "તમારા મેન્ટર તેને મંજૂર કરે છે, અથવા તમારી બેચ માટે તે આપમેળે જારી થાય છે"
 
 # draft: needs review
-#: templates/landing.html:237
+#: templates/landing.html:240
 msgid "NSQF level and credits shown after approval by the competent authority."
 msgstr "સક્ષમ સત્તાધિકારીની મંજૂરી પછી NSQF સ્તર અને ક્રેડિટ દર્શાવાશે."
 
 # draft: needs review
-#: templates/landing.html:240
+#: templates/landing.html:243
 #, python-format
 msgid ""
 "A sample %(short)s certificate with an invented name, showing the SAKEC and CyberPeace logos, the "
@@ -3124,75 +3129,75 @@ msgstr ""
 "સહીકર્તાઓ અને એક QR કોડ દેખાય છે"
 
 # draft: needs review
-#: templates/landing.html:241
+#: templates/landing.html:244
 msgid "The certificate design. Your name and details are added when it is issued."
 msgstr "પ્રમાણપત્રની ડિઝાઇન. આપતી વખતે તમારું નામ અને વિગતો ઉમેરાય છે."
 
 # draft: needs review
-#: templates/landing.html:250
+#: templates/landing.html:253
 msgid "Leadership"
 msgstr "નેતૃત્વ"
 
 # draft: needs review
-#: templates/landing.html:251
+#: templates/landing.html:254
 msgid "Who runs it"
 msgstr "તેને કોણ ચલાવે છે"
 
 # draft: needs review
-#: templates/landing.html:252
+#: templates/landing.html:255
 msgid "Delivered by the SAKEC Department of Cyber Security with the CyberPeace Foundation."
 msgstr "SAKEC સાયબર સુરક્ષા વિભાગ દ્વારા સાયબરપીસ ફાઉન્ડેશન સાથે સંચાલિત."
 
 # draft: needs review
-#: templates/landing.html:257
+#: templates/landing.html:260
 #, python-format
 msgid "Photo of %(name)s, %(role)s"
 msgstr "%(name)s નો ફોટો, %(role)s"
 
 # draft: needs review
-#: templates/landing.html:262
+#: templates/landing.html:265
 msgid "Leadership team"
 msgstr "નેતૃત્વ ટીમ"
 
 # draft: needs review
-#: templates/landing.html:262
+#: templates/landing.html:265
 msgid "The people who lead the programme will be introduced here soon."
 msgstr "કાર્યક્રમનું નેતૃત્વ કરનાર લોકોનો પરિચય અહીં જલ્દી આપવામાં આવશે."
 
 # draft: needs review
-#: templates/landing.html:271
+#: templates/landing.html:274
 msgid "Delivered together by"
 msgstr "સંયુક્ત રીતે સંચાલિત"
 
 # draft: needs review
-#: templates/landing.html:277
+#: templates/landing.html:280
 msgid ""
 "A CSR initiative by CyberPeace Foundation and Shah & Anchor Kutchhi Engineering College (SAKEC), "
 "Mumbai."
 msgstr "સાયબરપીસ ફાઉન્ડેશન અને શાહ એન્ડ એન્કર કચ્છી એન્જિનિયરિંગ કૉલેજ (SAKEC), મુંબઈની CSR પહેલ."
 
 # draft: needs review
-#: templates/landing.html:286
+#: templates/landing.html:289
 msgid "Good to know before you start"
 msgstr "શરૂ કરતા પહેલાં જાણવા જેવું"
 
 # draft: needs review
-#: templates/landing.html:287
+#: templates/landing.html:290
 msgid "Help centre"
 msgstr "મદદ કેન્દ્ર"
 
 # draft: needs review
-#: templates/landing.html:287
+#: templates/landing.html:290
 msgid "Email the support team"
 msgstr "સહાય ટીમને ઈમેલ કરો"
 
 # draft: needs review
-#: templates/landing.html:301
+#: templates/landing.html:304
 msgid "Ready to become a Cyber First Responder?"
 msgstr "સાયબર ફર્સ્ટ રિસ્પોન્ડર બનવા તૈયાર છો?"
 
 # draft: needs review
-#: templates/landing.html:302
+#: templates/landing.html:305
 msgid ""
 "Pick an open batch, preview the name on your certificate, and start your first module today. It is"
 " free."
