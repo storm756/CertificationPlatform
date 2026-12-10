@@ -53,12 +53,12 @@
 }
 @media (min-width: 64rem) {
 .stage-track { display: flex; align-items: center; gap: 0; }
-.stage { flex: 1 1 0; min-height: 11rem; padding-inline: 1.6rem; }
+.stage { flex: 1 1 0; min-height: 9.5rem; padding-inline: 1.4rem; }
 .stage-link { display: block; flex: 0 0 1.25rem; height: 2px; margin-inline: -.6rem; background: rgba(47, 220, 245, .6); position: relative; z-index: 1; }
 .stage-link i { position: absolute; top: 50%; left: 50%; width: .65rem; height: .65rem; border-radius: 50%; transform: translate(-50%, -50%); background: var(--navy); border: 2px solid var(--cyan); }
 .stage-link.is-lit { background: var(--teal-bright); }
 .stage-link.is-lit i { background: var(--teal-bright); border-color: var(--teal-bright); }
 }
 @media (min-width: 80rem) {
-.stage strong { font-size: 1.55rem; }
+.stage strong { font-size: 1.4rem; }
 }

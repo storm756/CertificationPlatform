@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10: Learner counter moves to the right of the hero
+
+- **The counter is now its own card under the route explorer**, in mustard (the "Start certification" colour) with a large number, so it no longer sits among the buttons and pills on the left. The four stage tiles are a little shorter to make room. On phones the card follows the stage panel.
+
 ## 2026-12-10: Learner counter on the homepage
 
 - **The hero shows how many learners have joined** ("250+ learners have joined so far"), counting up once when the page opens. The number is real (learners, not mentors, admins or disabled accounts), counted every 10 minutes, rounded down (to 10s under 100, 50s above) and hidden below 50. Without JavaScript or with reduced motion it simply shows the number. Translated in all three languages.

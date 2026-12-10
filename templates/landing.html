@@ -30,9 +30,6 @@
             <a class="btn btn-ghost-dark btn-lg" href="{{ login_url }}">{% translate "Sign in" %}</a>
           {% endif %}
         </div>
-        {% if learner_count %}
-          <p class="hero-count"><strong class="hero-count__num" data-count-to="{{ learner_count }}">{{ learner_count }}+</strong> <span>{% translate "learners have joined so far" %}</span></p>
-        {% endif %}
         <ul class="hero-facts" aria-label="{% translate 'Programme at a glance' %}">
           <li>{% icon "layers" %} <span>{% translate "9 modules + capstone" %}</span></li>
           <li>{% icon "lock" %} <span>{% translate "Free, sign in to learn" %}</span></li>
@@ -71,6 +68,9 @@
           <h2 class="stage-panel__title">{% translate "Earn a verifiable certificate" %}</h2>
           <ul class="stage-panel__list"><li>{% translate "Final result: 50% module assessments + 50% final exam" %}</li><li>{% translate "Download your certificate from your dashboard" %}</li><li>{% translate "A QR code lets anyone confirm it is genuine" %}</li></ul>
         </div>
+        {% if learner_count %}
+          <p class="hero-count"><strong class="hero-count__num" data-count-to="{{ learner_count }}">{{ learner_count }}+</strong> <span>{% translate "learners have joined so far" %}</span></p>
+        {% endif %}
       </div>
     </div>
     <div class="hero-trace" aria-hidden="true"><span></span><i></i><i></i></div>
