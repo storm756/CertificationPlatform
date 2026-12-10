@@ -160,7 +160,7 @@ Rules for whoever edits it:
     </div>{% endfor %}</div>
 
   <div class="cat-pill"><span>Achievement Category: Grade {{ s.grade }}</span></div>
-  <p class="overleaf">Detailed scorecard overleaf</p>
+  {% if not one_page %}<p class="overleaf">Detailed scorecard overleaf</p>{% endif %}
   <svg class="band" viewBox="0 0 297 18" preserveAspectRatio="none">
     <polygon points="0,18 92,18 0,3" fill="#8A8F98"/>
     <polygon points="0,18 66,18 0,8" fill="#0B2A5E"/>
@@ -169,6 +169,7 @@ Rules for whoever edits it:
   </svg>
 </div>
 
+{% if not one_page %}
 <div class="sheet sheet--score">
   <div class="sc">
     <div class="sc-head">
@@ -222,5 +223,6 @@ Rules for whoever edits it:
     <polygon points="297,18 231,18 297,8" fill="#0B2A5E"/>
   </svg>
 </div>
+{% endif %}
 </body>
 </html>

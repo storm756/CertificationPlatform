@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-10: Direct certificates from a CSV
+
+- **Mentors and admins can issue certificates to people from a list**, without the course: on a batch, **Direct certificates** takes a CSV (`name`, optional `institution` and `email`), shows how each name will print and flags problems, then creates each person as a learner and issues a normal, numbered, verifiable certificate.
+- **People without an email get a placeholder** (`@direct.invalid`), which is never emailed; it can be replaced on the learner's page, after which they can sign in with "Forgot password".
+- **Marks are for staff only**: each person gets a random passing overall mark (60–85) shown on their learner page. Their PDF, and the batch's "Download all (ZIP)", is the certificate page only. The full two-page PDF is kept, ready for a "both pages" download later (`DIRECT_CERTIFICATE_FULL_DOWNLOAD`).
+- They never appear as stuck or failing on the mentor dashboard, and no test attempts are invented, so statistics stay clean.
+
 ## 2026-12-10: Learner counter moves to the right of the hero
 
 - **The counter is now its own card under the route explorer**, in mustard (the "Start certification" colour) with a large number, so it no longer sits among the buttons and pills on the left. The four stage tiles are a little shorter to make room. On phones the card follows the stage panel.

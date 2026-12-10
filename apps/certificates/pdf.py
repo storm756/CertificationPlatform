@@ -116,9 +116,12 @@ def build_fetcher(code: str) -> tuple[AllowlistFetcher, list[dict]]:
 
 
 def render(
-    snapshot: dict, *, certificate_no: str, verify_code: str
+    snapshot: dict, *, certificate_no: str, verify_code: str, one_page: bool = False
 ) -> tuple[bytes, AllowlistFetcher]:
-    """(PDF bytes, the fetcher used) for a certificate. Pure: reads only the allowlisted assets."""
+    """(PDF bytes, the fetcher used) for a certificate. Pure: reads only the allowlisted assets.
+
+    one_page: the certificate page only, without "Detailed scorecard overleaf" or the scorecard
+    (direct certificates, see apps/certificates/direct.py)."""
     fetcher, signatories = build_fetcher(verify_code)
     with translation.override("en"):  # certificates are English only (D10)
         html = render_to_string(
@@ -132,6 +135,7 @@ def render(
                 "verify_text": verify_url(verify_code).split("://", 1)[1].rstrip("/"),
                 "signatories": signatories,
                 "asset": SCHEME,
+                "one_page": one_page,
             },
         )
     pdf = HTML(string=html, base_url=None, url_fetcher=fetcher).write_pdf()

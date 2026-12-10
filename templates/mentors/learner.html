@@ -8,6 +8,21 @@
     <p>{% blocktranslate with email=learner.email code=enrolment.batch.code %}{{ email }} · batch {{ code }}{% endblocktranslate %}</p>
   </div>
 
+  {% if direct_award %}
+    <section class="card stack">
+      <h2>{% translate "Direct certificate" %}</h2>
+      <p class="help">{% translate "Imported from a CSV. This person did not take the course here; their PDF has the certificate page only." %}</p>
+      <p>{% translate "Institution" %}: <strong>{{ direct_award.institution|default:"—" }}</strong></p>
+      <p>{% translate "Awarded overall mark (admins and mentors only)" %}: <strong>{{ direct_award.overall }}%</strong></p>
+      <form class="form-stack" method="post" action="{% url 'mentor_learner_email' learner.pk %}" novalidate>{% csrf_token %}
+        <div class="field"><label for="direct-email">{% translate "Email" %}</label>
+          <input id="direct-email" type="email" name="email" value="{% if not placeholder_email %}{{ learner.email }}{% endif %}" placeholder="{{ learner.email }}" autocomplete="off" required>
+        <p class="hint">{% if placeholder_email %}{% translate "This is a placeholder: no email is ever sent to it. Add a real address so the person can sign in with “Forgot password”." %}{% else %}{% translate "The change is logged." %}{% endif %}</p></div>
+        <div><button class="btn btn-outline" type="submit">{% translate "Save email" %}</button></div>
+      </form>
+    </section>
+  {% endif %}
+
   <section class="card stack">
     <h2>{% translate "Certificate name" %}</h2>
     <p class="help">{% translate "The change is logged." %}</p>

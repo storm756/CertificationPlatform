@@ -13,7 +13,8 @@
       <span>{% blocktranslate with used=seats limit=batch.seat_limit %}{{ used }} / {{ limit }} seats used{% endblocktranslate %}</span>
     </p>
   </div></section>
-  <p><a class="link" href="{% url 'mentor_home' %}">{% icon "arrow-left" "sm" %} {% translate "My batches" %}</a></p>
+  <p class="row"><a class="link" href="{% url 'mentor_home' %}">{% icon "arrow-left" "sm" %} {% translate "My batches" %}</a>
+    <a class="btn btn-outline btn-sm" href="{% url 'mentor_direct' batch.pk %}">{% icon "award" %}{% translate "Direct certificates" %}</a></p>
 
   <div class="stat-grid" role="list">
     <div class="stat stat--teal" role="listitem"><strong>{{ roster|length }}</strong><span>{% translate "Learners" %}</span></div>

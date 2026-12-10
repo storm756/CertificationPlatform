@@ -5,7 +5,6 @@ random verify code only: a certificate number never matches, so nobody can walk 
 collect names.
 """
 
-import hashlib
 import io
 import logging
 
@@ -63,12 +62,8 @@ def my_certificate(request):
 def download(request):
     """The owner's own PDF, never anyone else's: it is looked up from the signed-in user only."""
     cert = Certificate.objects.filter(user=request.user, status=CertificateStatus.ISSUED).first()
-    path = services.pdf_file(cert) if cert and not cert.holder_erased else None
-    if path is None:
-        raise Http404
-    data = path.read_bytes()
-    if hashlib.sha256(data).hexdigest() != cert.pdf_sha256:
-        logger.error("certificate %s: the stored PDF does not match its sha256", cert.pk)
+    data = services.checked_pdf(cert) if cert else None  # a direct certificate: page 1 only
+    if data is None:
         raise Http404
     response = FileResponse(
         io.BytesIO(data),
