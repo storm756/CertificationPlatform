@@ -9,6 +9,8 @@ set -u
 last_db=""
 last_media=""
 echo "backup scheduler started ($(date -u +%FT%TZ)), env=${BACKUP_ENV_NAME:-unknown}"
+[ -n "${BACKUP_DB_PING_URL:-}" ] || echo "WARNING: BACKUP_DB_PING_URL is not set: a failing DB backup will alert nobody" >&2
+[ -n "${BACKUP_MEDIA_PING_URL:-}" ] || echo "WARNING: BACKUP_MEDIA_PING_URL is not set: a failing media backup will alert nobody" >&2
 
 ping() { # ping <url> <ok|fail>
   [ -n "$1" ] || return 0

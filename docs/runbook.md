@@ -137,6 +137,12 @@ Backups (server-setup §4): an age-encrypted `pg_dump` every hour at :07 UTC, me
 **write-only** key and Object Lock. The **age private key is offline with two named people**. Downloading needs a **read** key,
 also held by people, never on the server. Targets (architecture §18, journey 17): **back within 2 hours, losing at most 1 hour.**
 
+**A failing backup is silent unless the heartbeat URLs are set.** The scheduler logs `DB BACKUP FAILED` / `MEDIA BACKUP FAILED`
+and pings `<url>/fail`, but with `BACKUP_DB_PING_URL` and `BACKUP_MEDIA_PING_URL` empty nobody is told. Since this PR it also
+prints a warning at start-up for each one that is empty. Set them (section 9.1, step B); the media backup was broken for almost
+four weeks in Nov/Dec 2026 because they were not. A failed run deletes its own half-written `.tmp` file, so failures no longer fill
+the backup volume.
+
 ### 3.1 Restore drill (timed, before launch and every term)
 
 Never on staging or prod: on a laptop with Docker and a checkout of `main` (Git Bash on Windows works). Write the times down.
@@ -588,14 +594,19 @@ cannot wipe the upload after a failed copy. Staging:
 ```bash
 cd /srv/csfr/staging/src/deploy && \
 export CSFR_ENV=staging CSFR_ENV_FILE=/srv/csfr/staging/app.env CSFR_DB_ENV_FILE=/srv/csfr/staging/db.env && \
-docker compose -f compose.yml run --rm --no-deps --user root --cap-add CHOWN --cap-add DAC_OVERRIDE --cap-add FOWNER -v /srv/csfr/staging/incoming:/incoming:ro web sh -c 'mkdir -p /app/media/private/signatures /app/media/private/people /app/media/private/certificates && cp /incoming/signature-*.png /app/media/private/signatures/ && cp /incoming/*.webp /app/media/private/people/ && chown -R 10001 /app/media/private && chmod 640 /app/media/private/signatures/* /app/media/private/people/* && ls -ld /app/media/private /app/media/private/certificates && ls -l /app/media/private/signatures /app/media/private/people' && \
+docker compose -f compose.yml run --rm --no-deps --user root --cap-add CHOWN --cap-add DAC_OVERRIDE --cap-add FOWNER -v /srv/csfr/staging/incoming:/incoming:ro web sh -c 'mkdir -p /app/media/private/signatures /app/media/private/people /app/media/private/certificates && cp /incoming/signature-*.png /app/media/private/signatures/ && cp /incoming/*.webp /app/media/private/people/ && chown -R 10001 /app/media/private && chmod 644 /app/media/private/signatures/* /app/media/private/people/* && ls -ld /app/media/private /app/media/private/certificates && ls -l /app/media/private/signatures /app/media/private/people' && \
 rm -f /srv/csfr/staging/incoming/*
 ```
 
 Prod is the same block with `prod` in place of `staging` throughout.
 
 Success: `/app/media/private` and every folder under it is owned by `10001`, and `ls` lists three `signature-N.png` and three
-`.webp`. Safe to rerun (it overwrites the same files).
+`.webp`, each `-rw-r--r--`. Safe to rerun (it overwrites the same files).
+
+**The files must be `644`, not `640`.** The nightly media backup runs as a different user (uid `10002`, the backup container), so
+it needs read permission as "other". With `640` (owner `10001`, group root) `tar` cannot read them, every media backup fails, and
+nothing is uploaded. That happened from 14 Nov (prod) and 26 Nov (staging) until 10 Dec 2026, when it was noticed and fixed by hand.
+The files are not secret from other processes on the server; they stay out of reach of the web because `/media` is never served directly (only paths Django has checked, see the edge Caddyfile).
 
 **`chown -R` must cover `/app/media/private` itself, not just the leaf folders.** The app writes issued PDFs to
 `media/private/certificates/<year>/` and creates that folder on the first issue, as uid `10001`. If a root-run `mkdir` leaves the

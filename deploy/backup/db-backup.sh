@@ -12,6 +12,10 @@ export PGPASSWORD="${DB_PASSWORD:?}"
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 name="csfr-${BACKUP_ENV_NAME}-${stamp}.dump.age"
 out="/backups/${name}"
+# A failed run must not leave its half-written file behind (they used to pile up on the volume). The
+# find also clears leftovers from a run that was killed outright; runs never overlap (run.sh is serial).
+trap 'rm -f "${out}.tmp"' EXIT
+find /backups -maxdepth 1 -name '*.tmp' -mmin +60 -delete
 
 # Never leaves plaintext on disk: dump is piped straight into age.
 pg_dump -h "${DB_HOST:-db}" -U "${DB_USER}" -d "${DB_NAME:-csfr}" -Fc --no-owner \
