@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-10: Media backups can no longer fail silently
+
+- **The runbook's signature/photo copy step now sets `chmod 644`, not `640`.** The media backup runs as uid 10002 and could not read the `640` files, so every nightly media backup failed and nothing was uploaded: prod from 14 Nov, staging from 26 Nov, until it was found and fixed by hand on 10 Dec.
+- **A failed backup deletes its half-written `.tmp` file**, and each run clears `.tmp` leftovers older than an hour (from a run that was killed), so failures no longer fill the backup volume.
+- **The backup scheduler warns at start-up when `BACKUP_DB_PING_URL` or `BACKUP_MEDIA_PING_URL` is empty.** Both were empty on the server, which is why nobody was alerted. Setting them is still a person's step (runbook 9.1).
+
 ## 2026-12-10: Learner counter on the homepage
 
 - **The hero shows how many learners have joined** ("250+ learners have joined so far"), counting up once when the page opens. The number is real (learners, not mentors, admins or disabled accounts), counted every 10 minutes, rounded down (to 10s under 100, 50s above) and hidden below 50. Without JavaScript or with reduced motion it simply shows the number. Translated in all three languages.
