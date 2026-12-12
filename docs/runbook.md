@@ -144,7 +144,7 @@ Never on staging or prod: on a laptop with Docker and a checkout of `main` (Git 
 | Step | Command / action | Start | End |
 | --- | --- | --- | --- |
 | T0 | Start the clock. Pick "the server was lost now". | | |
-| 1 | Download the newest `db/hourly/csfr-prod-*.dump.age` and the newest `media/daily/media-prod-*.tar.age` from B2 (read key) | | |
+| 1 | Download the newest `db/hourly/csfr-prod-*.dump.age` and the newest `media/daily/media-prod-*.tar.age` from B2 (read key); films are separate, under `media/films/` | | |
 | 2 | `deploy/restore.sh --identity /path/to/age-identity.txt --keep <dump file>` → expect `RESTORE OK` and the table / user counts | | |
 | 3 | Media: `age -d -i /path/to/age-identity.txt <media file> \| tar -tvf - \| tail` → the films, handouts and `private/` files are listed | | |
 | 4 | Full app check (stop any other local stack on port 8000 first): `docker compose -p csfr-drill -f deploy/compose.dev.yml up -d --wait db`, then `age -d -i <key> <dump> \| docker compose -p csfr-drill -f deploy/compose.dev.yml exec -T db pg_restore -U postgres -d csfr --no-owner --no-privileges --exit-on-error`, then `docker compose -p csfr-drill -f deploy/compose.dev.yml up -d web`. Sign in at http://localhost:8000 as a real admin (2FA from the authenticator app), open a batch, one learner's results and **Admin → Certificates**. Don't extract the media into the checkout's `media/` folder: a local course database may use it. | | |
@@ -176,6 +176,12 @@ Record the result in `docs/history/` (date, who, times, problems) and in STATUS.
       docker compose -f compose.yml exec -T db pg_restore -U csfr_owner -d csfr --no-owner --no-privileges --exit-on-error'
    age -d -i age-identity.txt media-prod-<stamp>.tar.age | ssh ccfr \
      'docker volume create csfr-prod_media >/dev/null; docker run --rm -i -v csfr-prod_media:/media alpine tar -C /media -xf -'
+   ```
+   The nightly archive has no films. Then restore each film from `media/films/` (the newest `.<mtime>.age` of each path;
+   the object name minus `.<mtime>.age` is its path under the media volume), for example:
+   ```bash
+   age -d -i age-identity.txt 'content/film.mp4.1797061325.age' | ssh ccfr \
+     'docker run --rm -i -v csfr-prod_media:/media alpine sh -c "cat > /media/content/film.mp4"'
    ```
    Restoring as `csfr_owner` makes it the owner, and the default privileges give `csfr_app` its row access.
 6. `deploy/deploy.sh prod <the tag that was live>`: builds, migrates (nothing to do), starts web and tasks.

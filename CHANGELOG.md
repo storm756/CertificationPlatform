@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-12: Nightly media backup without the films
+
+- **The nightly media backup no longer includes the films** (`*.mp4`), which were most of its ~322 MB and never change. Each film is now encrypted and uploaded **once**, to `media/films/`, and again only if it is replaced. The nightly archive (signatures, photos, issued certificates, handouts) shrinks to a few MB, so the Backblaze bucket stays far under its free 10 GB. Restore steps and the lifecycle table are updated (`media/daily/` 7 days, `media/films/` kept).
+
 ## 2026-12-10: Direct certificates: long lists, no duplicates, no grade on page 1
 
 - **Long lists no longer time out.** Uploading now creates everyone first, then issues certificates a few at a time; the page carries on by itself until all are done. If it is closed midway, "Issue the rest" finishes the job.
