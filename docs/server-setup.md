@@ -66,7 +66,10 @@ The `cron` container writes an age-encrypted `pg_dump` every hour (at :07 UTC) a
 | `db/hourly/` | every hour | 2 days |
 | `db/daily/` | 00:xx UTC | 14 days |
 | `db/weekly/` | Sunday 00:xx UTC | 56 days |
-| `media/daily/` | nightly | 14 days |
+| `media/daily/` | nightly, **without films** (`*.mp4`) | 7 days |
+| `media/films/` | once per film (new or replaced), `<path>.<mtime>.age` | none: keep |
+
+Set these as B2 "custom lifecycle rules" (file name prefix, e.g. `prod/media/daily/`; days till hide; 1 day till delete). Without them nothing expires and the free 10 GB fills up, after which uploads fail. `/backups/.films_uploaded` on the server lists the films already off-site; delete it to upload every film again.
 
 Set the bucket's default Object Lock retention to a value not longer than the shortest lifecycle (e.g. 2 days) so nothing can be deleted early by a compromised server but old files still expire. The server's key is write-only, so it cannot list, read or delete anything.
 
