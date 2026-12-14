@@ -3,7 +3,7 @@
 import pytest
 from django.core.cache import cache
 
-from apps.accounts.models import Role, User, UserStatus
+from apps.accounts.models import Role, User
 from apps.core.views import LEARNER_COUNT_CACHE, shown_learner_count
 
 pytestmark = pytest.mark.django_db
@@ -27,21 +27,36 @@ def test_the_count_is_rounded_down_and_hidden_while_small(count, shown):
     assert shown_learner_count() == shown
 
 
-def test_only_learners_who_are_not_disabled_count(make_user):
-    _learners(55)
-    make_user(role=Role.MENTOR)
-    make_user(role=Role.ADMIN)
-    User.objects.filter(email="l0@example.com").update(status=UserStatus.DISABLED)
+def test_only_people_with_a_valid_certificate_count(monkeypatch):
+    from apps.certificates.models import Certificate, CertificateStatus
+
+    calls = {}
+
+    class Fake:
+        def filter(self, **kw):
+            calls.update(kw)
+            return self
+
+        def values(self, *a):
+            return self
+
+        def distinct(self):
+            return self
+
+        def count(self):
+            return 63
+
+    monkeypatch.setattr(Certificate, "objects", Fake())
     cache.delete(LEARNER_COUNT_CACHE)
-    assert shown_learner_count() == 50
-    assert cache.get(LEARNER_COUNT_CACHE) == 54
+    assert shown_learner_count() == 60
+    assert calls == {"status": CertificateStatus.ISSUED}  # revoked ones are left out
 
 
 def test_the_homepage_shows_the_number_without_javascript(client):
     cache.set(LEARNER_COUNT_CACHE, 257)
     html = client.get("/").content.decode()
     assert 'data-count-to="250">250+</strong>' in html
-    assert "learners have joined so far" in html
+    assert "certified first responders" in html and "many more in training" in html
 
 
 def test_the_homepage_hides_it_while_small(client):

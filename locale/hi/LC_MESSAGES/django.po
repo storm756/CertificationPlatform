@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ccfr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 23:50+0530\n"
+"POT-Creation-Date: 2026-12-14 20:56+0530\n"
 "PO-Revision-Date: 2026-11-13 21:00+0530\n"
 "Language-Team: CCFR translators (drafts pending review)\n"
 "Language: hi\n"
@@ -2772,8 +2772,13 @@ msgstr "QR कोड से कोई भी पुष्टि कर सकत
 
 # draft: needs review
 #: templates/landing.html:72
-msgid "learners have joined so far"
-msgstr "शिक्षार्थी अब तक जुड़ चुके हैं"
+msgid "certified first responders"
+msgstr "प्रमाणित फ़र्स्ट रिस्पॉन्डर"
+
+# draft: needs review
+#: templates/landing.html:72
+msgid "and many more in training"
+msgstr "और कई अन्य प्रशिक्षण में हैं"
 
 # draft: needs review
 #: templates/landing.html:80

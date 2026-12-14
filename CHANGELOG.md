@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14: Homepage counter shows certified first responders
+
+- **The homepage number now counts people holding a valid certificate** (revoked ones excluded, direct certificates included) and reads "N+ certified first responders", with "and many more in training" beneath. Same rounding, 10-minute refresh, animation and minimum of 50. Translated (draft).
+
 ## 2026-12-12: Nightly media backup without the films
 
 - **The nightly media backup no longer includes the films** (`*.mp4`), which were most of its ~322 MB and never change. Each film is now encrypted and uploaded **once**, to `media/films/`, and again only if it is replaced. The nightly archive (signatures, photos, issued certificates, handouts) shrinks to a few MB, so the Backblaze bucket stays far under its free 10 GB. Restore steps and the lifecycle table are updated (`media/daily/` 7 days, `media/films/` kept).
