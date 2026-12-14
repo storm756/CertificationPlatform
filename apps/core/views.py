@@ -13,23 +13,29 @@ from .faq import FAQ
 
 PUBLIC_CACHE = "public, max-age=300"
 
-LEARNER_COUNT_CACHE = "landing:learner-count"
+LEARNER_COUNT_CACHE = "landing:certified-count"
 LEARNER_COUNT_MIN = 50  # below this the homepage shows no count at all
 
 
 def shown_learner_count() -> int | None:
-    """Learners registered so far, rounded down for the homepage ("250+"), or None while small.
+    """People holding a valid certificate, rounded down for the homepage ("250+ certified first
+    responders"), or None while small. Revoked certificates do not count; direct ones do.
 
     Under 100 it rounds to 10s, above to 50s, so the number is honest ("at least") and tidy.
-    Counted once every 10 minutes: mentors, admins and disabled accounts are not learners.
+    Counted once every 10 minutes.
     """
     from django.core.cache import cache
 
-    from apps.accounts.models import Role, User, UserStatus
+    from apps.certificates.models import Certificate, CertificateStatus
 
     count = cache.get(LEARNER_COUNT_CACHE)
     if count is None:
-        count = User.objects.filter(role=Role.LEARNER).exclude(status=UserStatus.DISABLED).count()
+        count = (
+            Certificate.objects.filter(status=CertificateStatus.ISSUED)
+            .values("user_id")
+            .distinct()
+            .count()
+        )
         cache.set(LEARNER_COUNT_CACHE, count, 600)
     if count < LEARNER_COUNT_MIN:
         return None
