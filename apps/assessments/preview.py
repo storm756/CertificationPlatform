@@ -9,9 +9,12 @@ not reach learners through mentors), only a friendly page.
 
 from django.http import Http404
 from django.shortcuts import get_object_or_404, render
+from django.utils.translation import gettext as _
 
 from apps.questions import formats
 from apps.questions.projections import client_projection
+from apps.translations.assess import display_body
+from apps.translations.pages import localise_parts
 
 from . import services
 from .models import AssessmentPart, ExamSet, ProgrammeAssessmentKind
@@ -20,8 +23,9 @@ from .rules import live_questions
 
 def _project(version) -> dict:
     """One question as a learner would see its words. No key, no marks, no hint."""
-    body = version.body
     fmt = version.question.format
+    # The viewer's language, under the same draft rule as learners; English for a bare stub.
+    body = display_body(version, fmt) if hasattr(version.question, "stable_id") else version.body
     projection = client_projection(fmt, body, formats.make_map(fmt, body))
     if fmt == "mcq":
         return {
@@ -56,13 +60,14 @@ def preview_part(request, part_id):
         AssessmentPart.objects.select_related("module"), pk=part_id, is_published=True
     )
     versions = services._latest_versions(live_questions(part))
+    localise_parts([part])
     shown = part.draw_n if part.selection == "draw" else len(versions)
     return render(
         request,
         "assessments/preview.html",
         {
             "title": part.name,
-            "eyebrow": f"Module {part.module.number}",
+            "eyebrow": _("Module %(n)s") % {"n": part.module.number},
             "rows": _rows(versions),
             "note_pool": part.selection == "draw",
             "draw_n": shown,
@@ -93,8 +98,8 @@ def preview_exam(request, kind):
         request,
         "assessments/preview.html",
         {
-            "title": "Pre-test" if kind == "pretest" else "Final exam",
-            "eyebrow": "Programme exam",
+            "title": _("Pre-test") if kind == "pretest" else _("Final exam"),
+            "eyebrow": _("Programme exam"),
             "rows": rows,
             "exam_sets": exam_sets,
             "chosen_set": chosen,
