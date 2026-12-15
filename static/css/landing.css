@@ -50,7 +50,6 @@
   color: var(--mustard); font-variant-numeric: tabular-nums; letter-spacing: -.02em;
 }
 .hero-count span { max-width: 14rem; }
-.hero-count small { display: block; margin-top: .25rem; font-size: .85rem; color: #b8c9e3; }
 
 .hero-trace { width: min(100% - 2 * var(--gutter), var(--content)); margin: 0 auto 2rem; display: flex; align-items: center; gap: .5rem; }
 .hero-trace span { flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--cyan) 30%); }
