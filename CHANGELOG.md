@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15: Homepage counter: registered learners, "Certified First Responders"
+
+- **The homepage number counts registered learners again** (as before 14 Dec) and reads "N+ Certified First Responders", as the programme asked. The "and many more in training" line is removed. Same rounding, minimum and animation.
+
 ## 2026-12-14: Homepage counter shows certified first responders
 
 - **The homepage number now counts people holding a valid certificate** (revoked ones excluded, direct certificates included) and reads "N+ certified first responders", with "and many more in training" beneath. Same rounding, 10-minute refresh, animation and minimum of 50. Translated (draft).
