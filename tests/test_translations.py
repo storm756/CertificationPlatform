@@ -226,6 +226,27 @@ def test_import_round_trip(unit, admin_user):
     assert line.status == TranslationStatus.DRAFT and line.uploaded_by == admin_user
 
 
+def test_a_superuser_can_approve_a_sheet_on_upload(unit, admin_user):
+    row("blk:1.t1:title", "Introduction", "पुराना")  # an existing draft gets approved too
+    result = xlsx.import_module(
+        1, sheet([("blk:1.t1:title", "Introduction", "परिचय")]), admin_user, approve=True
+    )
+    line = Translation.objects.get(key="blk:1.t1:title", language="hi")
+    assert result.approved == 1
+    assert line.status == TranslationStatus.REVIEWED and line.reviewed_by == admin_user
+
+
+def test_approve_on_upload_needs_a_superuser_and_skips_stale_lines(unit, admin_user, make_user):
+    staff = make_user(role=Role.ADMIN)
+    with pytest.raises(PermissionError):
+        xlsx.import_module(1, sheet([("blk:1.t1:title", "Introduction", "x")]), staff, approve=True)
+    result = xlsx.import_module(
+        1, sheet([("blk:1.t1:title", "Intro (old)", "परिचय")]), admin_user, approve=True
+    )
+    assert result.approved == 0 and result.stale == 1
+    assert Translation.objects.get(key="blk:1.t1:title").status == TranslationStatus.DRAFT
+
+
 @pytest.mark.parametrize(
     "rows,needle",
     [

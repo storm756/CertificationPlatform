@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16: Translation sheets: superusers can approve on upload
+
+- The sheets page has "Approve on upload (superusers only)". Every line in the sheet is saved
+  as reviewed by the uploader, skipping the second-person review, for sheets already checked
+  live on staging. Stale lines are never approved; the import's audit event records the count.
+
 ## 2026-12-16: Seats used counts people added by staff
 
 - A batch's "seats used" now counts everyone a mentor, admin or import added. Only a
