@@ -1,0 +1,10 @@
+{% load i18n %}
+<tr{% if case.overdue %} class="hd-overdue"{% endif %}>
+  <td><a class="link" href="{% url 'helpdesk:desk_case' case.number %}">{{ case.number }}</a></td>
+  <td>{% include "helpdesk/_sev.html" %}</td>
+  <td>{{ case.get_incident_type_display }}</td>
+  <td>{{ case.district.name }}</td>
+  <td>{{ case.get_status_display }}</td>
+  <td>{% if case.overdue %}<strong>{% translate "Overdue" %}</strong> · {% endif %}{{ case.first_contact_due|date:"j M H:i" }}</td>
+  {% if show_assignee %}<td>{% if case.assigned_to_id %}#{{ case.assigned_to_id }}{% else %}{% translate "Unassigned" %}{% endif %}</td>{% endif %}
+</tr>

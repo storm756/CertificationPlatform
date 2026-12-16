@@ -7,6 +7,15 @@
   filters and a WhatsApp share image). Objective 5.2. Content is in apps/publichelp and editable in
   the admin; Hindi, Marathi and Gujarati are drafts, marked as such until ticked as reviewed.
 
+## 2026-12-16: Citizen help desk (objective 5.4)
+
+- New `apps/helpdesk`: citizens ask for help at `/help/request/` with DPDP consent and minimum data,
+  get a case number and a tracking link; certified responders work cases by district with SOP
+  checklists, record 1930 / NCRP references, and coordinators see overdue cases and reassign.
+  Why: certified First Responders can now help real citizens, with privacy built in (redaction,
+  no uploads, 90-day wipe, audit on every view). SOPs, two tabletop drills and a roadmap in
+  `docs/helpdesk/`.
+
 ## 2026-12-16: Staff can upload paper test marks
 
 - Batch page → "Upload marks": a template per batch, a preview of every row with name matching,

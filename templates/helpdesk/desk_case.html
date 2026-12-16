@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block head_title %}{{ case.number }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/helpdesk.css' %}">{% endblock %}
+{% block content %}
+<div class="shell section stack-lg">
+  <div class="stack">
+    <p><a class="link" href="{% url 'helpdesk:desk' %}">{% translate "Back to the queue" %}</a></p>
+    <h1>{{ case.number }} {% include "helpdesk/_sev.html" %}</h1>
+    {% if overdue %}{% translate "First contact is overdue." as od %}{% include "components/alert.html" with tone="danger" text=od %}{% endif %}
+    {% include "components/messages.html" %}
+  </div>
+  <div class="grid-2 hd-grid">
+    <section class="card stack">
+      <h2>{% translate "Case" %}</h2>
+      <dl class="hd-dl">
+        <dt>{% translate "Status" %}</dt><dd>{{ case.get_status_display }}</dd>
+        <dt>{% translate "Type" %}</dt><dd>{{ case.get_incident_type_display }}</dd>
+        <dt>{% translate "Money lost" %}</dt><dd>{{ case.money_lost|yesno }}</dd>
+        <dt>{% translate "When" %}</dt><dd>{{ case.get_happened_display }}</dd>
+        <dt>{% translate "District" %}</dt><dd>{{ case.district.name }}</dd>
+        <dt>{% translate "Language" %}</dt><dd>{{ case.get_language_display }}</dd>
+        <dt>{% translate "Received" %}</dt><dd>{{ case.created_at|date:"j M Y, H:i" }}</dd>
+        <dt>{% translate "First contact due" %}</dt><dd>{{ case.first_contact_due|date:"j M Y, H:i" }}</dd>
+        {% if personal %}
+          <dt>{% translate "First name" %}</dt><dd>{{ case.first_name|default:"—" }}</dd>
+          <dt>{% translate "Call back" %}</dt><dd>{% if case.phone %}<a class="link" href="tel:{{ case.phone }}">{{ case.phone }}</a>{% else %}{% translate "No consent to call" %}{% endif %}</dd>
+        {% endif %}
+      </dl>
+      {% if personal and case.description %}<p class="hd-text">{{ case.description }}</p>{% endif %}
+      {% if not personal %}<p class="muted">{% translate "Claim the case to see the citizen's name, number and description." %}</p>{% endif %}
+      {% if can_claim %}
+        <form method="post">{% csrf_token %}<button class="btn btn-primary" name="action" value="claim">{% translate "Claim this case" %}</button></form>
+      {% endif %}
+      {% if is_coordinator and responders %}
+        <form method="post" class="hd-filters">{% csrf_token %}
+          <label>{% translate "Assign to" %} <select name="responder">{% for m in responders %}<option value="{{ m.user_id }}">#{{ m.user_id }} {{ m.user.email }} ({{ m.get_kind_display }})</option>{% endfor %}</select></label>
+          <button class="btn btn-ghost" name="action" value="reassign">{% translate "Reassign" %}</button>
+        </form>
+      {% endif %}
+    </section>
+    <section class="card stack">
+      <h2>{% translate "SOP checklist" %}</h2>
+      <p class="hint">{% translate "Official sites" %}: <a class="link" href="https://cybercrime.gov.in" rel="noopener" target="_blank">cybercrime.gov.in</a> · 1930 · <a class="link" href="https://sancharsaathi.gov.in" rel="noopener" target="_blank">sancharsaathi.gov.in</a> · <a class="link" href="https://stopncii.org" rel="noopener" target="_blank">stopncii.org</a></p>
+      <ol class="hd-steps">
+        {% for key, label, done in steps %}
+          <li class="{% if done %}is-done{% endif %}">
+            {% if can_work and not done %}
+              <form method="post">{% csrf_token %}<input type="hidden" name="step" value="{{ key }}"><button class="hd-tick" name="action" value="tick" aria-label="{% translate 'Mark done' %}">☐</button> {{ label }}</form>
+            {% else %}<span aria-hidden="true">{% if done %}☑{% else %}☐{% endif %}</span> {{ label }}{% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  </div>
+  {% if can_work %}
+  <div class="grid-2 hd-grid">
+    <section class="card stack">
+      <h2>{% translate "Update" %}</h2>
+      {% if not case.first_contact_at %}<form method="post">{% csrf_token %}<button class="btn btn-primary" name="action" value="contact">{% translate "I have spoken to the citizen" %}</button></form>{% endif %}
+      {% if moves %}
+      <form method="post" class="stack">{% csrf_token %}
+        <label>{% translate "Change status" %} <select name="to_status">{% for value, label in moves %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select></label>
+        <input type="text" name="note" maxlength="1000" placeholder="{% translate 'Reason (optional)' %}">
+        <button class="btn btn-ghost" name="action" value="move">{% translate "Save status" %}</button>
+      </form>
+      {% endif %}
+      <form method="post" class="stack">{% csrf_token %}
+        {% include "components/field.html" with field=note_form.text %}
+        <button class="btn btn-ghost" name="action" value="note">{% translate "Add note" %}</button>
+      </form>
+    </section>
+    <section class="card stack">
+      <h2>{% translate "Official references" %}</h2>
+      <p class="hint">{% translate "The victim files and receives these numbers. Record them here; never a card, account or Aadhaar number." %}</p>
+      <form method="post" class="stack">{% csrf_token %}
+        {% include "components/field.html" with field=reference_form.kind %}
+        {% include "components/field.html" with field=reference_form.value %}
+        <button class="btn btn-ghost" name="action" value="reference">{% translate "Add reference" %}</button>
+      </form>
+      {% if references %}<ul class="hd-list">{% for ref in references %}<li>{{ ref.get_kind_display }}: <strong>{{ ref.value }}</strong></li>{% endfor %}</ul>{% endif %}
+    </section>
+  </div>
+  {% endif %}
+  {% if events %}
+  <section class="card stack">
+    <h2>{% translate "History" %}</h2>
+    <ul class="hd-list">{% for e in events %}<li>{{ e.at|date:"j M H:i" }} · {{ e.get_kind_display }}{% if e.to_status %}: {{ e.from_status }} → {{ e.to_status }}{% endif %}{% if e.actor_id %} · #{{ e.actor_id }}{% endif %}{% if e.text %}<br><span class="hd-text">{{ e.text }}</span>{% endif %}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

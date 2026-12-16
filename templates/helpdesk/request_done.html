@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block head_title %}{% translate "Request received" %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/helpdesk.css' %}">{% endblock %}
+{% block body %}
+<main id="main" tabindex="-1">
+  {% translate "Request received" as eyebrow %}{% translate "We have your request" as title %}{% translate "A First Responder in your district will contact you." as lede %}
+  {% include "public/_band.html" %}
+  <div class="shell section hd-narrow stack">
+    {% if case.severity == "red" %}{% include "helpdesk/_urgent.html" %}{% endif %}
+    <section class="card stack">
+      <p>{% translate "Your case number" %}</p>
+      <p class="hd-number">{{ case.number }}</p>
+      <p>{% translate "Save this private link to check your case. It is shown only once:" %}</p>
+      <p class="hd-link"><a class="link" href="{{ track_link }}">{{ track_link }}</a></p>
+      {% if case.phone %}<p class="muted">{% translate "You can also track it with the case number and the last 4 digits of your phone." %}</p>{% endif %}
+      <p class="muted">{% translate "No one from us will ever ask for your OTP, PIN or password." %}</p>
+    </section>
+  </div>
+</main>
+{% endblock %}

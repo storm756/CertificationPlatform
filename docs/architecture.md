@@ -913,6 +913,30 @@ non-English text shows a draft note until its `reviewed` box is ticked. The migr
 that don't exist; `manage.py load_public_help --update` overwrites them on purpose. The share image is drawn with Pillow
 and the self-hosted fonts. Plan and verification notes: `docs/plans/help-finder-advisories.md`.
 
+## Citizen help desk (objective 5.4, Dec 2026)
+
+`apps/helpdesk`; plan, rules and predicted bugs in `docs/plans/citizen-help-desk.md`; SOPs, drills
+and roadmap in `docs/helpdesk/`.
+
+* **Public** (no sign-in): `/help/request/` (DPDP consent) → `/help/request/form/` (accepts
+  `?incident=<IncidentType value>`) → case number `HD-XXXXXXX` (random) and a secret link shown once
+  (only its SHA-256 is stored; masked in logs). `/help/track/`: number + last 4 phone digits, or the
+  link. Closed cases ask for feedback. Per-IP limits (`HELPDESK_REQUEST_RATE`, `HELPDESK_TRACK_RATE`),
+  honeypot and a signed 3-second time trap; no third-party CAPTCHA. Requests carrying files: 400.
+* **Severity** (`rules.severity_for`): Red = money lost < 6 h; Amber = sextortion / threats, or money
+  lost > 6 h; Yellow = account hacked / fake profile; Green = the rest. First-contact SLA 1 h / 4 h /
+  24 h / 3 days; overdue only while no first contact is recorded.
+* **Desk** (`/help/desk/`): `HelpdeskMember` (responder or coordinator, districts), given in the
+  admin; responders must hold an issued certificate; all members need TOTP. Responders see waiting
+  cases in their districts without name or phone, claim one (row-locked), then see personal fields,
+  tick the SOP checklist, record references (card / Aadhaar shapes refused), add notes (redacted) and
+  move status. Coordinators (`/help/desk/all/`) see every case, overdue first, and reassign. Cases are
+  not in the Django admin. Every view and change is audited (`helpdesk.*`, `access.denied`).
+* **Retention:** daily job `helpdesk_wipe` blanks name, phone, description, notes, references and
+  feedback comments `HELPDESK_WIPE_DAYS` (90) after close; reopening clears `closed_at`.
+* **Drills:** `helpdesk_drill_seed --pack upi|sextortion` / `--clear`, only where
+  `HELPDESK_DRILLS_ALLOWED` (dev, staging).
+
 ## Public Library and Programme page (16 Dec 2026)
 
 `apps/library`, public, no sign-in. `/library/` and `/library/<slug>/` show `Document` rows with one `DocumentText`
