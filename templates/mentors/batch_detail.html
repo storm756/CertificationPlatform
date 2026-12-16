@@ -14,7 +14,8 @@
     </p>
   </div></section>
   <p class="row"><a class="link" href="{% url 'mentor_home' %}">{% icon "arrow-left" "sm" %} {% translate "My batches" %}</a>
-    <a class="btn btn-outline btn-sm" href="{% url 'mentor_direct' batch.pk %}">{% icon "award" %}{% translate "Direct certificates" %}</a></p>
+    <a class="btn btn-outline btn-sm" href="{% url 'mentor_direct' batch.pk %}">{% icon "award" %}{% translate "Direct certificates" %}</a>
+    <a class="btn btn-outline btn-sm" href="{% url 'mentor_marks' batch.pk %}">{% icon "list" %}{% translate "Upload marks" %}</a></p>
 
   <div class="stat-grid" role="list">
     <div class="stat stat--teal" role="listitem"><strong>{{ roster|length }}</strong><span>{% translate "Learners" %}</span></div>

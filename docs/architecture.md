@@ -904,3 +904,27 @@ Where the build made a choice the design left open. Each is a one-line change if
 * **Known gaps (not fixed here, they need a content re-import):** the two mixed-set Sort questions had a one-line description under
   each bin (`d` in the legacy file) that `legacy_interactive.convert()` never kept. `check_label` (Pick, Settings) is projected but not
   drawn on purpose: it was the legacy "Check" button, which the engine replaces with its "finished" toggle.
+
+## 37. Uploaded paper marks (16 Dec 2026)
+
+Staff upload marks from paper tests for learners already in a batch (batch page → **Upload marks**;
+mentors for their own batches, admins all). Plan and predicted bugs: `docs/plans/bulk-marks.md`.
+
+* The template has one row per learner without an issued certificate and a column per published
+  counted part, the final and the pre-test, each headed with its maximum and a stable key
+  (`[p<part id>]`, `[final]`, `[pretest]`). Learners match by email, else by certificate name
+  within the batch; ambiguous or unknown names are picked in the preview or skipped.
+* Each mark becomes a normal submitted `Attempt` (`counted`, `all_answered`, never gated) with
+  `AttemptItem`s: the part's questions drawn with a seed per learner and test (the final and
+  pre-test from the learner's frozen exam set), and item scores spread so they add up to the
+  mark exactly (`marks_upload.distribute`). Results, eligibility and certificates are unchanged:
+  the best counted attempt counts, online or uploaded.
+* Never changed: learners with an issued certificate, a pre-test already done, the same mark
+  already uploaded for a test.
+* Provenance is admin only: `Attempt.source` (`online` / `upload`), `Attempt.marks_upload`
+  (`MarksUpload`: batch, who, when, counts) and the `marks.uploaded` audit event. Learner pages
+  show nothing different. Per-question statistics and weakest PCs ignore uploaded attempts.
+* Certificates then follow the online path: with auto-issue on, eligible learners are issued in
+  rounds of 6 (the page carries on by itself); otherwise they wait in "Awaiting approval".
+* Staff may now correct a learner's email when it is not verified (before: direct learners
+  only). A verified address still cannot be changed by staff.
