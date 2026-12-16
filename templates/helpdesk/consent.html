@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block head_title %}{% translate "Get help" %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/helpdesk.css' %}">{% endblock %}
+{% block body %}
+<main id="main" tabindex="-1">
+  {% translate "Get help" as eyebrow %}{% translate "A trained First Responder can call you back" as title %}{% translate "Free help after a cyber fraud or online threat, from volunteers certified by the CCFR programme." as lede %}
+  {% include "public/_band.html" %}
+  <div class="shell section hd-narrow stack">
+    {% include "helpdesk/_urgent.html" %}
+    <section class="card stack" aria-labelledby="consent-title">
+      <h2 id="consent-title">{% translate "Before you start: how we use your details" %}</h2>
+      <ul class="hd-list">
+        <li>{% translate "We ask only for your first name, district, what happened and, if you want a call back, your phone number." %}</li>
+        <li>{% translate "Only the First Responder handling your case and a coordinator can see your name and number." %}</li>
+        <li>{% translate "We use them only to help you with this case. We never sell or share them." %}</li>
+        <li>{% blocktranslate %}Your name, number and description are deleted {{ wipe_days }} days after your case is closed. We keep only anonymous counts.{% endblocktranslate %}</li>
+        <li>{% translate "Never share your OTP, PIN, password, card or Aadhaar number with anyone, including us. Do not send photos." %}</li>
+        <li>{% translate "A First Responder guides you; you file the official complaint yourself, from your own phone." %}</li>
+        <li>{% translate "You can withdraw at any time: reply to the First Responder or use the grievance page, and we delete your details." %}</li>
+      </ul>
+      <p class="muted"><a class="link" href="{% url 'privacy' %}">{% translate "Privacy notice" %}</a> · <a class="link" href="{% url 'grievance' %}">{% translate "Grievance officer" %}</a></p>
+      <form method="post" class="stack">
+        {% csrf_token %}
+        <input type="hidden" name="incident" value="{{ incident }}">
+        <button class="btn btn-primary" name="agree" value="yes" type="submit">{% translate "I agree, continue" %}</button>
+      </form>
+      <p><a class="link" href="{% url 'helpdesk:track' %}">{% translate "Already have a case number? Track your case" %}</a></p>
+    </section>
+  </div>
+</main>
+{% endblock %}

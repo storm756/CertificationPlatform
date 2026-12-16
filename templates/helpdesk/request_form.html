@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block head_title %}{% translate "Get help" %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/helpdesk.css' %}">{% endblock %}
+{% block body %}
+<main id="main" tabindex="-1">
+  {% translate "Get help" as eyebrow %}{% translate "Tell us what happened" as title %}{% translate "Short answers are fine. It takes about two minutes." as lede %}
+  {% include "public/_band.html" %}
+  <div class="shell section hd-narrow stack">
+    {% include "helpdesk/_urgent.html" %}
+    <form method="post" class="card stack" novalidate>
+      {% csrf_token %}
+      {% include "components/form_errors.html" with form=form %}
+      {{ form.started }}
+      <div class="hd-hp" aria-hidden="true">{{ form.website }}</div>
+      {% include "components/field.html" with field=form.first_name %}
+      {% include "components/field.html" with field=form.district %}
+      {% include "components/field.html" with field=form.incident_type %}
+      {% include "components/field.html" with field=form.money_lost %}
+      {% include "components/field.html" with field=form.happened %}
+      {% include "components/field.html" with field=form.description %}
+      {% include "components/field.html" with field=form.language %}
+      {% include "components/field.html" with field=form.phone_consent %}
+      {% include "components/field.html" with field=form.phone %}
+      <p class="hint">{% translate "Please do not attach or send photos or screenshots here. Keep them safely on your phone." %}</p>
+      <button class="btn btn-primary" type="submit">{% translate "Send my request" %}</button>
+    </form>
+  </div>
+</main>
+{% endblock %}

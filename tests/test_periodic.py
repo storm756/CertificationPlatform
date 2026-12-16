@@ -177,5 +177,6 @@ def test_the_periodic_job_registry_runs_the_purge(make_user):
     assert periodic.run_due(at(10, 3, 30)) == {
         "purge_unverified": "ok",
         "auto_submit_stale_attempts": "ok",
+        "helpdesk_wipe": "ok",
     }
     assert not User.objects.filter(pk=stale.pk).exists()

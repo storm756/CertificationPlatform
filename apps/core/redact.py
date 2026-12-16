@@ -20,7 +20,8 @@ _PATH = re.compile(
     r"|/accounts/confirm-email/"
     r"|(?<!/password)/reset/"
     r"|/guardian/"
-    r"|/verify/)"
+    r"|/verify/"
+    r"|/help/track/(?!case/))"
     r"[^/\s?#\"'&]+"
 )
 _QUERY = re.compile(r"([?&](?:key|token|code|uid|uidb36)=)[^&\s#\"']+", re.IGNORECASE)
