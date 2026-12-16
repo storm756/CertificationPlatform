@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static i18n ccfr %}
+{% block head_title %}{% translate "Free tools" %}{% endblock %}
+{% block meta_description %}{% translate "Free, open-source tools from the Community Cyber First Responder programme." %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'publichelp/publichelp.css' %}">{% endblock %}
+{% block body %}
+  <main id="main" tabindex="-1">
+    {% translate "Open source" as eyebrow %}{% translate "Free tools" as title %}{% translate "Tools built in the programme, free for anyone to use, study and improve." as lede %}
+    {% include "public/_band.html" %}
+    <div class="shell section">
+      <article class="ph-tool">
+        <div class="ph-tool__head">
+          <img src="{% static 'publichelp/art/message.svg' %}" alt="" width="72" height="72">
+          <div>
+            <span class="ph-tag ph-tag--new">{% translate "Prototype" %}</span>
+            <h2>CyVach</h2>
+            <p class="ph-tool__sub">{% translate "Scam SMS checker for Android phones" %}</p>
+          </div>
+        </div>
+        <p>{% translate "CyVach checks the SMS messages on your phone and warns you about the ones that look like scams. The check runs on the phone itself: your messages are not sent to any server." %}</p>
+        <ul class="ph-tool__facts">
+          <li>{% translate "For Android phones; no sign-up needed" %}</li>
+          <li>{% translate "Licence: Apache 2.0 (free to use, share and change)" %}</li>
+        </ul>
+        <p class="ph-tool__note">{% translate "This is a prototype. It can be wrong: when in doubt, do not click links, never share an OTP or PIN, and call 1930 if money is lost." %}</p>
+        <p><a class="btn btn-primary" href="{{ cyvach_repo }}" rel="noopener">{% translate "Get CyVach on GitHub" %} {% icon "arrow" "" "icon-arrow" %}</a></p>
+      </article>
+    </div>
+  </main>
+{% endblock %}

@@ -56,6 +56,7 @@
               <li><a href="{{ advisories_url }}"{% if advisories_url in request.path %} aria-current="page"{% endif %}>{% translate "Advisories" %}</a></li>
               <li><a href="{{ library_url }}"{% if library_url in request.path %} aria-current="page"{% endif %}>{% translate "Library" %}</a></li>
               <li><a href="{{ programme_url }}"{% if programme_url in request.path %} aria-current="page"{% endif %}>{% translate "Programme" %}</a></li>
+              {% url 'tools' as tools_url %}<li><a href="{{ tools_url }}"{% if tools_url in request.path %} aria-current="page"{% endif %}>{% translate "Free tools" %}</a></li>
             </ul>
           </details>
         </li>

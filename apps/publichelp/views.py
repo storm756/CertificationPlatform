@@ -177,3 +177,11 @@ def _cached_png(text) -> bytes:
         png = share.render_png(text.title, text.summary, _lines(text.todo))
         cache.set(key, png, 24 * 3600)
     return png
+
+
+CYVACH_REPO = "https://github.com/storm756/CyVach---Offline-SMS-Fraud-Shield"
+
+
+def tools(request):
+    """Free tools from the programme (objective 5.2: the open-source prototype)."""
+    return render(request, "publichelp/tools.html", {"cyvach_repo": CYVACH_REPO})

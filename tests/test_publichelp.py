@@ -209,3 +209,49 @@ def test_a_minor_waiting_for_guardian_consent_can_still_read_them(client, learne
     learner.save(update_fields=["status"])
     client.force_login(learner)
     assert client.get(path).status_code == 200
+
+
+# --- Tools page and the approve-all admin action ---------------------------------------------
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_tools_page_opens_and_links_to_cyvach(client, lang):
+    response = get(client, reverse("tools"), lang)
+    assert response.status_code == 200
+    assert views.CYVACH_REPO in response.content.decode()
+
+
+def _run_action(user, queryset):
+    from unittest.mock import MagicMock
+
+    from django.test import RequestFactory
+
+    from apps.publichelp.admin import approve_translations
+
+    request = RequestFactory().post("/admin/")
+    request.user = user
+    modeladmin = MagicMock()
+    approve_translations(AdvisoryText, "advisory")(modeladmin, request, queryset)
+    return modeladmin
+
+
+def test_superuser_approves_every_language_of_the_selected_advisories():
+    from apps.accounts.models import User
+
+    AdvisoryText.objects.update(reviewed=False)
+    root = User.objects.create_superuser("root-approve@example.com", "a-long-password-1")
+    chosen = Advisory.objects.order_by("pk")[:2]
+    _run_action(root, Advisory.objects.filter(pk__in=[a.pk for a in chosen]))
+    assert AdvisoryText.objects.filter(advisory__in=chosen, reviewed=False).count() == 0
+    assert AdvisoryText.objects.exclude(advisory__in=chosen).filter(reviewed=True).count() == 0
+
+
+def test_non_superuser_cannot_approve():
+    from apps.accounts.models import User
+
+    AdvisoryText.objects.update(reviewed=False)
+    staff = User.objects.create_user(
+        "staff-approve@example.com", "a-long-password-1", is_staff=True
+    )
+    _run_action(staff, Advisory.objects.all())
+    assert AdvisoryText.objects.filter(reviewed=True).count() == 0

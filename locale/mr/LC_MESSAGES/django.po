@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ccfr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 23:22+0530\n"
+"POT-Creation-Date: 2026-12-17 01:47+0530\n"
 "PO-Revision-Date: 2026-11-13 21:00+0530\n"
 "Language-Team: CCFR translators (drafts pending review)\n"
 "Language: mr\n"
@@ -63,7 +63,7 @@ msgid "Password"
 msgstr "पासवर्ड"
 
 # draft: needs review
-#: apps/accounts/forms.py:62 templates/components/header.html:65
+#: apps/accounts/forms.py:62 templates/components/header.html:69
 #: templates/helpdesk/desk_case.html:22
 msgid "Language"
 msgstr "भाषा"
@@ -1222,7 +1222,7 @@ msgstr "आवृत्ती"
 #: apps/library/templates/library/document.html:11
 #: apps/library/templates/library/index.html:3
 #: apps/library/templates/library/index.html:7
-#: templates/components/footer.html:10 templates/components/header.html:54
+#: templates/components/footer.html:10 templates/components/header.html:57
 msgid "Library"
 msgstr "ग्रंथालय"
 
@@ -1569,6 +1569,19 @@ msgstr ""
 msgid "Nobody was waiting for approval."
 msgstr "कोणीही मंजुरीच्या प्रतीक्षेत नव्हते."
 
+#: apps/publichelp/admin.py:13
+msgid "Approve all translations of the selected items"
+msgstr "निवडलेल्या आयटमचे सर्व अनुवाद मंजूर करा"
+
+#: apps/publichelp/admin.py:16
+msgid "Only a superuser can approve."
+msgstr "फक्त सुपरयूजरच मंजूर करू शकतो."
+
+#: apps/publichelp/admin.py:25
+#, python-format
+msgid "%(n)d translations approved."
+msgstr "%(n)d अनुवाद मंजूर केले."
+
 #: apps/publichelp/share.py:89
 #: apps/publichelp/templates/publichelp/advisory_detail.html:27
 msgid "What to do"
@@ -1753,6 +1766,68 @@ msgstr "फसवणुकीत पैसे गेले असल्यास
 #: apps/publichelp/templates/publichelp/incident_list.html:20
 msgid "Read the scam advisories"
 msgstr "घोटाळ्यांच्या सूचना वाचा"
+
+# draft: needs review
+#: apps/publichelp/templates/publichelp/tools.html:3
+#: apps/publichelp/templates/publichelp/tools.html:8
+#: templates/components/header.html:59
+msgid "Free tools"
+msgstr "मोफत साधने"
+
+# draft: needs review
+#: apps/publichelp/templates/publichelp/tools.html:4
+msgid ""
+"Free, open-source tools from the Community Cyber First Responder programme."
+msgstr "कम्युनिटी सायबर फर्स्ट रिस्पॉन्डर कार्यक्रमाची मोफत, ओपन-सोर्स साधने."
+
+#: apps/publichelp/templates/publichelp/tools.html:8
+msgid "Open source"
+msgstr "ओपन सोर्स"
+
+#: apps/publichelp/templates/publichelp/tools.html:8
+msgid ""
+"Tools built in the programme, free for anyone to use, study and improve."
+msgstr ""
+"कार्यक्रमात तयार केलेली साधने, जी कोणीही मोफत वापरू, समजून घेऊ आणि सुधारू "
+"शकते."
+
+#: apps/publichelp/templates/publichelp/tools.html:15
+msgid "Prototype"
+msgstr "प्रोटोटाइप"
+
+#: apps/publichelp/templates/publichelp/tools.html:17
+msgid "Scam SMS checker for Android phones"
+msgstr "Android फोनसाठी स्कॅम SMS तपासणारे साधन"
+
+#: apps/publichelp/templates/publichelp/tools.html:20
+msgid ""
+"CyVach checks the SMS messages on your phone and warns you about the ones "
+"that look like scams. The check runs on the phone itself: your messages are "
+"not sent to any server."
+msgstr ""
+"CyVach तुमच्या फोनवरील SMS तपासते आणि जे संदेश फसवणुकीसारखे वाटतात "
+"त्यांच्याबद्दल इशारा देते. तपासणी फोनवरच होते: तुमचे संदेश कोणत्याही "
+"सर्व्हरवर पाठवले जात नाहीत."
+
+#: apps/publichelp/templates/publichelp/tools.html:22
+msgid "For Android phones; no sign-up needed"
+msgstr "Android फोनसाठी; साइन-अपची गरज नाही"
+
+#: apps/publichelp/templates/publichelp/tools.html:23
+msgid "Licence: Apache 2.0 (free to use, share and change)"
+msgstr "परवाना: Apache 2.0 (वापरणे, शेअर करणे आणि बदलणे मोफत)"
+
+#: apps/publichelp/templates/publichelp/tools.html:25
+msgid ""
+"This is a prototype. It can be wrong: when in doubt, do not click links, "
+"never share an OTP or PIN, and call 1930 if money is lost."
+msgstr ""
+"हे एक प्रोटोटाइप आहे. ते चुकू शकते: शंका असल्यास लिंकवर क्लिक करू नका, OTP "
+"किंवा PIN कधीही शेअर करू नका आणि पैसे गेले असल्यास 1930 वर कॉल करा."
+
+#: apps/publichelp/templates/publichelp/tools.html:26
+msgid "Get CyVach on GitHub"
+msgstr "GitHub वर CyVach मिळवा"
 
 #: apps/publichelp/views.py:18
 msgid "UPI and money"
@@ -2295,7 +2370,7 @@ msgstr ""
 
 # draft: needs review
 #: templates/account/login.html:3 templates/account/login.html:34
-#: templates/assessments/attempt.html:26 templates/components/header.html:81
+#: templates/assessments/attempt.html:26 templates/components/header.html:85
 #: templates/landing.html:30 templates/landing.html:311
 #: templates/registration/register.html:23
 msgid "Sign in"
@@ -3149,7 +3224,7 @@ msgid "marked for review"
 msgstr "पुनरावलोकनासाठी खूण केलेले"
 
 # draft: needs review
-#: templates/assessments/review.html:21 templates/components/header.html:69
+#: templates/assessments/review.html:21 templates/components/header.html:73
 msgid "Change"
 msgstr "बदला"
 
@@ -3582,7 +3657,7 @@ msgid "Grievance contact"
 msgstr "तक्रार संपर्क"
 
 # draft: needs review
-#: templates/components/footer.html:11 templates/components/header.html:56
+#: templates/components/footer.html:11 templates/components/header.html:58
 msgid "Programme"
 msgstr "कार्यक्रम"
 
@@ -3668,22 +3743,21 @@ msgstr "अ‍ॅडमिन डॅशबोर्ड"
 msgid "My progress"
 msgstr "माझी प्रगती"
 
-#: templates/components/header.html:52
+#: templates/components/header.html:54
+msgid "Resources"
+msgstr "संसाधने"
+
+#: templates/components/header.html:56
 msgid "Advisories"
 msgstr "सूचना"
 
 # draft: needs review
-#: templates/components/header.html:58
-msgid "Privacy"
-msgstr "गोपनीयता"
-
-# draft: needs review
-#: templates/components/header.html:78
+#: templates/components/header.html:82
 msgid "Sign out"
 msgstr "साइन आउट"
 
 # draft: needs review
-#: templates/components/header.html:82
+#: templates/components/header.html:86
 msgid "Enrol now"
 msgstr "आत्ताच नोंदणी करा"
 
@@ -7330,6 +7404,6 @@ msgstr "राखीव"
 msgid "Total"
 msgstr "एकूण"
 
-#: templates/components/header.html
-msgid "Resources"
-msgstr "संसाधने"
+# draft: needs review
+#~ msgid "Privacy"
+#~ msgstr "गोपनीयता"
