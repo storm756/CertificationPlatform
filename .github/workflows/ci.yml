@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-24.04
     services:
       postgres:
-        image: postgres:17
+        image: public.ecr.aws/docker/library/postgres:17
         env:
           POSTGRES_PASSWORD: ci
           POSTGRES_DB: csfr
@@ -67,7 +67,7 @@ jobs:
     runs-on: ubuntu-24.04
     services:
       postgres:
-        image: postgres:17
+        image: public.ecr.aws/docker/library/postgres:17
         env:
           POSTGRES_PASSWORD: ci
           POSTGRES_DB: csfr
@@ -76,7 +76,7 @@ jobs:
           --health-cmd "pg_isready -U postgres" --health-interval 5s
           --health-timeout 3s --health-retries 20
       mailpit:
-        image: axllent/mailpit:v1.21
+        image: ghcr.io/axllent/mailpit:v1.21
         ports: ["1025:1025", "8025:8025"]
     env:
       DJANGO_SETTINGS_MODULE: config.settings.dev
@@ -149,12 +149,18 @@ jobs:
       - name: Caddyfile is valid
         run: |
           # The staging login's hash is made here for this check only (the real one lives on the server).
-          HASH="$(docker run --rm caddy:2 caddy hash-password --plaintext "ci-$GITHUB_RUN_ID")"
+          HASH="$(docker run --rm public.ecr.aws/docker/library/caddy:2 caddy hash-password --plaintext "ci-$GITHUB_RUN_ID")"
           docker run --rm -e PROD_DOMAIN=example.org -e STAGING_DOMAIN=staging.example.org \
             -e STAGING_AUTH_USER=ci -e STAGING_AUTH_HASH="$HASH" \
-            -v "$PWD/deploy/caddy:/etc/caddy:ro" caddy:2 \
+            -v "$PWD/deploy/caddy:/etc/caddy:ro" public.ecr.aws/docker/library/caddy:2 \
             caddy validate --config /etc/caddy/Caddyfile
       - name: Images build
         run: |
+          # Base images come from AWS's copy of the official Docker library, so a Docker Hub
+          # outage or rate limit on GitHub's runners cannot fail the build. Same images.
+          for img in python:3.12-slim postgres:17; do
+            docker pull "public.ecr.aws/docker/library/$img"
+            docker tag "public.ecr.aws/docker/library/$img" "$img"
+          done
           docker build -t csfr-web:ci .
           docker build -t csfr-backup:ci deploy/backup
