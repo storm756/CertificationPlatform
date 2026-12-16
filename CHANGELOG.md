@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16: Help finder and public advisories
+
+- New public pages in four languages: "What happened to you?" at /help/what-happened/ (12 incident
+  pages with urgency, first steps and where to report) and /advisories/ (9 advisories with topic
+  filters and a WhatsApp share image). Objective 5.2. Content is in apps/publichelp and editable in
+  the admin; Hindi, Marathi and Gujarati are drafts, marked as such until ticked as reviewed.
+
 ## 2026-12-16: Backups: two runs in the same second no longer clash
 
 - The database and media backups each write to a temp file private to the run, and a second

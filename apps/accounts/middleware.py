@@ -33,6 +33,7 @@ _GUARDIAN_WAIT_PREFIXES = (
     "/terms/",
     "/grievance/",
     "/help/",
+    "/advisories/",
     "/verify/",
     "/i18n/",
 )

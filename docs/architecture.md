@@ -904,3 +904,11 @@ Where the build made a choice the design left open. Each is a one-line change if
 * **Known gaps (not fixed here, they need a content re-import):** the two mixed-set Sort questions had a one-line description under
   each bin (`d` in the legacy file) that `legacy_interactive.convert()` never kept. `check_label` (Pick, Settings) is projected but not
   drawn on purpose: it was the legacy "Check" button, which the engine replaces with its "finished" toggle.
+
+## Public help finder and advisories (Dec 2026)
+
+`apps/publichelp`: public, no sign-in, records nothing about the reader. `Incident`, `Advisory` and `Channel` (a phone
+number or official link, stored once) each have a per-language text table; a missing language falls back to English, and a
+non-English text shows a draft note until its `reviewed` box is ticked. The migration loads `content/*.json` only for rows
+that don't exist; `manage.py load_public_help --update` overwrites them on purpose. The share image is drawn with Pillow
+and the self-hosted fonts. Plan and verification notes: `docs/plans/help-finder-advisories.md`.

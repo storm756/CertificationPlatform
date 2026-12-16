@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     "apps.assessments",
     "apps.certificates",
     "apps.translations",
+    "apps.publichelp",
 ]
 
 MIDDLEWARE = [

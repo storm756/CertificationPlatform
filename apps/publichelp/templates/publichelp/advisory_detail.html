@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static i18n ccfr %}
+{% block head_title %}{{ text.title }}{% endblock %}
+{% block meta_description %}{{ text.summary }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'publichelp/publichelp.css' %}">{% endblock %}
+{% block scripts %}<script src="{% static 'publichelp/print.js' %}" defer></script>{% endblock %}
+{% block body %}
+  <main id="main" tabindex="-1">
+    {% translate "Cyber safety advisory" as eyebrow %}
+    {% include "public/_band.html" with title=text.title lede=text.summary %}
+    <div class="shell section ph-page{% if advisory.large_print %} ph-page--large{% endif %}">
+      <p><a class="ph-back" href="{% url 'advisory_list' %}">{% icon "arrow-left" "sm" %} {% translate "All advisories" %}</a></p>
+      {% if draft_translation %}<p class="ph-draft" role="note">{% translate "This translation is a draft and is waiting for a native speaker to check it." %}</p>{% endif %}
+      <ul class="ph-meta">
+        {% if tag == 'new' %}<li class="ph-tag ph-tag--new">{% translate "New" %}</li>{% elif tag == 'updated' %}<li class="ph-tag ph-tag--updated">{% translate "Updated" %}</li>{% endif %}
+        {% for label in topics %}<li class="ph-tag">{{ label }}</li>{% endfor %}
+      </ul>
+      <section class="ph-block" aria-labelledby="ph-how">
+        <h2 id="ph-how">{% translate "How it works" %}</h2>
+        {% for line in how %}<p>{{ line }}</p>{% endfor %}
+      </section>
+      <section class="ph-block" aria-labelledby="ph-signs">
+        <h2 id="ph-signs">{% translate "Warning signs" %}</h2>
+        <ul class="ph-list ph-list--signs">{% for item in signs %}<li>{% icon "alert-triangle" %}<span>{{ item }}</span></li>{% endfor %}</ul>
+      </section>
+      <section class="ph-block" aria-labelledby="ph-todo">
+        <h2 id="ph-todo">{% translate "What to do" %}</h2>
+        <ol class="ph-steps">{% for step in todo %}<li>{{ step }}</li>{% endfor %}</ol>
+      </section>
+      <section class="ph-block" aria-labelledby="ph-report">
+        <h2 id="ph-report">{% translate "Where to report" %}</h2>
+        {% for line in report %}<p>{{ line }}</p>{% endfor %}
+        {% include "publichelp/_channels.html" %}
+      </section>
+      {% if advisory.video_url %}<p><a class="btn btn-outline" href="{{ advisory.video_url }}" target="_blank" rel="noopener noreferrer">{% icon "play" %}{% translate "Watch a short video" %}</a></p>{% endif %}
+      <div class="ph-actions">
+        <a class="btn btn-accent" href="{% url 'advisory_share' advisory.slug %}?lang={{ text.language }}" download>{% icon "download" %}<span>{% translate "Download image for WhatsApp" %}</span></a>
+        <button class="btn btn-outline" type="button" data-print hidden>{% icon "file" %}<span>{% translate "Print this page" %}</span></button>
+      </div>
+      <p class="ph-source">{% translate "Source:" %} <a href="{{ advisory.source_url }}" target="_blank" rel="noopener noreferrer">{{ advisory.source_name }}</a>{% if advisory.source_date %}, {{ advisory.source_date|date:"j F Y" }}{% endif %}. {% translate "Written in our own words for this site. Read the source for the original." %}</p>
+      <aside class="ph-cta">
+        <div>
+          <h2>{% translate "Has this happened to you?" %}</h2>
+          <p>{% translate "A Community Cyber First Responder can help you report it. They are not the police, and will never ask for money, an OTP or a PIN." %}</p>
+        </div>
+        <a class="btn btn-accent btn-lg" href="/help/request/">{% icon "users" %}<span>{% translate "Get help from a First Responder" %}</span></a>
+      </aside>
+    </div>
+  </main>
+{% endblock %}
