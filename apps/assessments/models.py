@@ -108,6 +108,27 @@ class AttemptStatus(models.TextChoices):
     AUTO_SUBMITTED = "auto_submitted", "Auto-submitted"
 
 
+class AttemptSource(models.TextChoices):
+    ONLINE = "online", "Online"
+    UPLOAD = "upload", "Uploaded paper marks"
+
+
+class MarksUpload(models.Model):
+    """One confirmed upload of paper test marks for a batch (admin-only provenance)."""
+
+    batch = models.ForeignKey("batches.Batch", on_delete=models.PROTECT, related_name="+")
+    uploaded_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    file_name = models.CharField(max_length=200, blank=True)
+    learners = models.PositiveIntegerField(default=0)
+    attempts = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Marks upload {self.pk} for batch {self.batch_id}"
+
+
 class Attempt(models.Model):
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="attempts"
@@ -133,6 +154,13 @@ class Attempt(models.Model):
     all_answered = models.BooleanField(default=False)
     gate_breached = models.BooleanField(default=False)
     counted = models.BooleanField(default=False)  # submitted AND not gate_breached
+    # Where the marks came from. Admin only: learner pages never show it.
+    source = models.CharField(
+        max_length=8, choices=AttemptSource.choices, default=AttemptSource.ONLINE
+    )
+    marks_upload = models.ForeignKey(
+        MarksUpload, null=True, blank=True, on_delete=models.PROTECT, related_name="attempts_made"
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
