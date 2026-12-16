@@ -10,14 +10,22 @@ UNVERIFIED_SEAT_HOURS = 48
 
 
 def seats_used(batch, now) -> int:
-    """Verified enrolments plus unverified ones younger than 48 hours."""
+    """Every enrolment holds a seat, except a self-registration left unverified for 48 hours.
+
+    Only the public sign-up form records the privacy-notice consent, so that marks a
+    self-registration. People a mentor, admin or import added never verify an email and
+    always hold their seat.
+    """
     from allauth.account.models import EmailAddress
 
+    from apps.accounts.models import ConsentRecord
+
     verified = EmailAddress.objects.filter(user=OuterRef("user"), verified=True)
+    self_registered = ConsentRecord.objects.filter(user=OuterRef("user"), purpose="privacy_notice")
     cutoff = now - timedelta(hours=UNVERIFIED_SEAT_HOURS)
     return (
         Enrolment.objects.filter(batch=batch)
-        .filter(Exists(verified) | Q(joined_at__gte=cutoff))
+        .filter(Exists(verified) | Q(joined_at__gte=cutoff) | ~Exists(self_registered))
         .count()
     )
 

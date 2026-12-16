@@ -302,8 +302,26 @@ def test_unverified_seats_older_than_48_hours_are_released(make_batch, make_user
 
     batch = make_batch(seat_limit=1)
     holder = make_user(batch=batch, verified=False)
+    ConsentRecord.objects.create(
+        user=holder, notice_version="1", purpose="privacy_notice", given=True
+    )
     assert not is_accepting(batch, timezone.now())
     Enrolment.objects.filter(user=holder).update(joined_at=timezone.now() - timedelta(hours=49))
+    assert is_accepting(batch, timezone.now())
+
+
+def test_people_added_by_staff_keep_their_seat(make_batch, make_user):
+    from apps.batches.rules import is_accepting, seats_used
+
+    batch = make_batch(seat_limit=2)
+    added = make_user(batch=batch, verified=False)  # no sign-up consent: added by staff
+    Enrolment.objects.filter(user=added).update(joined_at=timezone.now() - timedelta(days=30))
+    signed_up = make_user(batch=batch, verified=False)
+    ConsentRecord.objects.create(
+        user=signed_up, notice_version="1", purpose="privacy_notice", given=True
+    )
+    Enrolment.objects.filter(user=signed_up).update(joined_at=timezone.now() - timedelta(days=3))
+    assert seats_used(batch, timezone.now()) == 1
     assert is_accepting(batch, timezone.now())
 
 
