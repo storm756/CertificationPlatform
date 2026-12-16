@@ -50,6 +50,10 @@
         <li><a href="{{ incidents_url }}"{% if incidents_url in request.path %} aria-current="page"{% endif %}>{% icon "alert" %}{% translate "Get help" %}</a></li>
         {% url 'advisory_list' as advisories_url %}
         <li><a href="{{ advisories_url }}"{% if advisories_url in request.path %} aria-current="page"{% endif %}>{% icon "megaphone" %}{% translate "Advisories" %}</a></li>
+        {% url 'library' as library_url %}
+        <li><a href="{{ library_url }}"{% if library_url in request.path %} aria-current="page"{% endif %}>{% icon "list" %}{% translate "Library" %}</a></li>
+        {% url 'programme' as programme_url %}
+        <li><a href="{{ programme_url }}"{% if programme_url in request.path %} aria-current="page"{% endif %}>{% icon "users" %}{% translate "Programme" %}</a></li>
         {% url 'privacy' as privacy_url %}
         <li><a href="{{ privacy_url }}"{% if request.path == privacy_url %} aria-current="page"{% endif %}>{% icon "shield" %}{% translate "Privacy" %}</a></li>
       </ul>

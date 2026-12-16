@@ -7,6 +7,12 @@
   filters and a WhatsApp share image). Objective 5.2. Content is in apps/publichelp and editable in
   the admin; Hindi, Marathi and Gujarati are drafts, marked as such until ticked as reviewed.
 
+## 2026-12-16: Public Library and Programme page
+
+- `/library/`: know-your-rights guides, policy briefs (preliminary) and technical notes, in four
+  languages, each with a PDF, version, citation line and CC BY 4.0. `/programme/`: live numbers and
+  an admin-managed timeline of past events. Objectives 5.2 and 5.3 from the HOD's list.
+
 ## 2026-12-16: Backups: two runs in the same second no longer clash
 
 - The database and media backups each write to a temp file private to the run, and a second

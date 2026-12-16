@@ -912,3 +912,13 @@ number or official link, stored once) each have a per-language text table; a mis
 non-English text shows a draft note until its `reviewed` box is ticked. The migration loads `content/*.json` only for rows
 that don't exist; `manage.py load_public_help --update` overwrites them on purpose. The share image is drawn with Pillow
 and the self-hosted fonts. Plan and verification notes: `docs/plans/help-finder-advisories.md`.
+
+## Public Library and Programme page (16 Dec 2026)
+
+`apps/library`, public, no sign-in. `/library/` and `/library/<slug>/` show `Document` rows with one `DocumentText`
+per language (English when a language has no row); `/library/<slug>/pdf/` renders the same text with WeasyPrint and
+an allowlist of our own fonts, cached and rate limited per client IP. Bodies are a small Markdown subset parsed into
+blocks (`markup.py`) and drawn with autoescaping. The first ten documents are seeded by migration `0002_seed` from
+`apps/library/content/`; seeding only creates missing rows, so later edits are made in the admin. `/programme/` shows
+counts from the database (mean knowledge gain only from 10 learners up) and admin-managed `Engagement` rows, published
+past dates only; photos are re-encoded without EXIF. Plan and source checks: [plans/library-programme.md](plans/library-programme.md).
