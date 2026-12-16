@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block head_title %}{% translate "Help desk" %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/helpdesk.css' %}">{% endblock %}
+{% block content %}
+<div class="shell section stack-lg">
+  <div class="stack">
+    <h1>{% translate "Help desk" %}</h1>
+    <p class="muted">{% translate "Guide the citizen to report it themselves. Never ask for an OTP, PIN or password, and never file on their behalf." %}</p>
+    {% if is_coordinator %}<p><a class="btn btn-ghost" href="{% url 'helpdesk:desk_coordinator' %}">{% translate "Coordinator view" %}</a></p>{% endif %}
+  </div>
+  <section class="stack">
+    <h2>{% translate "My cases" %}</h2>
+    {% include "helpdesk/_case_table.html" with cases=mine %}
+  </section>
+  <section class="stack">
+    <h2>{% translate "Waiting to be claimed" %}</h2>
+    <form method="get" class="hd-filters">
+      {% if districts %}
+      <label>{% translate "District" %} <select name="district"><option value="">{% translate "All my districts" %}</option>{% for d in districts %}<option value="{{ d.slug }}"{% if d.slug == district %} selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></label>
+      {% endif %}
+      <label>{% translate "Severity" %} <select name="severity"><option value="">{% translate "All" %}</option>{% for value, label in severities %}<option value="{{ value }}"{% if value == severity %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+      <button class="btn btn-ghost" type="submit">{% translate "Filter" %}</button>
+    </form>
+    {% include "helpdesk/_case_table.html" with cases=waiting %}
+  </section>
+</div>
+{% endblock %}

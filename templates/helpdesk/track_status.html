@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block head_title %}{% translate "Your case" %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/helpdesk.css' %}">{% endblock %}
+{% block body %}
+<main id="main" tabindex="-1">
+  {% translate "Your case" as eyebrow %}
+  <section class="band"><div class="shell"><p class="eyebrow eyebrow--cyan">{{ eyebrow }}</p><h1>{{ case.number }}</h1><p class="lede">{{ case.get_status_display }}</p></div></section>
+  <div class="shell section hd-narrow stack">
+    <section class="card stack">
+      <dl class="hd-dl">
+        <dt>{% translate "Status" %}</dt><dd>{{ case.get_status_display }}</dd>
+        <dt>{% translate "Type" %}</dt><dd>{{ case.get_incident_type_display }}</dd>
+        <dt>{% translate "Received" %}</dt><dd>{{ case.created_at|date:"j M Y, H:i" }}</dd>
+        {% if case.first_contact_at %}<dt>{% translate "First contact" %}</dt><dd>{{ case.first_contact_at|date:"j M Y, H:i" }}</dd>{% endif %}
+      </dl>
+      {% if case.wiped_at %}<p class="muted">{% translate "This case is closed and your details have been deleted." %}</p>{% endif %}
+    </section>
+    {% if case.status != "closed" %}
+      <section class="card stack">
+        <h2>{% translate "While you wait" %}</h2>
+        <ul class="hd-list">
+          <li>{% blocktranslate %}Money lost? Call <strong>1930</strong> and report at <a href="https://cybercrime.gov.in" rel="noopener" target="_blank">cybercrime.gov.in</a> yourself. The site sends an OTP to your own phone; never read it out to anyone.{% endblocktranslate %}</li>
+          <li>{% translate "Keep screenshots of messages, transaction IDs and numbers on your phone." %}</li>
+          <li>{% translate "Do not pay anyone who promises to get your money back." %}</li>
+        </ul>
+      </section>
+    {% endif %}
+    {% if feedback_form %}
+      <form method="post" action="{{ post_url }}" class="card stack" novalidate>
+        {% csrf_token %}
+        <h2>{% translate "How did we do?" %}</h2>
+        {% include "components/field.html" with field=feedback_form.rating %}
+        {% include "components/field.html" with field=feedback_form.resolved %}
+        {% include "components/field.html" with field=feedback_form.comment %}
+        <button class="btn btn-primary" type="submit">{% translate "Send feedback" %}</button>
+      </form>
+    {% elif case.feedback %}
+      <p class="muted">{% translate "Thank you for your feedback." %}</p>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

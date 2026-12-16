@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block head_title %}{% translate "Coordinator view" %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/helpdesk.css' %}">{% endblock %}
+{% block content %}
+<div class="shell section stack-lg">
+  <div class="stack"><h1>{% translate "Coordinator view" %}</h1><p><a class="link" href="{% url 'helpdesk:desk' %}">{% translate "Back to the queue" %}</a></p></div>
+  <section class="stack">
+    <h2>{% translate "Overdue first contact" %} ({{ overdue|length }})</h2>
+    {% include "helpdesk/_case_table.html" with cases=overdue show_assignee=True %}
+  </section>
+  <section class="stack">
+    <h2>{% translate "Open cases by district" %}</h2>
+    <div class="table-wrap" tabindex="0"><table class="table">
+      <thead><tr><th>{% translate "District" %}</th><th>{% translate "Open" %}</th><th>{% translate "Red" %}</th><th>{% translate "Unassigned" %}</th></tr></thead>
+      <tbody>{% for row in by_district %}<tr><td>{{ row.district__name }}</td><td>{{ row.total }}</td><td>{{ row.red }}</td><td>{{ row.unassigned }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+  <section class="stack">
+    <h2>{% translate "All open cases" %}</h2>
+    {% include "helpdesk/_case_table.html" with cases=cases show_assignee=True %}
+  </section>
+</div>
+{% endblock %}

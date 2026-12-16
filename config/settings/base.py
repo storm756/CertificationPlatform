@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     "apps.assessments",
     "apps.certificates",
     "apps.translations",
+    "apps.helpdesk",
     "apps.library",
 ]
 
@@ -342,3 +343,10 @@ EMAIL_INNER_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 # Direct certificates (D38): learners get page 1 only. Turn on to let admins and mentors also
 # download both pages (the scorecard with the awarded marks).
 DIRECT_CERTIFICATE_FULL_DOWNLOAD = False
+
+# Citizen help desk (objective 5.4, docs/plans/citizen-help-desk.md)
+HELPDESK_REQUEST_RATE = "5/h"  # per client IP: new help requests
+HELPDESK_TRACK_RATE = "20/h"  # per client IP: case-number + phone-digit lookups
+HELPDESK_WIPE_DAYS = 90  # personal fields are wiped this long after a case is closed
+HELPDESK_MIN_FORM_SECONDS = 3  # a form sent faster than this is treated as a bot
+HELPDESK_DRILLS_ALLOWED = False  # drill seed data: True on dev and staging only, never prod

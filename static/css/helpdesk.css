@@ -1,0 +1,16 @@
+/* Citizen help desk (objective 5.4). Built on the shared tokens; no new colours. */
+.hd-narrow { max-width: 46rem; }
+.hd-list { display: grid; gap: .6rem; padding-left: 1.2rem; }
+.hd-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.hd-number { font-family: var(--font-display, inherit); font-size: 2rem; font-weight: 700; letter-spacing: .08em; }
+.hd-link { overflow-wrap: anywhere; }
+.hd-dl { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1rem; }
+.hd-dl dt { font-weight: 600; }
+.hd-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.hd-filters { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; }
+.hd-filters select, .hd-grid select, .hd-grid input[type="text"] { min-height: 48px; }
+.hd-steps { display: grid; gap: .5rem; padding-left: 1.4rem; }
+.hd-steps li.is-done { color: var(--muted, inherit); text-decoration: line-through; }
+.hd-tick { min-width: 48px; min-height: 48px; font-size: 1.3rem; background: none; border: 0; cursor: pointer; }
+.hd-overdue td { background: color-mix(in srgb, var(--terracotta, #c2532f) 12%, var(--surface)); }
+@media (max-width: 40rem) { .hd-dl { grid-template-columns: 1fr; } }

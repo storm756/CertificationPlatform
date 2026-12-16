@@ -34,10 +34,17 @@ def _auto_submit_stale_attempts():
     logger.info("auto_submit_stale_attempts: submitted %d attempt(s)", count)
 
 
+def _helpdesk_wipe():
+    from apps.helpdesk.services import wipe_closed_cases
+
+    logger.info("helpdesk_wipe: wiped %d closed case(s)", wipe_closed_cases())
+
+
 # Add new daily jobs here.
 JOBS = {
     "purge_unverified": _purge_unverified,
     "auto_submit_stale_attempts": _auto_submit_stale_attempts,
+    "helpdesk_wipe": _helpdesk_wipe,
 }
 
 

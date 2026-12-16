@@ -35,6 +35,7 @@ urlpatterns = [
     path("terms/", terms_view, name="terms"),
     path("grievance/", grievance_view, name="grievance"),
     path("help/", help_view, name="help"),
+    path("help/", include("apps.helpdesk.urls")),  # citizen help desk (objective 5.4)
     path("people/<slug:slug>/", people_photo, name="people_photo"),
     path("start/", account_views.start, name="start"),
     path("mentor/", include("apps.mentors.urls")),

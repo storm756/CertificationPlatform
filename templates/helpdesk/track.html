@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block head_title %}{% translate "Track your case" %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/helpdesk.css' %}">{% endblock %}
+{% block body %}
+<main id="main" tabindex="-1">
+  {% translate "Get help" as eyebrow %}{% translate "Track your case" as title %}{% translate "Use the case number and the last 4 digits of the phone you gave us, or your private link." as lede %}
+  {% include "public/_band.html" %}
+  <div class="shell section hd-narrow stack">
+    {% if not_found %}{% translate "We could not find a case with those details." as nf %}{% include "components/alert.html" with tone="terracotta" text=nf %}{% endif %}
+    <form method="post" action="{% url 'helpdesk:track' %}" class="card stack" novalidate>
+      {% csrf_token %}
+      {% include "components/field.html" with field=form.number %}
+      {% include "components/field.html" with field=form.digits %}
+      <button class="btn btn-primary" type="submit">{% translate "Show my case" %}</button>
+    </form>
+    <p><a class="link" href="{% url 'helpdesk:request' %}">{% translate "Need help? Start a new request" %}</a></p>
+  </div>
+</main>
+{% endblock %}

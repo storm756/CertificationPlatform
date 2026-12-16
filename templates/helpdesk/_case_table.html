@@ -1,0 +1,7 @@
+{% load i18n %}
+{% if cases %}
+<div class="table-wrap" tabindex="0"><table class="table">
+  <thead><tr><th>{% translate "Case" %}</th><th>{% translate "Severity" %}</th><th>{% translate "Type" %}</th><th>{% translate "District" %}</th><th>{% translate "Status" %}</th><th>{% translate "First contact due" %}</th>{% if show_assignee %}<th>{% translate "Responder" %}</th>{% endif %}</tr></thead>
+  <tbody>{% for case in cases %}{% include "helpdesk/_case_row.html" %}{% endfor %}</tbody>
+</table></div>
+{% else %}<p class="muted">{% translate "Nothing here." %}</p>{% endif %}
