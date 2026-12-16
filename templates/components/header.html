@@ -48,14 +48,17 @@
         {% endif %}
         {% url 'incident_list' as incidents_url %}
         <li><a href="{{ incidents_url }}"{% if incidents_url in request.path %} aria-current="page"{% endif %}>{% icon "alert" %}{% translate "Get help" %}</a></li>
-        {% url 'advisory_list' as advisories_url %}
-        <li><a href="{{ advisories_url }}"{% if advisories_url in request.path %} aria-current="page"{% endif %}>{% icon "megaphone" %}{% translate "Advisories" %}</a></li>
-        {% url 'library' as library_url %}
-        <li><a href="{{ library_url }}"{% if library_url in request.path %} aria-current="page"{% endif %}>{% icon "list" %}{% translate "Library" %}</a></li>
-        {% url 'programme' as programme_url %}
-        <li><a href="{{ programme_url }}"{% if programme_url in request.path %} aria-current="page"{% endif %}>{% icon "users" %}{% translate "Programme" %}</a></li>
-        {% url 'privacy' as privacy_url %}
-        <li><a href="{{ privacy_url }}"{% if request.path == privacy_url %} aria-current="page"{% endif %}>{% icon "shield" %}{% translate "Privacy" %}</a></li>
+        {% url 'advisory_list' as advisories_url %}{% url 'library' as library_url %}{% url 'programme' as programme_url %}
+        <li class="nav-staff">
+          <details data-nav-menu>
+            <summary aria-expanded="false">{% icon "list" %}{% translate "Resources" %}</summary>
+            <ul>
+              <li><a href="{{ advisories_url }}"{% if advisories_url in request.path %} aria-current="page"{% endif %}>{% translate "Advisories" %}</a></li>
+              <li><a href="{{ library_url }}"{% if library_url in request.path %} aria-current="page"{% endif %}>{% translate "Library" %}</a></li>
+              <li><a href="{{ programme_url }}"{% if programme_url in request.path %} aria-current="page"{% endif %}>{% translate "Programme" %}</a></li>
+            </ul>
+          </details>
+        </li>
       </ul>
       <div class="nav-actions">
         {% if SHOW_LANGUAGE_SWITCHER %}
@@ -70,9 +73,9 @@
         </form>
         {% endif %}
         {% if user.is_authenticated %}
-          <a class="user-chip" href="{% if user.role == 'learner' %}{% url 'start' %}{% else %}{% url 'mentor_home' %}{% endif %}">
+          <a class="user-chip" href="{% if user.role == 'learner' %}{% url 'start' %}{% else %}{% url 'mentor_home' %}{% endif %}" title="{% if user.profile %}{{ user.profile.certificate_name }}{% else %}{{ user.email }}{% endif %}">
             <span class="avatar" aria-hidden="true">{% if user.profile %}{{ user.profile.certificate_name|initials }}{% else %}{{ user.email|initials }}{% endif %}</span>
-            <span>{% if user.profile %}{{ user.profile.certificate_name|truncatewords:1 }}{% else %}{{ user.email }}{% endif %}</span>
+            <span>{% if user.profile %}{{ user.profile.certificate_name|truncatewords:1 }}{% else %}{{ user.email|cut_at:"@" }}{% endif %}</span>
           </a>
           <form method="post" action="{% url 'account_logout' %}">{% csrf_token %}
             <button class="btn btn-outline btn-sm" type="submit">{% icon "logout" %}{% translate "Sign out" %}</button>

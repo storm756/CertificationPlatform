@@ -7288,3 +7288,7 @@ msgstr "અનામત"
 #: templates/staff/report.html:18
 msgid "Total"
 msgstr "કુલ"
+
+#: templates/components/header.html
+msgid "Resources"
+msgstr "સંસાધનો"

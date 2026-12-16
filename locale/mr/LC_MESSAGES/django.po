@@ -7329,3 +7329,7 @@ msgstr "राखीव"
 #: templates/staff/report.html:18
 msgid "Total"
 msgstr "एकूण"
+
+#: templates/components/header.html
+msgid "Resources"
+msgstr "संसाधने"

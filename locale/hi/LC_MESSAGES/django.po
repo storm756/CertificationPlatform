@@ -7322,3 +7322,7 @@ msgstr "आरक्षित"
 #: templates/staff/report.html:18
 msgid "Total"
 msgstr "कुल"
+
+#: templates/components/header.html
+msgid "Resources"
+msgstr "संसाधन"

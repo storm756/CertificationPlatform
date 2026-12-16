@@ -32,7 +32,7 @@
   /* ---- Staff tools menu (<details data-staff-menu>): a dropdown that closes on an outside click or
      tap, on Escape (focus back to the button), when an item is chosen and when the page scrolls.
      aria-expanded on the <summary> follows the open state for screen readers. ---- */
-  $$("[data-staff-menu]").forEach(function (menu) {
+  $$("[data-staff-menu], [data-nav-menu]").forEach(function (menu) {
     var button = $("summary", menu);
     if (!button) { return; }
     var sync = function () { button.setAttribute("aria-expanded", String(menu.open)); };
