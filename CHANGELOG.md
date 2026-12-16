@@ -7,6 +7,12 @@
   filters and a WhatsApp share image). Objective 5.2. Content is in apps/publichelp and editable in
   the admin; Hindi, Marathi and Gujarati are drafts, marked as such until ticked as reviewed.
 
+## 2026-12-16: Staff can upload paper test marks
+
+- Batch page → "Upload marks": a template per batch, a preview of every row with name matching,
+  then the marks become normal test results (best mark counts) and certificates follow the usual
+  rules. Why: the pilot sat some tests on paper. Staff can also correct an unverified email.
+
 ## 2026-12-16: Public Library and Programme page
 
 - `/library/`: know-your-rights guides, policy briefs (preliminary) and technical notes, in four
@@ -204,7 +210,6 @@
 - Favicon, apple-touch icon, social preview image (text emblem slot, D23) and Open Graph tags. 88 new UI strings added as hi/mr/gu drafts.
 - Why: the public face of the programme, translated and mobile-first; Lighthouse accessibility 100 on the five public pages, axe clean at 360/390/1366 in four languages.
 
-
 ## 2026-11-13: Stage 8, multilingual (Hindi, Marathi, Gujarati)
 
 - UI strings: Python messages, form labels and choice labels are now gettext; complete `hi`, `mr` and `gu` catalogues (658 strings each) are committed with compiled `.mo` files. 167 per language come from the prototype's phrase drafts; the rest were drafted for this PR. **Every entry is a draft marked `draft: needs review`** for the team to check in Rosetta (D7). Why: Stage 8, every page in four languages.
@@ -328,7 +333,6 @@
 - Untouched questions now earn zero in manual and automatic submissions. Before, a blank free "tick the right ones" question earned 1/2 and a blank settings question 1/3 (the legacy engine's credit for leaving things alone), which inflated blank and auto-submitted attempts. Real answers, including a deliberate "finished, nothing picked", keep their partial credit. Why: scoring must follow what the learner did.
 - The result page no longer prints "Your answer: ..." (for a right answer that was the correct option's text). It shows right / partly right / not quite and the hint. Why: D13, never repeat the correct option.
 - Regression tests for both.
-
 
 ## 2026-11-10: Review fixes (accounts, language, auto-submit)
 - The purge job now locks the email-verification and guardian-consent rows of its candidates and asks the rule again before deleting, so a learner who verifies (or whose guardian confirms) while it runs is kept. Why: DPDP minimisation must not delete someone who just finished signing up.

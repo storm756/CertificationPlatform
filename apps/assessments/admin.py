@@ -6,7 +6,15 @@ from django.db import transaction
 from unfold.admin import ModelAdmin, TabularInline
 
 from . import examsets, rules, services
-from .models import AssessmentPart, Attempt, AttemptItem, ExamSet, ExamSetItem, ProgrammeAssessment
+from .models import (
+    AssessmentPart,
+    Attempt,
+    AttemptItem,
+    ExamSet,
+    ExamSetItem,
+    MarksUpload,
+    ProgrammeAssessment,
+)
 
 
 @admin.register(AssessmentPart)
@@ -133,6 +141,23 @@ class ItemInline(TabularInline):
         return False
 
 
+@admin.register(MarksUpload)
+class MarksUploadAdmin(ModelAdmin):
+    """Uploaded paper marks: who uploaded what, for which batch. Read only."""
+
+    list_display = ("pk", "batch", "uploaded_by", "learners", "attempts", "file_name", "created_at")
+    readonly_fields = list_display
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
 @admin.register(Attempt)
 class AttemptAdmin(ModelAdmin):
     list_display = (
@@ -146,7 +171,7 @@ class AttemptAdmin(ModelAdmin):
         "all_answered",
         "last_saved_at",
     )
-    list_filter = ("status", "counted", "gate_breached")
+    list_filter = ("status", "counted", "gate_breached", "source")
     search_fields = ("user__email", "user__first_name", "user__last_name")
     readonly_fields = (
         "user",
@@ -161,6 +186,8 @@ class AttemptAdmin(ModelAdmin):
         "all_answered",
         "gate_breached",
         "counted",
+        "source",
+        "marks_upload",
     )
     inlines = [ItemInline]
 

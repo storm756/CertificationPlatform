@@ -64,7 +64,7 @@ def weakest_pcs(user, limit=3, minimum=2) -> list[dict]:
     earned, total = defaultdict(lambda: ZERO), defaultdict(lambda: ZERO)
     items = AttemptItem.objects.filter(
         attempt__user=user, attempt__status__in=SUBMITTED, attempt__counted=True,
-        attempt__part__isnull=False, format="mcq",
+        attempt__part__isnull=False, format="mcq", attempt__source="online",
     ).select_related("question_version__question")  # fmt: skip
     seen = defaultdict(int)
     for item in items:

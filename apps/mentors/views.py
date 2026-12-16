@@ -125,12 +125,17 @@ def batch_settings(request, pk):
 
 
 def _learner_context(request, enrolment, **extra):
+    from allauth.account.models import EmailAddress
+
     from apps.certificates.direct import is_placeholder_email
     from apps.certificates.models import DirectAward
 
     return {
         "direct_award": DirectAward.objects.filter(user=enrolment.user).first(),
         "placeholder_email": is_placeholder_email(enrolment.user.email),
+        "email_unverified": not EmailAddress.objects.filter(
+            user=enrolment.user, verified=True
+        ).exists(),
         "enrolment": enrolment,
         "learner": enrolment.user,
         "move_form": MoveLearnerForm(mentor=request.user, current_batch=enrolment.batch),

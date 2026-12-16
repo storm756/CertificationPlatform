@@ -439,6 +439,7 @@ def item_statistics(limit=40):
     base = AttemptItem.objects.filter(
         attempt__status__in=("submitted", "auto_submitted"),
         attempt__counted=True,
+        attempt__source="online",  # uploaded paper marks have no real per-question data
         score__isnull=False,
     )
     overall = {
