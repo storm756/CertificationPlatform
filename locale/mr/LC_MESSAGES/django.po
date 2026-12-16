@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ccfr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 10:40+0530\n"
+"POT-Creation-Date: 2026-12-16 03:19+0530\n"
 "PO-Revision-Date: 2026-11-13 21:00+0530\n"
 "Language-Team: CCFR translators (drafts pending review)\n"
 "Language: mr\n"
@@ -170,7 +170,7 @@ msgid "Your batch's final exam set is not ready yet."
 msgstr "तुमच्या बॅचचा अंतिम परीक्षा संच अजून तयार नाही."
 
 # draft: needs review
-#: apps/assessments/models.py:63 apps/questions/models.py:27
+#: apps/assessments/models.py:63 apps/assessments/preview.py:101 apps/questions/models.py:27
 #: templates/assessments/programme_intro.html:3 templates/assessments/programme_intro.html:7
 #: templates/certificates/mine.html:38 templates/landing.html:148 templates/learn/catalogue.html:30
 #: templates/progress/dashboard.html:64
@@ -178,7 +178,7 @@ msgid "Final exam"
 msgstr "अंतिम परीक्षा"
 
 # draft: needs review
-#: apps/assessments/models.py:64 apps/results/views.py:32
+#: apps/assessments/models.py:64 apps/assessments/preview.py:101 apps/results/views.py:32
 #: templates/assessments/programme_intro.html:3 templates/assessments/programme_intro.html:7
 #: templates/learn/catalogue.html:26
 msgid "Pre-test"
@@ -188,6 +188,18 @@ msgstr "पूर्व-चाचणी"
 #: apps/assessments/models.py:65 apps/results/views.py:34 templates/learn/catalogue.html:29
 msgid "Practice mock"
 msgstr "सराव चाचणी"
+
+# draft: needs review
+#: apps/assessments/preview.py:70 templates/assessments/attempt.html:14
+#: templates/assessments/intro.html:6 templates/assessments/preview.html:27
+#, python-format
+msgid "Module %(n)s"
+msgstr "मॉड्यूल %(n)s"
+
+# draft: needs review
+#: apps/assessments/preview.py:102
+msgid "Programme exam"
+msgstr "कार्यक्रम परीक्षा"
 
 # draft: needs review
 #: apps/assessments/programme.py:101
@@ -1472,13 +1484,6 @@ msgstr "पुढील"
 #: templates/assessments/_scene.html:5
 msgid "Scenario"
 msgstr "परिस्थिती"
-
-# draft: needs review
-#: templates/assessments/attempt.html:14 templates/assessments/intro.html:6
-#: templates/assessments/preview.html:27
-#, python-format
-msgid "Module %(n)s"
-msgstr "मॉड्यूल %(n)s"
 
 # draft: needs review
 #: templates/assessments/attempt.html:14 templates/assessments/intro.html:42

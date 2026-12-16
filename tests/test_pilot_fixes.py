@@ -372,3 +372,22 @@ def test_remove_test_learner_reports_pdfs_it_could_not_delete(make_user, make_ba
     text = run("pdf@example.com", "--yes", "--include-certificate")
     assert "Deleted." in text and "/nowhere/cert.pdf" in text and "could not be removed" in text
     assert not User.objects.filter(pk=user.pk).exists()
+
+
+def test_the_preview_shows_reviewed_translations(admin_client, make_part, make_user):
+    from django.utils import translation
+
+    from apps.translations import keys
+    from apps.translations.models import Translation, TranslationStatus
+
+    part = make_part()
+    Translation.objects.create(
+        key=f"part:{part.pk}:name", language="hi", text="हिं:part", source_text=part.name,
+        source_hash=keys.source_hash(part.name), status=TranslationStatus.REVIEWED,
+        reviewed_by=make_user(role=Role.ADMIN),
+    )  # fmt: skip
+    with translation.override("hi"):
+        html = admin_client.get(
+            reverse("preview_part", args=[part.pk]), HTTP_ACCEPT_LANGUAGE="hi"
+        ).content.decode()
+    assert "हिं:part" in html

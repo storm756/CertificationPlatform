@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16: Admin test preview shows translations
+
+- **The admin Preview of a module part, the pre-test and the final now shows the viewer's language**, under the same draft rule as learners (drafts on staging, reviewed only on prod). The part name and the "Module N / Programme exam" labels are translated too. Answers are still never shown.
+
 ## 2026-12-15: Homepage counter: registered learners, "Certified First Responders"
 
 - **The homepage number counts registered learners again** (as before 14 Dec) and reads "N+ Certified First Responders", as the programme asked. The "and many more in training" line is removed. Same rounding, minimum and animation.
