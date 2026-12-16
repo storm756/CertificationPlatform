@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static i18n ccfr %}
+{% block head_title %}{% translate "What happened to you?" %}{% endblock %}
+{% block meta_description %}{% translate "Cyber fraud or harassment? Choose what happened and see what to do first and where to report it." %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'publichelp/publichelp.css' %}">{% endblock %}
+{% block body %}
+  <main id="main" tabindex="-1">
+    {% translate "Get help" as eyebrow %}{% translate "What happened to you?" as title %}{% translate "Choose the closest one. You will see what to do first and where to report it. You do not need to sign in." as lede %}
+    {% include "public/_band.html" %}
+    <div class="shell section">
+      <p class="ph-emergency">{% icon "alert-triangle" %}<span>{% translate "Anyone in danger right now:" %}</span> <a href="tel:112">112</a> <span>{% translate "Money lost to fraud:" %}</span> <a href="tel:1930">1930</a></p>
+      <ul class="ph-grid">
+        {% for card in cards %}
+        <li><a class="ph-card" href="{% url 'incident_detail' card.slug %}">
+          <img src="{% static 'publichelp/art/'|add:card.art|add:'.svg' %}" alt="" width="72" height="72">
+          <span class="ph-card__body"><strong>{{ card.text.title }}</strong>{% include "publichelp/_urgency.html" with urgency=card.urgency %}</span>
+        </a></li>
+        {% endfor %}
+      </ul>
+      <p class="ph-more"><a class="btn btn-outline" href="{% url 'advisory_list' %}">{% translate "Read the scam advisories" %} {% icon "arrow" "" "icon-arrow" %}</a></p>
+    </div>
+  </main>
+{% endblock %}

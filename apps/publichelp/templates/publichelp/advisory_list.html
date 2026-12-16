@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static i18n ccfr %}
+{% block head_title %}{% translate "Cyber safety advisories" %}{% endblock %}
+{% block meta_description %}{% translate "Short, plain advisories on the scams going around: how they work, the warning signs, what to do and where to report." %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'publichelp/publichelp.css' %}">{% endblock %}
+{% block body %}
+  <main id="main" tabindex="-1">
+    {% translate "Stay safe" as eyebrow %}{% translate "Cyber safety advisories" as title %}{% translate "How the scams going around work, the warning signs, and what to do. Read one, then share it with someone." as lede %}
+    {% include "public/_band.html" %}
+    <div class="shell section">
+      <nav aria-label="{% translate 'Filter by topic' %}">
+        <ul class="ph-filters">
+          <li><a href="{% url 'advisory_list' %}"{% if not topic %} aria-current="page"{% endif %}>{% translate "All" %}</a></li>
+          {% for key, label in topics %}
+          <li><a href="?topic={{ key }}"{% if key == topic %} aria-current="page"{% endif %}>{{ label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+      {% if cards %}
+      <ul class="ph-grid ph-grid--adv">
+        {% for card in cards %}
+        <li><a class="ph-card ph-card--adv" href="{% url 'advisory_detail' card.advisory.slug %}">
+          <img src="{% static 'publichelp/art/'|add:card.advisory.art|add:'.svg' %}" alt="" width="72" height="72" loading="lazy">
+          <span class="ph-card__body">
+            {% if card.tag == 'new' %}<span class="ph-tag ph-tag--new">{% translate "New" %}</span>{% elif card.tag == 'updated' %}<span class="ph-tag ph-tag--updated">{% translate "Updated" %}</span>{% endif %}
+            <strong>{{ card.text.title }}</strong>
+            <span class="ph-card__summary">{{ card.text.summary }}</span>
+          </span>
+        </a></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="muted">{% translate "No advisories on this topic yet." %}</p>
+      {% endif %}
+      <p class="ph-more"><a class="btn btn-accent" href="{% url 'incident_list' %}">{% translate "Has something already happened?" %} {% icon "arrow" "" "icon-arrow" %}</a></p>
+    </div>
+  </main>
+{% endblock %}

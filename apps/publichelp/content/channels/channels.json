@@ -1,0 +1,92 @@
+[
+ {"key": "emergency-112", "target": "tel:112", "texts": {
+  "en": {"name": "Emergency: police", "detail": "If anyone is in danger or has been threatened with harm. Free, day and night."},
+  "hi": {"name": "आपातकाल: पुलिस", "detail": "अगर कोई ख़तरे में है या उसे नुकसान की धमकी मिली है। मुफ़्त, दिन-रात।"},
+  "mr": {"name": "आणीबाणी: पोलीस", "detail": "कोणी धोक्यात असल्यास किंवा इजा करण्याची धमकी मिळाल्यास. मोफत, दिवसरात्र."},
+  "gu": {"name": "કટોકટી: પોલીસ", "detail": "જો કોઈ જોખમમાં હોય અથવા નુકસાનની ધમકી મળી હોય. મફત, દિવસ-રાત."}}},
+ {"key": "helpline-1930", "target": "tel:1930", "texts": {
+  "en": {"name": "Cyber fraud helpline 1930", "detail": "For money lost online. Call as early as you can, so the banks can try to hold it."},
+  "hi": {"name": "साइबर धोखाधड़ी हेल्पलाइन 1930", "detail": "ऑनलाइन पैसा जाने पर। जितना जल्दी हो सके कॉल करें, ताकि बैंक पैसा रोकने की कोशिश कर सकें।"},
+  "mr": {"name": "सायबर फसवणूक हेल्पलाइन 1930", "detail": "ऑनलाइन पैसे गेल्यास. शक्य तितक्या लवकर फोन करा, म्हणजे बँका पैसे थांबवण्याचा प्रयत्न करू शकतील."},
+  "gu": {"name": "સાયબર છેતરપિંડી હેલ્પલાઇન 1930", "detail": "ઑનલાઇન પૈસા ગયા હોય તો. બને તેટલું જલદી ફોન કરો, જેથી બેંકો પૈસા રોકવાનો પ્રયત્ન કરી શકે."}}},
+ {"key": "cybercrime-portal", "target": "https://cybercrime.gov.in/", "texts": {
+  "en": {"name": "National Cyber Crime Reporting Portal", "detail": "File a written complaint for any cybercrime, and keep the acknowledgement number."},
+  "hi": {"name": "राष्ट्रीय साइबर अपराध रिपोर्टिंग पोर्टल", "detail": "किसी भी साइबर अपराध की लिखित शिकायत करें और पावती संख्या संभालकर रखें।"},
+  "mr": {"name": "राष्ट्रीय सायबर गुन्हे तक्रार पोर्टल", "detail": "कोणत्याही सायबर गुन्ह्याची लेखी तक्रार करा आणि पोचपावती क्रमांक जपून ठेवा."},
+  "gu": {"name": "રાષ્ટ્રીય સાયબર ક્રાઇમ રિપોર્ટિંગ પોર્ટલ", "detail": "કોઈપણ સાયબર ગુનાની લેખિત ફરિયાદ કરો અને પહોંચ નંબર સાચવી રાખો."}}},
+ {"key": "cybercrime-women-child", "target": "https://cybercrime.gov.in/", "texts": {
+  "en": {"name": "cybercrime.gov.in: women and children section", "detail": "Choose “Women/Children Related Crime” on the portal. It has an option to report without giving your name."},
+  "hi": {"name": "cybercrime.gov.in: महिला और बाल अनुभाग", "detail": "पोर्टल पर “Women/Children Related Crime” चुनें। इसमें अपना नाम बताए बिना रिपोर्ट करने का विकल्प है।"},
+  "mr": {"name": "cybercrime.gov.in: महिला आणि बाल विभाग", "detail": "पोर्टलवर “Women/Children Related Crime” निवडा. यात नाव न सांगता तक्रार करण्याचा पर्याय आहे."},
+  "gu": {"name": "cybercrime.gov.in: મહિલા અને બાળ વિભાગ", "detail": "પોર્ટલ પર “Women/Children Related Crime” પસંદ કરો. તેમાં નામ આપ્યા વગર ફરિયાદ કરવાનો વિકલ્પ છે."}}},
+ {"key": "report-suspect", "target": "https://cybercrime.gov.in/webform/cyber_suspect.aspx", "texts": {
+  "en": {"name": "Report Suspect (cybercrime.gov.in)", "detail": "For a suspicious number, UPI ID, website or account, even if you lost nothing."},
+  "hi": {"name": "Report Suspect (cybercrime.gov.in)", "detail": "संदिग्ध नंबर, UPI ID, वेबसाइट या अकाउंट के लिए, चाहे आपका कुछ न गया हो।"},
+  "mr": {"name": "Report Suspect (cybercrime.gov.in)", "detail": "संशयास्पद नंबर, UPI ID, वेबसाइट किंवा खात्यासाठी, तुमचे काहीही गेले नसले तरी."},
+  "gu": {"name": "Report Suspect (cybercrime.gov.in)", "detail": "શંકાસ્પદ નંબર, UPI ID, વેબસાઇટ કે એકાઉન્ટ માટે, ભલે તમારું કંઈ ન ગયું હોય."}}},
+ {"key": "bank", "target": "", "texts": {
+  "en": {"name": "Your bank, on its official number", "detail": "Use the number on the back of your card, in your passbook or in the bank’s own app. Never a number from a search result or a message."},
+  "hi": {"name": "आपका बैंक, उसके आधिकारिक नंबर पर", "detail": "कार्ड के पीछे, पासबुक में या बैंक के अपने ऐप में दिया नंबर इस्तेमाल करें। सर्च या किसी संदेश से मिला नंबर कभी नहीं।"},
+  "mr": {"name": "तुमची बँक, तिच्या अधिकृत नंबरवर", "detail": "कार्डच्या मागे, पासबुकमध्ये किंवा बँकेच्या स्वतःच्या ॲपमधील नंबर वापरा. सर्च किंवा संदेशातून मिळालेला नंबर कधीही नाही."},
+  "gu": {"name": "તમારી બેંક, તેના સત્તાવાર નંબર પર", "detail": "કાર્ડની પાછળ, પાસબુકમાં કે બેંકની પોતાની ઍપમાં આપેલો નંબર વાપરો. સર્ચ કે મેસેજમાંથી મળેલો નંબર ક્યારેય નહીં."}}},
+ {"key": "rbi-ombudsman", "target": "https://cms.rbi.org.in/", "texts": {
+  "en": {"name": "RBI Ombudsman (14448)", "detail": "If your bank or a regulated lender does not resolve your written complaint."},
+  "hi": {"name": "RBI लोकपाल (14448)", "detail": "अगर आपका बैंक या कोई विनियमित ऋणदाता आपकी लिखित शिकायत का समाधान न करे।"},
+  "mr": {"name": "RBI लोकपाल (14448)", "detail": "तुमची बँक किंवा नियमनाखालील कर्जदाता तुमची लेखी तक्रार सोडवत नसल्यास."},
+  "gu": {"name": "RBI લોકપાલ (14448)", "detail": "જો તમારી બેંક કે નિયમન હેઠળનો ધિરાણકર્તા તમારી લેખિત ફરિયાદ ન ઉકેલે."}}},
+ {"key": "rbi-sachet", "target": "https://sachet.rbi.org.in/", "texts": {
+  "en": {"name": "RBI Sachet", "detail": "Report an app or company that is lending or collecting money without authorisation."},
+  "hi": {"name": "RBI सचेत", "detail": "बिना अनुमति कर्ज़ देने या पैसा जमा करने वाले ऐप या कंपनी की रिपोर्ट करें।"},
+  "mr": {"name": "RBI सचेत", "detail": "परवानगीशिवाय कर्ज देणाऱ्या किंवा पैसे गोळा करणाऱ्या ॲप किंवा कंपनीची तक्रार करा."},
+  "gu": {"name": "RBI સચેત", "detail": "પરવાનગી વગર લોન આપતી કે પૈસા ઉઘરાવતી ઍપ કે કંપનીની ફરિયાદ કરો."}}},
+ {"key": "ceir", "target": "https://sancharsaathi.gov.in/", "texts": {
+  "en": {"name": "Sanchar Saathi: block a lost or stolen phone (CEIR)", "detail": "Blocks the handset on all Indian networks. You need a police report."},
+  "hi": {"name": "संचार साथी: खोया या चोरी हुआ फ़ोन ब्लॉक करें (CEIR)", "detail": "फ़ोन को भारत के सभी नेटवर्क पर ब्लॉक करता है। पुलिस रिपोर्ट चाहिए।"},
+  "mr": {"name": "संचार साथी: हरवलेला किंवा चोरीला गेलेला फोन ब्लॉक करा (CEIR)", "detail": "फोन भारतातील सर्व नेटवर्कवर ब्लॉक होतो. पोलीस तक्रार लागते."},
+  "gu": {"name": "સંચાર સાથી: ખોવાયેલો કે ચોરાયેલો ફોન બ્લૉક કરો (CEIR)", "detail": "ફોન ભારતનાં બધાં નેટવર્ક પર બ્લૉક થાય છે. પોલીસ રિપોર્ટ જોઈએ."}}},
+ {"key": "chakshu", "target": "https://sancharsaathi.gov.in/", "texts": {
+  "en": {"name": "Sanchar Saathi: Chakshu", "detail": "For a suspicious call, SMS or WhatsApp message when nothing has been lost. It is not for money already lost: that is 1930."},
+  "hi": {"name": "संचार साथी: चक्षु", "detail": "संदिग्ध कॉल, SMS या WhatsApp संदेश के लिए, जब कुछ गया न हो। पैसा जा चुका हो तो यह नहीं: तब 1930।"},
+  "mr": {"name": "संचार साथी: चक्षू", "detail": "संशयास्पद कॉल, SMS किंवा WhatsApp संदेशासाठी, काहीही गेले नसताना. पैसे गेले असतील तर हे नाही: तेव्हा 1930."},
+  "gu": {"name": "સંચાર સાથી: ચક્ષુ", "detail": "શંકાસ્પદ કૉલ, SMS કે WhatsApp મેસેજ માટે, જ્યારે કંઈ ગયું ન હોય. પૈસા ગયા હોય તો આ નહીં: ત્યારે 1930."}}},
+ {"key": "consumer-1915", "target": "tel:1915", "texts": {
+  "en": {"name": "National Consumer Helpline 1915", "detail": "8 am to 8 pm, except national holidays. Also 1800-11-4000, WhatsApp 8800001915 or consumerhelpline.gov.in."},
+  "hi": {"name": "राष्ट्रीय उपभोक्ता हेल्पलाइन 1915", "detail": "सुबह 8 से रात 8 बजे तक, राष्ट्रीय अवकाश छोड़कर। 1800-11-4000, WhatsApp 8800001915 या consumerhelpline.gov.in भी।"},
+  "mr": {"name": "राष्ट्रीय ग्राहक हेल्पलाइन 1915", "detail": "सकाळी 8 ते रात्री 8, राष्ट्रीय सुट्ट्या सोडून. तसेच 1800-11-4000, WhatsApp 8800001915 किंवा consumerhelpline.gov.in."},
+  "gu": {"name": "રાષ્ટ્રીય ગ્રાહક હેલ્પલાઇન 1915", "detail": "સવારે 8 થી રાત્રે 8, રાષ્ટ્રીય રજાઓ સિવાય. ઉપરાંત 1800-11-4000, WhatsApp 8800001915 અથવા consumerhelpline.gov.in."}}},
+ {"key": "platform", "target": "", "texts": {
+  "en": {"name": "The app or website itself", "detail": "Use the Report button on the post, profile or chat. Every large platform in India must also have a Grievance Officer: look for “Grievance” in its help or settings pages."},
+  "hi": {"name": "वह ऐप या वेबसाइट", "detail": "पोस्ट, प्रोफ़ाइल या चैट पर Report बटन दबाएँ। भारत में हर बड़े प्लेटफ़ॉर्म का शिकायत अधिकारी (Grievance Officer) भी होता है: उसकी help या settings में “Grievance” खोजें।"},
+  "mr": {"name": "ते ॲप किंवा वेबसाइट", "detail": "पोस्ट, प्रोफाइल किंवा चॅटवरील Report बटण वापरा. भारतात प्रत्येक मोठ्या प्लॅटफॉर्मचा तक्रार निवारण अधिकारी (Grievance Officer) असतो: त्यांच्या help किंवा settings मध्ये “Grievance” शोधा."},
+  "gu": {"name": "તે ઍપ કે વેબસાઇટ", "detail": "પોસ્ટ, પ્રોફાઇલ કે ચૅટ પરનું Report બટન વાપરો. ભારતમાં દરેક મોટા પ્લૅટફૉર્મ પર ફરિયાદ અધિકારી (Grievance Officer) પણ હોય છે: તેના help કે settings માં “Grievance” શોધો."}}},
+ {"key": "gac", "target": "https://gac.gov.in/", "texts": {
+  "en": {"name": "Grievance Appellate Committee", "detail": "If the platform’s Grievance Officer refuses or you are unhappy with the answer, appeal within 30 days of their reply. Not for fraud."},
+  "hi": {"name": "शिकायत अपीलीय समिति", "detail": "अगर प्लेटफ़ॉर्म का शिकायत अधिकारी मना करे या आप जवाब से संतुष्ट न हों, तो जवाब मिलने के 30 दिन के भीतर अपील करें। धोखाधड़ी के लिए नहीं।"},
+  "mr": {"name": "तक्रार अपील समिती", "detail": "प्लॅटफॉर्मच्या तक्रार अधिकाऱ्याने नकार दिल्यास किंवा उत्तर पटले नाही तर, उत्तर मिळाल्यापासून 30 दिवसांत अपील करा. फसवणुकीसाठी नाही."},
+  "gu": {"name": "ફરિયાદ અપીલ સમિતિ", "detail": "પ્લૅટફૉર્મના ફરિયાદ અધિકારી ના પાડે કે જવાબથી સંતોષ ન હોય, તો જવાબ મળ્યાના 30 દિવસમાં અપીલ કરો. છેતરપિંડી માટે નહીં."}}},
+ {"key": "stopncii", "target": "https://stopncii.org/", "texts": {
+  "en": {"name": "StopNCII.org (images taken at 18 or older)", "detail": "Makes a digital fingerprint of the image on your own phone, so participating platforms can block it. The image is not uploaded."},
+  "hi": {"name": "StopNCII.org (18 या उससे ज़्यादा उम्र की तस्वीरें)", "detail": "आपके ही फ़ोन पर तस्वीर का डिजिटल फ़िंगरप्रिंट बनता है, ताकि भाग लेने वाले प्लेटफ़ॉर्म उसे रोक सकें। तस्वीर अपलोड नहीं होती।"},
+  "mr": {"name": "StopNCII.org (18 किंवा अधिक वयातील फोटो)", "detail": "तुमच्याच फोनवर फोटोचा डिजिटल ठसा तयार होतो, म्हणजे सहभागी प्लॅटफॉर्म तो रोखू शकतात. फोटो अपलोड होत नाही."},
+  "gu": {"name": "StopNCII.org (18 કે તેથી વધુ ઉંમરના ફોટા)", "detail": "તમારા જ ફોનમાં ફોટાની ડિજિટલ ફિંગરપ્રિન્ટ બને છે, જેથી જોડાયેલાં પ્લૅટફૉર્મ તેને રોકી શકે. ફોટો અપલોડ થતો નથી."}}},
+ {"key": "takeitdown", "target": "https://takeitdown.ncmec.org/", "texts": {
+  "en": {"name": "Take It Down (images taken under 18)", "detail": "The same idea for a picture or video of you from before you were 18. Run by NCMEC, free."},
+  "hi": {"name": "Take It Down (18 से कम उम्र की तस्वीरें)", "detail": "18 साल से पहले की आपकी तस्वीर या वीडियो के लिए यही तरीका। NCMEC चलाता है, मुफ़्त।"},
+  "mr": {"name": "Take It Down (18 पेक्षा कमी वयातील फोटो)", "detail": "तुम्ही 18 वर्षांचे होण्यापूर्वीच्या फोटो किंवा व्हिडिओसाठी हीच पद्धत. NCMEC चालवते, मोफत."},
+  "gu": {"name": "Take It Down (18 થી ઓછી ઉંમરના ફોટા)", "detail": "તમે 18 વર્ષના થયા તે પહેલાંના ફોટા કે વીડિયો માટે આ જ રીત. NCMEC ચલાવે છે, મફત."}}},
+ {"key": "childline", "target": "tel:1098", "texts": {
+  "en": {"name": "Childline 1098", "detail": "For any child who needs help or protection, and for adults worried about a child. Free."},
+  "hi": {"name": "चाइल्डलाइन 1098", "detail": "किसी भी बच्चे के लिए जिसे मदद या सुरक्षा चाहिए, और उन बड़ों के लिए जिन्हें किसी बच्चे की चिंता है। मुफ़्त।"},
+  "mr": {"name": "चाइल्डलाइन 1098", "detail": "मदत किंवा संरक्षण हवे असलेल्या कोणत्याही मुलासाठी, आणि मुलाची काळजी वाटणाऱ्या मोठ्यांसाठी. मोफत."},
+  "gu": {"name": "ચાઇલ્ડલાઇન 1098", "detail": "મદદ કે રક્ષણની જરૂર હોય એવા કોઈપણ બાળક માટે, અને બાળકની ચિંતા હોય એવા મોટા લોકો માટે. મફત."}}},
+ {"key": "telemanas", "target": "tel:14416", "texts": {
+  "en": {"name": "Tele MANAS 14416", "detail": "If you feel frightened, ashamed or unable to cope, a trained counsellor will talk with you. Free, day and night."},
+  "hi": {"name": "टेली मानस 14416", "detail": "अगर आप डरे हुए, शर्मिंदा या टूटा हुआ महसूस कर रहे हैं, तो प्रशिक्षित परामर्शदाता आपसे बात करेंगे। मुफ़्त, दिन-रात।"},
+  "mr": {"name": "टेली मानस 14416", "detail": "तुम्हाला भीती, लाज वाटत असेल किंवा सहन होत नसेल, तर प्रशिक्षित समुपदेशक तुमच्याशी बोलतील. मोफत, दिवसरात्र."},
+  "gu": {"name": "ટેલિ માનસ 14416", "detail": "તમને ડર, શરમ લાગતી હોય કે સહન ન થતું હોય, તો તાલીમ પામેલા કાઉન્સેલર તમારી સાથે વાત કરશે. મફત, દિવસ-રાત."}}},
+ {"key": "cert-in", "target": "mailto:incident@cert-in.org.in", "texts": {
+  "en": {"name": "CERT-In (for organisations)", "detail": "Companies, institutions and government bodies must report a cyber incident within 6 hours of noticing it. Toll free 1800-11-4949, or cert-in.org.in."},
+  "hi": {"name": "CERT-In (संस्थाओं के लिए)", "detail": "कंपनियों, संस्थानों और सरकारी निकायों को साइबर घटना पता चलने के 6 घंटे के भीतर रिपोर्ट करनी होती है। टोल फ़्री 1800-11-4949, या cert-in.org.in।"},
+  "mr": {"name": "CERT-In (संस्थांसाठी)", "detail": "कंपन्या, संस्था आणि सरकारी कार्यालयांनी सायबर घटना लक्षात आल्यापासून 6 तासांत कळवणे आवश्यक आहे. टोल फ्री 1800-11-4949, किंवा cert-in.org.in."},
+  "gu": {"name": "CERT-In (સંસ્થાઓ માટે)", "detail": "કંપનીઓ, સંસ્થાઓ અને સરકારી કચેરીઓએ સાયબર ઘટના ધ્યાનમાં આવ્યાના 6 કલાકમાં જાણ કરવાની હોય છે. ટોલ ફ્રી 1800-11-4949, અથવા cert-in.org.in."}}}
+]

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static i18n ccfr %}
+{% block head_title %}{{ text.title }}{% endblock %}
+{% block meta_description %}{{ text.summary }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'publichelp/publichelp.css' %}">{% endblock %}
+{% block body %}
+  <main id="main" tabindex="-1">
+    {% translate "What happened to you?" as eyebrow %}
+    {% include "public/_band.html" with title=text.title lede=text.summary %}
+    <div class="shell section ph-page">
+      <p><a class="ph-back" href="{% url 'incident_list' %}">{% icon "arrow-left" "sm" %} {% translate "All situations" %}</a></p>
+      {% if draft_translation %}<p class="ph-draft" role="note">{% translate "This translation is a draft and is waiting for a native speaker to check it." %}</p>{% endif %}
+      <div class="ph-level ph-level--{{ urgency.level }}">
+        {% include "publichelp/_urgency.html" %}
+        <p>{{ urgency.meaning }}</p>
+      </div>
+      <section class="ph-block" aria-labelledby="ph-steps">
+        <h2 id="ph-steps">{% translate "Do this first" %}</h2>
+        <ol class="ph-steps">{% for step in steps %}<li>{{ step }}</li>{% endfor %}</ol>
+      </section>
+      <section class="ph-block" aria-labelledby="ph-report">
+        <h2 id="ph-report">{% translate "Where to report" %}</h2>
+        {% include "publichelp/_channels.html" %}
+      </section>
+      <div class="ph-two">
+        <section class="ph-block" aria-labelledby="ph-evidence">
+          <h2 id="ph-evidence">{% translate "Evidence to keep" %}</h2>
+          <ul class="ph-list ph-list--keep">{% for item in evidence %}<li>{% icon "check-circle" %}<span>{{ item }}</span></li>{% endfor %}</ul>
+        </section>
+        <section class="ph-block" aria-labelledby="ph-avoid">
+          <h2 id="ph-avoid">{% translate "What NOT to do" %}</h2>
+          <ul class="ph-list ph-list--avoid">{% for item in avoid %}<li>{% icon "x" %}<span>{{ item }}</span></li>{% endfor %}</ul>
+        </section>
+      </div>
+      {% if incident.video_url %}<p><a class="btn btn-outline" href="{{ incident.video_url }}" target="_blank" rel="noopener noreferrer">{% icon "play" %}{% translate "Watch a short video" %}</a></p>{% endif %}
+      <aside class="ph-cta">
+        <div>
+          <h2>{% translate "You do not have to do this alone" %}</h2>
+          <p>{% translate "A Community Cyber First Responder can help you report it. They are not the police, and will never ask for money, an OTP or a PIN." %}</p>
+        </div>
+        <a class="btn btn-accent btn-lg" href="/help/request/">{% icon "users" %}<span>{% translate "Get help from a First Responder" %}</span></a>
+      </aside>
+    </div>
+  </main>
+{% endblock %}

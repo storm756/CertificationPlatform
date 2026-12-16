@@ -294,3 +294,10 @@ html { scroll-behavior: auto; }
 
 /* Staging only: says translations may be drafts (TRANSLATION_DRAFTS_IN_ASSESSMENTS). */
 .review-copy { margin: 0; padding: .5rem 1rem; text-align: center; background: var(--mustard-tint); color: var(--mustard-ink); border-bottom: 1px solid var(--mustard-deep); font-size: .9rem; }
+
+/* Signed-in headers carry nine links plus the account controls, more than fits beside the logos: on desktop the nav takes its own row. */
+@media (min-width: 72rem) {
+.site-header:has(.user-chip) .header-inner { flex-wrap: wrap; row-gap: 0; }
+.site-header:has(.user-chip) .primary-nav { order: 1; flex-basis: 100%; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid rgba(7, 26, 61, .12); }
+.site-header:has(.user-chip) .nav-links { flex-wrap: wrap; }
+}

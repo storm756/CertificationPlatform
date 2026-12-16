@@ -1,0 +1,9 @@
+{% load i18n ccfr %}<ul class="ph-channels">
+  {% for c in channels %}
+  <li class="ph-channel">
+    <strong>{{ c.name }}</strong>
+    {% if c.detail %}<span>{{ c.detail }}</span>{% endif %}
+    {% if c.target %}<a class="btn btn-outline ph-channel__go" href="{{ c.target }}"{% if c.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{% if c.is_phone %}{% icon "phone-call" "sm" %}{% elif c.external %}{% icon "external" "sm" %}{% else %}{% icon "mail" "sm" %}{% endif %}<span>{{ c.label }}</span></a>{% endif %}
+  </li>
+  {% endfor %}
+</ul>

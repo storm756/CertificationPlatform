@@ -905,6 +905,14 @@ Where the build made a choice the design left open. Each is a one-line change if
   each bin (`d` in the legacy file) that `legacy_interactive.convert()` never kept. `check_label` (Pick, Settings) is projected but not
   drawn on purpose: it was the legacy "Check" button, which the engine replaces with its "finished" toggle.
 
+## Public help finder and advisories (Dec 2026)
+
+`apps/publichelp`: public, no sign-in, records nothing about the reader. `Incident`, `Advisory` and `Channel` (a phone
+number or official link, stored once) each have a per-language text table; a missing language falls back to English, and a
+non-English text shows a draft note until its `reviewed` box is ticked. The migration loads `content/*.json` only for rows
+that don't exist; `manage.py load_public_help --update` overwrites them on purpose. The share image is drawn with Pillow
+and the self-hosted fonts. Plan and verification notes: `docs/plans/help-finder-advisories.md`.
+
 ## Citizen help desk (objective 5.4, Dec 2026)
 
 `apps/helpdesk`; plan, rules and predicted bugs in `docs/plans/citizen-help-desk.md`; SOPs, drills
@@ -928,6 +936,7 @@ and roadmap in `docs/helpdesk/`.
   feedback comments `HELPDESK_WIPE_DAYS` (90) after close; reopening clears `closed_at`.
 * **Drills:** `helpdesk_drill_seed --pack upi|sextortion` / `--clear`, only where
   `HELPDESK_DRILLS_ALLOWED` (dev, staging).
+
 ## Public Library and Programme page (16 Dec 2026)
 
 `apps/library`, public, no sign-in. `/library/` and `/library/<slug>/` show `Document` rows with one `DocumentText`
