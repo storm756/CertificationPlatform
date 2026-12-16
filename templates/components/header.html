@@ -46,10 +46,6 @@
           {% url 'my_certificate' as cert_url %}
           <li><a href="{{ cert_url }}"{% if request.path == cert_url %} aria-current="page"{% endif %}>{% icon "award" %}{% translate "Certificate" %}</a></li>
         {% endif %}
-        {% url 'library' as library_url %}
-        <li><a href="{{ library_url }}"{% if library_url in request.path %} aria-current="page"{% endif %}>{% icon "list" %}{% translate "Library" %}</a></li>
-        {% url 'programme' as programme_url %}
-        <li><a href="{{ programme_url }}"{% if programme_url in request.path %} aria-current="page"{% endif %}>{% icon "users" %}{% translate "Programme" %}</a></li>
         {% url 'privacy' as privacy_url %}
         <li><a href="{{ privacy_url }}"{% if request.path == privacy_url %} aria-current="page"{% endif %}>{% icon "shield" %}{% translate "Privacy" %}</a></li>
       </ul>
