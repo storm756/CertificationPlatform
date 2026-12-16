@@ -11,12 +11,17 @@ export PGPASSWORD="${DB_PASSWORD:?}"
 
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 name="csfr-${BACKUP_ENV_NAME}-${stamp}.dump.age"
+# Two runs in the same second (the scheduler's start-up run and a deploy's pre-deploy dump)
+# must not share a file: the second gets its process id in the name.
+# Claim the name atomically (noclobber); if another run holds it, add our process id.
+( set -C; : > "/backups/${name}" ) 2>/dev/null || name="csfr-${BACKUP_ENV_NAME}-${stamp}-$$.dump.age"
 out="/backups/${name}"
+tmp="${out}.$$.tmp"  # private to this run, so the other run can never move it away
 
 # Never leaves plaintext on disk: dump is piped straight into age.
 pg_dump -h "${DB_HOST:-db}" -U "${DB_USER}" -d "${DB_NAME:-csfr}" -Fc --no-owner \
-  | age -r "$AGE_PUBLIC_KEY" -o "${out}.tmp"
-mv "${out}.tmp" "$out"
+  | age -r "$AGE_PUBLIC_KEY" -o "$tmp"
+mv "$tmp" "$out"
 echo "wrote ${out} ($(stat -c %s "$out") bytes)"
 
 if [ -n "${BACKUP_REMOTE:-}" ]; then
@@ -34,4 +39,5 @@ fi
 
 # Local copies: 48 hours only (the off-site copies are the real archive).
 find /backups -name 'csfr-*.dump.age' -mmin +2880 -delete
+find /backups -maxdepth 1 -name '*.tmp' -mmin +1440 -delete  # left by a run that was killed
 touch /backups/.last_ok_db

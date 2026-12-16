@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16: Backups: two runs in the same second no longer clash
+
+- The database and media backups each write to a temp file private to the run, and a second
+  run in the same second gets its process id in the file name. This stopped deploys whenever
+  the backup container restarted ("mv: cannot stat ….dump.age.tmp"). Temp files older than a
+  day are cleaned up.
+
 ## 2026-12-16: Translation sheets: superusers can approve on upload
 
 - The sheets page has "Approve on upload (superusers only)". Every line in the sheet is saved

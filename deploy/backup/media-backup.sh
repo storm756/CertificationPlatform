@@ -13,11 +13,14 @@ set -euo pipefail
 
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 name="media-${BACKUP_ENV_NAME}-${stamp}.tar.age"
+# Same-second runs get their own name and temp file (see db-backup.sh).
+# Claim the name atomically (noclobber); if another run holds it, add our process id.
+( set -C; : > "/backups/${name}" ) 2>/dev/null || name="media-${BACKUP_ENV_NAME}-${stamp}-$$.tar.age"
 out="/backups/${name}"
 up() { rclone copyto --s3-no-head --no-check-dest --s3-no-check-bucket "$1" "${BACKUP_REMOTE}/$2"; }
 
-tar -C /media --exclude='*.mp4' -cf - . | age -r "$AGE_PUBLIC_KEY" -o "${out}.tmp"
-mv "${out}.tmp" "$out"
+tar -C /media --exclude='*.mp4' -cf - . | age -r "$AGE_PUBLIC_KEY" -o "${out}.$$.tmp"
+mv "${out}.$$.tmp" "$out"
 echo "wrote ${out} ($(stat -c %s "$out") bytes, films excluded)"
 
 if [ -n "${BACKUP_REMOTE:-}" ]; then
