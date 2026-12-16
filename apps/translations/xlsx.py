@@ -172,6 +172,7 @@ def import_module(
     if errors:
         raise SheetRejected(errors)
     result = ImportResult()
+    to_approve = []
     with transaction.atomic():
         for key, code, text, english in plan:
             _row, outcome = rules.save_line(
@@ -182,11 +183,12 @@ def import_module(
             if keys.source_hash(english) != keys.source_hash(known[key].english):
                 result.stale += 1
             elif approve and _row.status != TranslationStatus.REVIEWED:
-                _row.status = TranslationStatus.REVIEWED
-                _row.reviewed_by = user
-                _row.reviewed_at = timezone.now()
-                _row.save(update_fields=["status", "reviewed_by", "reviewed_at", "updated_at"])
-                result.approved += 1
+                to_approve.append(_row.pk)
+        if to_approve:  # one UPDATE: a whole module in a single request, well inside the timeout
+            now = timezone.now()
+            result.approved = Translation.objects.filter(pk__in=to_approve).update(
+                status=TranslationStatus.REVIEWED, reviewed_by=user, reviewed_at=now, updated_at=now
+            )
         audit(
             "translation.imported",
             actor=user,
