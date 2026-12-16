@@ -1,0 +1,1 @@
+{% for run in runs %}{% if run.href %}<a href="{{ run.href }}" rel="noopener">{{ run.text }}</a>{% elif run.bold %}<strong>{{ run.text }}</strong>{% else %}{{ run.text }}{% endif %}{% endfor %}

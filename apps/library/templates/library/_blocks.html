@@ -1,0 +1,8 @@
+{% for block in blocks %}{% if block.kind == "h2" %}<h2>{% include "library/_runs.html" with runs=block.runs %}</h2>
+{% elif block.kind == "h3" %}<h3>{% include "library/_runs.html" with runs=block.runs %}</h3>
+{% elif block.kind == "p" %}<p>{% include "library/_runs.html" with runs=block.runs %}</p>
+{% elif block.kind == "ul" %}<ul>{% for runs in block.items %}<li>{% include "library/_runs.html" %}</li>{% endfor %}</ul>
+{% elif block.kind == "ol" %}<ol>{% for runs in block.items %}<li>{% include "library/_runs.html" %}</li>{% endfor %}</ol>
+{% elif block.kind == "check" %}<ul class="lib-checklist">{% for runs in block.items %}<li><span class="lib-box" aria-hidden="true"></span><span>{% include "library/_runs.html" %}</span></li>{% endfor %}</ul>
+{% elif block.kind == "callout" %}<aside class="lib-callout lib-callout--{{ block.tone }}">{% if block.title %}<p class="lib-callout__title"><strong>{{ block.title }}</strong></p>{% endif %}{% include "library/_blocks.html" with blocks=block.blocks %}</aside>
+{% endif %}{% endfor %}
