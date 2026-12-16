@@ -5,6 +5,11 @@
 - Batch page → "Upload marks": a template per batch, a preview of every row with name matching,
   then the marks become normal test results (best mark counts) and certificates follow the usual
   rules. Why: the pilot sat some tests on paper. Staff can also correct an unverified email.
+## 2026-12-16: Public Library and Programme page
+
+- `/library/`: know-your-rights guides, policy briefs (preliminary) and technical notes, in four
+  languages, each with a PDF, version, citation line and CC BY 4.0. `/programme/`: live numbers and
+  an admin-managed timeline of past events. Objectives 5.2 and 5.3 from the HOD's list.
 
 ## 2026-12-16: Backups: two runs in the same second no longer clash
 
