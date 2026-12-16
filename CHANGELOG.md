@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16: Seats used counts people added by staff
+
+- A batch's "seats used" now counts everyone a mentor, admin or import added. Only a
+  self-registration (it records the sign-up privacy consent) still gives its seat back after
+  48 hours unverified. Batch cards no longer show 0 for batches filled by import.
+
 ## 2026-12-16: Admin test preview shows translations
 
 - **The admin Preview of a module part, the pre-test and the final now shows the viewer's language**, under the same draft rule as learners (drafts on staging, reviewed only on prod). The part name and the "Module N / Programme exam" labels are translated too. Answers are still never shown.
