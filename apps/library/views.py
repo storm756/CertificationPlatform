@@ -73,7 +73,11 @@ def document_view(request, slug):
     return render(request, "library/document.html", _document_context(slug))
 
 
-@ratelimit(group="library-pdf", key=lambda g, r: client_ip(r) or "unknown", rate=PDF_RATE)
+def _client_key(group, request) -> str:
+    return client_ip(request) or "unknown"
+
+
+@ratelimit(group="library-pdf", key=_client_key, rate=PDF_RATE)
 def document_pdf(request, slug):
     context = _document_context(slug)
     doc, text = context["doc"], context["text"]
