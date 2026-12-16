@@ -904,3 +904,13 @@ Where the build made a choice the design left open. Each is a one-line change if
 * **Known gaps (not fixed here, they need a content re-import):** the two mixed-set Sort questions had a one-line description under
   each bin (`d` in the legacy file) that `legacy_interactive.convert()` never kept. `check_label` (Pick, Settings) is projected but not
   drawn on purpose: it was the legacy "Check" button, which the engine replaces with its "finished" toggle.
+
+## Public Library and Programme page (16 Dec 2026)
+
+`apps/library`, public, no sign-in. `/library/` and `/library/<slug>/` show `Document` rows with one `DocumentText`
+per language (English when a language has no row); `/library/<slug>/pdf/` renders the same text with WeasyPrint and
+an allowlist of our own fonts, cached and rate limited per client IP. Bodies are a small Markdown subset parsed into
+blocks (`markup.py`) and drawn with autoescaping. The first ten documents are seeded by migration `0002_seed` from
+`apps/library/content/`; seeding only creates missing rows, so later edits are made in the admin. `/programme/` shows
+counts from the database (mean knowledge gain only from 10 learners up) and admin-managed `Engagement` rows, published
+past dates only; photos are re-encoded without EXIF. Plan and source checks: [plans/library-programme.md](plans/library-programme.md).

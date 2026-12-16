@@ -1,0 +1,52 @@
+/* Library and Programme pages. Colours and spacing come from tokens.css. */
+.lib-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.lib-filters a { display: inline-flex; align-items: center; min-height: 48px; padding: .4rem 1rem; border: 2px solid var(--line-strong); border-radius: 999px; background: var(--surface); font-weight: 600; text-decoration: none; }
+.lib-filters a[aria-current] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.lib-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); }
+.lib-grid > li { display: grid; }
+.lib-card { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+.lib-card--guide { --m: var(--teal); }
+.lib-card--brief { --m: var(--mustard); }
+.lib-card--note { --m: var(--terracotta); }
+.lib-card h2 { font-size: 1.3rem; line-height: 1.3; margin: 0; }
+.lib-card p { margin: 0; }
+.lib-card__kind { font-size: .82rem; font-weight: 700; color: var(--teal-ink); }
+.lib-card__meta { margin-top: auto; font-size: .85rem; color: var(--ink-muted); }
+.lib-badge { white-space: normal; }
+.lib-doc { max-width: calc(48rem + 2 * var(--gutter)); }
+.lib-back a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+.lib-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: 1.75rem; color: var(--ink-muted); }
+.lib-prose { font-size: 1.07rem; line-height: 1.7; overflow-wrap: anywhere; }
+.lib-prose h2 { font-size: clamp(1.35rem, 3vw, 1.7rem); line-height: 1.3; margin: 2rem 0 .6rem; }
+.lib-prose h3 { font-size: 1.15rem; line-height: 1.35; margin: 1.5rem 0 .4rem; }
+.lib-prose p, .lib-prose ul, .lib-prose ol { margin: 0 0 1rem; }
+.lib-prose ul, .lib-prose ol { padding-left: 1.4rem; }
+.lib-prose ul:not(.lib-checklist) { list-style: disc; }
+.lib-prose ol { list-style: decimal; }
+.lib-prose li { margin-bottom: .45rem; }
+.lib-prose a { color: var(--teal-ink); text-underline-offset: .2em; }
+.lib-prose .lib-checklist { list-style: none; padding-left: 0; }
+.lib-checklist li { display: flex; gap: .7rem; align-items: baseline; }
+.lib-box { flex: 0 0 auto; width: 1rem; height: 1rem; border: 2px solid var(--edge); border-radius: .25rem; background: var(--surface); transform: translateY(.15rem); }
+.lib-callout { margin: 1.25rem 0; padding: 1rem 1.15rem; border-left: 5px solid var(--teal); border-radius: var(--r-md); background: var(--teal-tint); }
+.lib-callout--warn { border-left-color: var(--terracotta); background: var(--terracotta-tint); }
+.lib-callout--example { border-left-color: var(--mustard-shadow); background: var(--surface-2); }
+.lib-callout > :last-child { margin-bottom: 0; }
+.lib-callout .lib-callout__title { margin-bottom: .35rem; }
+.lib-cite { margin-top: 2.5rem; overflow-wrap: anywhere; }
+.lib-cite h2 { font-size: 1.2rem; margin-bottom: .5rem; }
+.lib-cite p { margin: 0 0 .6rem; }
+.lib-cite a { text-underline-offset: .2em; }
+.lib-stats { display: grid; gap: 1rem; margin: 0; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); }
+.lib-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .25rem; padding: 1.25rem; border: 2px solid var(--edge); border-radius: var(--r-lg); background: var(--surface); box-shadow: 5px 5px 0 var(--mustard); }
+.lib-stats dt { color: var(--ink-muted); font-weight: 600; }
+.lib-stats dd { margin: 0; font-family: var(--font-display); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 700; line-height: 1.1; }
+.lib-stats small { font-size: 1rem; }
+.lib-note { margin-top: 1rem; }
+.lib-timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; max-width: 52rem; }
+.lib-timeline time { font-size: .88rem; font-weight: 700; color: var(--teal-ink); }
+.lib-timeline h3 { margin: .2rem 0 .5rem; }
+.lib-timeline p { margin: 0 0 .6rem; }
+.lib-photos { display: grid; gap: .75rem; margin-top: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); }
+.lib-photos img { width: 100%; height: auto; border-radius: var(--r-md); }
+.lib-more { margin-top: 1.75rem; }
