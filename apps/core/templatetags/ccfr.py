@@ -28,6 +28,12 @@ def initials(value):
 
 
 @register.filter
+def cut_at(value, sep):
+    """'asha@example.com'|cut_at:"@" -> 'asha' (keeps the header chip short)."""
+    return str(value).split(sep, 1)[0]
+
+
+@register.filter
 def pct(value):
     """Clamp a number to 0..100 for progress bars."""
     try:
