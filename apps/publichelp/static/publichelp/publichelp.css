@@ -76,3 +76,11 @@
   .ph-block { padding: .5rem 0; border: 0; }
   .ph-channel__go { border: 0; box-shadow: none; padding: 0; min-height: 0; }
 }
+
+/* Tools page */
+.ph-tool { max-width: 46rem; padding: 1.5rem; background: var(--surface); border: 2px solid var(--edge); border-radius: var(--r-md); box-shadow: 6px 6px 0 var(--teal); }
+.ph-tool__head { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+.ph-tool__head h2 { margin: .2rem 0 0; }
+.ph-tool__sub { margin: 0; color: var(--muted, inherit); }
+.ph-tool__facts { padding-left: 1.2rem; }
+.ph-tool__note { padding: .75rem 1rem; border-left: 4px solid var(--mustard); background: rgba(255, 200, 61, .12); border-radius: .4rem; }

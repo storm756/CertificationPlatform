@@ -1,6 +1,8 @@
 from django.contrib import admin
 from unfold.admin import ModelAdmin, StackedInline
 
+from apps.publichelp.admin import approve_translations
+
 from .models import Document, DocumentText, Engagement, EngagementPhoto, EngagementText
 
 
@@ -15,6 +17,7 @@ class DocumentAdmin(ModelAdmin):
     list_display = ["slug", "kind", "version", "dated", "preliminary", "is_published"]
     list_filter = ["kind", "is_published", "preliminary"]
     inlines = [DocumentTextInline]
+    actions = [approve_translations(DocumentText, "document")]
 
 
 class EngagementTextInline(StackedInline):
