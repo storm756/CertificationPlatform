@@ -21,6 +21,17 @@
         <div><button class="btn btn-outline" type="submit">{% translate "Save email" %}</button></div>
       </form>
     </section>
+  {% elif email_unverified %}
+    <section class="card stack">
+      <h2>{% translate "Email" %}</h2>
+      <p class="help">{% translate "This email address is not verified yet, so you can correct it. The learner then verifies the new address; until then no certificate can be issued." %}</p>
+      <form class="form-stack" method="post" action="{% url 'mentor_learner_email' learner.pk %}" novalidate>{% csrf_token %}
+        <div class="field"><label for="learner-email">{% translate "Email" %}</label>
+          <input id="learner-email" type="email" name="email" value="{{ learner.email }}" autocomplete="off" required>
+          <p class="hint">{% translate "The change is logged." %}</p></div>
+        <div><button class="btn btn-outline" type="submit">{% translate "Save email" %}</button></div>
+      </form>
+    </section>
   {% endif %}
 
   <section class="card stack">

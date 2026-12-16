@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16: Staff can upload paper test marks
+
+- Batch page → "Upload marks": a template per batch, a preview of every row with name matching,
+  then the marks become normal test results (best mark counts) and certificates follow the usual
+  rules. Why: the pilot sat some tests on paper. Staff can also correct an unverified email.
 ## 2026-12-16: Public Library and Programme page
 
 - `/library/`: know-your-rights guides, policy briefs (preliminary) and technical notes, in four

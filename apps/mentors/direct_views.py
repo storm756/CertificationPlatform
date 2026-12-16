@@ -6,6 +6,7 @@ Mentors see their own batches, admins all (batches.scoping). Every step is audit
 import io
 import zipfile
 
+from allauth.account.models import EmailAddress
 from django.conf import settings
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied, ValidationError
@@ -185,8 +186,10 @@ def direct_zip(request, pk):
 def learner_email(request, learner_id):
     enrolment = batches.scoped_enrolment(request.user, learner_id, request)
     user = enrolment.user
-    if not DirectAward.objects.filter(user=user).exists():
-        raise PermissionDenied  # only imported learners: others change their own email
+    unverified = not EmailAddress.objects.filter(user=user, verified=True).exists()
+    if not unverified and not DirectAward.objects.filter(user=user).exists():
+        # A verified address belongs to the learner: staff changing it would be a takeover.
+        raise PermissionDenied
     try:
         direct.change_email(user, request.POST.get("email", ""), request.user, request)
     except ValidationError as exc:

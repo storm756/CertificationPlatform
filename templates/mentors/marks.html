@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static i18n ccfr %}
+{% block head_title %}{% translate "Upload marks" %} · {{ batch.code }}{% endblock %}
+{% block scripts %}<script src="{% static 'js/direct.js' %}" defer></script>{% endblock %}
+{% block page_class %} page--wide{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/staff.css' %}">{% endblock %}
+{% block content %}
+  <p><a class="link" href="{% url 'mentor_batch' batch.pk %}">{% icon "arrow-left" "sm" %} {{ batch.code }} · {{ batch.name }}</a></p>
+  <div>
+    <h1>{% translate "Upload marks" %}</h1>
+    <p class="lede">{% translate "Add marks from paper tests for learners already in this batch. They count like marks from online tests: the best mark counts, results update, and certificates follow the batch's usual rules. Learners with an issued certificate are never changed." %}</p>
+  </div>
+
+  {% if working %}
+    <section class="card stack" aria-live="polite">
+      <h2>{% translate "Issuing certificates" %}</h2>
+      <p>{% translate "Issuing a few at a time. Keep this page open; it carries on by itself." %}</p>
+      <form method="post" action="{% url 'mentor_marks_continue' batch.pk working %}" data-auto-submit>{% csrf_token %}
+        <button class="btn btn-primary" type="submit">{% icon "award" %}{% translate "Issue the rest" %}</button>
+      </form>
+    </section>
+  {% endif %}
+
+  {% if preview %}
+    <section class="card stack" aria-labelledby="preview-title">
+      <h2 id="preview-title">{% translate "Check the marks" %}</h2>
+      <p class="help">{% translate "Every row is shown. Marks with a problem are left out; pick the learner for any name that is not matched, or leave it on “Skip”." %}</p>
+      <form method="post" action="{% url 'mentor_marks_confirm' batch.pk %}" class="stack" data-confirm="{% translate 'Add these marks?' %}" data-confirm-body="{% translate 'Each mark becomes a test result for the learner. This cannot be undone here.' %}" data-confirm-yes="{% translate 'Add marks' %}">{% csrf_token %}
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="preview-title">
+          <table class="table">
+            <thead><tr>
+              <th>{% translate "Line" %}</th><th>{% translate "Name in the file" %}</th><th>{% translate "Learner" %}</th>
+              {% for c in columns %}<th>{{ c.label }} <small class="muted">/{{ c.max|floatformat:"-1" }}</small></th>{% endfor %}
+              <th>{% translate "Check" %}</th>
+            </tr></thead>
+            <tbody>
+              {% for r in preview %}
+                <tr>
+                  <td>{{ r.line }}</td>
+                  <td>{{ r.name|default:"—" }}{% if r.email %}<br><small class="muted">{{ r.email }}</small>{% endif %}</td>
+                  <td>
+                    {% if r.skip %}—
+                    {% elif r.matched %}<strong>{{ r.matched }}</strong>
+                    {% else %}
+                      <label class="sr-only" for="pick-{{ r.line }}">{% blocktranslate with line=r.line %}Learner for line {{ line }}{% endblocktranslate %}</label>
+                      <select id="pick-{{ r.line }}" name="pick-{{ r.line }}">
+                        <option value="">{% translate "Skip" %}</option>
+                        {% for uid, name, email in r.options %}<option value="{{ uid }}">{{ name }} · {{ email }}</option>{% endfor %}
+                      </select>
+                    {% endif %}
+                  </td>
+                  {% for v in r.cells %}<td>{{ v|default:"—" }}</td>{% endfor %}
+                  <td>
+                    {% if r.skip %}<p class="muted">{% icon "info" "sm" %} {% translate "Skipped:" %} {{ r.skip }}</p>{% endif %}
+                    {% for e in r.errors %}<p class="field-error">{% icon "alert" "sm" %}<span>{{ e }}</span></p>{% endfor %}
+                    {% for w in r.warnings %}<p class="muted">{% icon "info" "sm" %} {{ w }}</p>{% endfor %}
+                    {% if not r.skip and not r.errors and not r.warnings %}<span class="chip chip--ok">{% translate "OK" %}</span>{% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% if ready %}
+          <div><button class="btn btn-primary btn-lg" type="submit">{% icon "check" %}{% blocktranslate count n=ready %}Add marks for {{ n }} row{% plural %}Add marks for {{ n }} rows{% endblocktranslate %}</button></div>
+        {% else %}
+          <p class="field-error">{% icon "alert" "sm" %}<span>{% translate "No row can be added. Fix the file and upload it again." %}</span></p>
+        {% endif %}
+      </form>
+    </section>
+  {% endif %}
+
+  <section class="card stack" aria-labelledby="upload-title">
+    <h2 id="upload-title">{% translate "Upload a CSV" %}</h2>
+    <p class="help">{% blocktranslate with n=max_rows %}Start from the template: one row per learner, a column per test with its maximum mark. Leave a cell empty when there is no mark. Learners are matched by email if given, otherwise by name. Up to {{ n }} rows per file.{% endblocktranslate %}</p>
+    {% if columns %}
+      <p><a class="link" href="{% url 'mentor_marks_template' batch.pk %}">{% icon "download" "sm" %} {% translate "Download the template for this batch" %}</a></p>
+    {% else %}
+      <p class="muted">{% translate "No published tests yet." %}</p>
+    {% endif %}
+    <form class="form-stack" method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+      <div class="field"><label for="marks-file">{% translate "CSV file" %}</label>
+        <input id="marks-file" type="file" name="file" accept=".csv,text/csv" required></div>
+      <div><button class="btn btn-outline" type="submit">{% translate "Check the marks" %}</button></div>
+    </form>
+  </section>
+{% endblock %}
