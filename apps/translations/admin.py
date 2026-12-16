@@ -21,9 +21,17 @@ from .sources import course_sources, sources_by_key
 class SheetForm(forms.Form):
     module = forms.TypedChoiceField(coerce=int, label="Module")
     file = forms.FileField(label="Translation sheet (.xlsx, up to 5 MB)")
+    approve = forms.BooleanField(
+        required=False,
+        label="Approve on upload (superusers only)",
+        help_text="Saves every line as reviewed by you, skipping the second-person review. "
+        "Use only for a sheet already checked, for example live on staging.",
+    )
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
+        if not (user and user.is_superuser):
+            del self.fields["approve"]
         self.fields["module"].choices = [
             (m.number, f"Module {m.number}: {m.display_title}") for m in Module.objects.all()
         ]
@@ -143,7 +151,7 @@ class TranslationAdmin(ModelAdmin):
         """Download a module's sheet, upload it back, and see coverage per language."""
         if not self.has_view_permission(request):
             raise PermissionDenied
-        form = SheetForm(request.POST or None, request.FILES or None)
+        form = SheetForm(request.POST or None, request.FILES or None, user=request.user)
         if request.method == "POST":
             if not rules.can_upload(request.user):
                 raise PermissionDenied
@@ -154,6 +162,7 @@ class TranslationAdmin(ModelAdmin):
                         form.cleaned_data["file"],
                         request.user,
                         request,
+                        approve=bool(form.cleaned_data.get("approve")),
                     )
                 except xlsx.SheetRejected as exc:
                     for error in exc.errors[:30]:
@@ -163,9 +172,9 @@ class TranslationAdmin(ModelAdmin):
                 else:
                     messages.success(
                         request,
-                        f"Saved as drafts: {result.created} new, {result.changed} changed, "
-                        f"{result.same} unchanged. {result.stale} line(s) were translated from "
-                        "older English and show as stale.",
+                        f"Saved: {result.created} new, {result.changed} changed, "
+                        f"{result.same} unchanged, {result.approved} approved. {result.stale} "
+                        "line(s) were translated from older English and show as stale.",
                     )
                     return redirect("admin:translations_sheets")
         context = {

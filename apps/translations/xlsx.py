@@ -19,13 +19,14 @@ from dataclasses import dataclass, field
 from io import BytesIO
 
 from django.db import transaction
+from django.utils import timezone
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font
 
 from apps.audit.services import audit
 
 from . import keys, rules
-from .models import Translation, TranslationLanguage
+from .models import Translation, TranslationLanguage, TranslationStatus
 from .sources import course_sources
 
 LANG_COLUMNS = {code: label for code, label in TranslationLanguage.choices}
@@ -46,6 +47,7 @@ class ImportResult:
     changed: int = 0
     same: int = 0
     stale: int = 0
+    approved: int = 0
     languages: set = field(default_factory=set)
 
 
@@ -118,7 +120,16 @@ def _read(upload) -> list[tuple]:
     return rows
 
 
-def import_module(module_number: int, upload, user, request=None) -> ImportResult:
+def import_module(
+    module_number: int, upload, user, request=None, *, approve: bool = False
+) -> ImportResult:
+    """Save every filled line as a draft; with `approve` (superusers only) as reviewed by `user`.
+
+    Approving skips the second-person review: it is for a sheet the owner has already had
+    checked elsewhere (for example live on staging). Stale lines are never approved.
+    """
+    if approve and not user.is_superuser:
+        raise PermissionError("Only a superuser can approve a sheet on upload.")
     rows = _read(upload)
     if not rows:
         raise SheetRejected(["The sheet is empty."])
@@ -170,6 +181,12 @@ def import_module(module_number: int, upload, user, request=None) -> ImportResul
             result.languages.add(code)
             if keys.source_hash(english) != keys.source_hash(known[key].english):
                 result.stale += 1
+            elif approve and _row.status != TranslationStatus.REVIEWED:
+                _row.status = TranslationStatus.REVIEWED
+                _row.reviewed_by = user
+                _row.reviewed_at = timezone.now()
+                _row.save(update_fields=["status", "reviewed_by", "reviewed_at", "updated_at"])
+                result.approved += 1
         audit(
             "translation.imported",
             actor=user,
@@ -177,5 +194,6 @@ def import_module(module_number: int, upload, user, request=None) -> ImportResul
             module=module_number,
             created=result.created,
             changed=result.changed,
+            approved=result.approved,
         )
     return result

@@ -26,7 +26,7 @@
     <form method="post" enctype="multipart/form-data">
       {% csrf_token %}
       {{ form.as_p }}
-      <button type="submit" class="button">Upload as drafts</button>
+      <button type="submit" class="button">Upload</button>
     </form>
   {% else %}
     <p>You can download sheets. Uploading needs the Translator permission.</p>
