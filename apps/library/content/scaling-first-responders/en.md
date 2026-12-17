@@ -2,7 +2,7 @@ title: Scaling community cyber first responders
 summary: For state cyber cells and CSR funders: what the model is, what it takes to run in a district, what safeguards it needs and what to measure before paying for more of it.
 ---
 > warn: Preliminary: data to follow
-> Outcome and cost data from the programme's batches have not been analysed yet. Every figure marked **[placeholder]** will be replaced with measured values and must not be quoted or used for budgeting.
+> Outcome figures for knowledge gain, completion and batch size below are measured from the programme's records (December 2026). Figures still marked **[placeholder]** need data not yet collected and must not be quoted or used for budgeting.
 
 ## Summary
 
@@ -19,7 +19,7 @@ Cybercrime police capacity will always be smaller than the number of people who 
 ## What a district needs
 
 - One coordinating institution and one named coordinator.
-- One mentor per batch of about **[placeholder]** learners.
+- One mentor per batch of about **70** learners (8 school and college batches, 28 to 141 each, December 2026).
 - A liaison officer at the cyber police station or cyber cell.
 - A room, a phone number for the institution and posters. No new software for the district.
 
@@ -36,8 +36,8 @@ Cybercrime police capacity will always be smaller than the number of people who 
 
 Certificates issued is an output. These are outcomes:
 
-- Knowledge gain on the same questions before and after training: **[placeholder]**
-- Completion rate from registration to certificate: **[placeholder]**
+- Knowledge gain on the same questions before and after training: **+36.7 points** on average (learners who sat the final exam, December 2026; the programme target is at least 25%)
+- Completion rate from registration to certificate: **94%** (842 certificates from 894 registrations, December 2026)
 - Certified responders still active after 6 and 12 months: **[placeholder]**
 - Time from discovery to first official report in assisted cases: **[placeholder]**
 - Cost per active responder per year: **[placeholder]**
