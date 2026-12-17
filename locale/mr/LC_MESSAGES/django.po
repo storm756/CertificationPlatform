@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ccfr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 01:47+0530\n"
+"POT-Creation-Date: 2026-12-17 13:11+0530\n"
 "PO-Revision-Date: 2026-11-13 21:00+0530\n"
 "Language-Team: CCFR translators (drafts pending review)\n"
 "Language: mr\n"
@@ -196,34 +196,34 @@ msgstr "अंतिम परीक्षा"
 msgid "Pre-test"
 msgstr "पूर्व-चाचणी"
 
-#: apps/assessments/marks_upload.py:166
+#: apps/assessments/marks_upload.py:163
 #, python-format
 msgid "“%(value)s” is not a number."
 msgstr "“%(value)s” ही संख्या नाही."
 
-#: apps/assessments/marks_upload.py:168
+#: apps/assessments/marks_upload.py:165
 #, python-format
 msgid "%(value)s is outside 0 to %(max)s."
 msgstr "%(value)s हे 0 ते %(max)s च्या बाहेर आहे."
 
-#: apps/assessments/marks_upload.py:173
+#: apps/assessments/marks_upload.py:170
 #, python-format
 msgid "%(value)s: use at most one decimal place."
 msgstr "%(value)s: जास्तीत जास्त एक दशांश स्थान वापरा."
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:180 apps/certificates/direct.py:94
+#: apps/assessments/marks_upload.py:177 apps/certificates/direct.py:94
 #, python-format
 msgid "The file is too large. Split it into files of up to %(n)s rows."
 msgstr ""
 "फाइल खूप मोठी आहे. ती जास्तीत जास्त %(n)s ओळींच्या फाइल्समध्ये विभागा."
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:185 apps/certificates/direct.py:99
+#: apps/assessments/marks_upload.py:182 apps/certificates/direct.py:99
 msgid "Save the file as CSV UTF-8 and upload it again."
 msgstr "फाइल CSV UTF-8 म्हणून सेव्ह करा आणि पुन्हा अपलोड करा."
 
-#: apps/assessments/marks_upload.py:201
+#: apps/assessments/marks_upload.py:198
 msgid ""
 "Use the template for this batch: it needs a “name” column and the test "
 "columns."
@@ -231,46 +231,48 @@ msgstr ""
 "या बॅचसाठीचा टेम्पलेट वापरा: त्यात “name” स्तंभ आणि चाचण्यांचे स्तंभ हवेत."
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:224
+#: apps/assessments/marks_upload.py:221
 #, python-format
 msgid "Up to %(n)s rows per file. Split the list and upload it in parts."
 msgstr ""
 "एका फाइलमध्ये जास्तीत जास्त %(n)s ओळी. यादी विभागून भागांमध्ये अपलोड करा."
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:228
+#: apps/assessments/marks_upload.py:225
 msgid "The file has no learners in it."
 msgstr "फाइलमध्ये कोणीही विद्यार्थी नाही."
 
-#: apps/assessments/marks_upload.py:248
+#: apps/assessments/marks_upload.py:245
 msgid "More than one learner has this name: pick one."
 msgstr "या नावाचे एकापेक्षा जास्त विद्यार्थी आहेत: एक निवडा."
 
-#: apps/assessments/marks_upload.py:250
+#: apps/assessments/marks_upload.py:247
 msgid "No learner in this batch has this name: pick one or skip."
 msgstr "या बॅचमध्ये या नावाचा कोणीही विद्यार्थी नाही: एक निवडा किंवा वगळा."
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:252
+#: apps/assessments/marks_upload.py:249
 msgid "No marks in this row."
 msgstr "या ओळीत गुण नाहीत."
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:267
+#: apps/assessments/marks_upload.py:264
 #, python-format
 msgid "Same learner as line %(line)s."
 msgstr "ओळ %(line)s मधील विद्यार्थीच."
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:271 apps/assessments/marks_upload.py:358
-msgid "Certificate already issued: nothing is changed."
-msgstr "प्रमाणपत्र आधीच जारी झाले आहे: काहीही बदललेले नाही."
+#: apps/assessments/marks_upload.py:270
+msgid ""
+"Certificate already issued: the marks are recorded, the certificate is not "
+"changed."
+msgstr "प्रमाणपत्र आधीच दिले आहे: गुण नोंदवले जातात, प्रमाणपत्र बदलत नाही."
 
-#: apps/assessments/marks_upload.py:275
+#: apps/assessments/marks_upload.py:274
 msgid "Pre-test already done: its mark is not used."
 msgstr "प्री-टेस्ट आधीच दिली आहे: तिचे गुण वापरले जात नाहीत."
 
-#: apps/assessments/marks_upload.py:278
+#: apps/assessments/marks_upload.py:277
 msgid ""
 "Email not verified: no certificate until it is. Fix it on the learner's "
 "page."
@@ -278,20 +280,20 @@ msgstr ""
 "ईमेल पडताळलेला नाही: तो पडताळेपर्यंत प्रमाणपत्र मिळणार नाही. "
 "विद्यार्थ्याच्या पानावर तो दुरुस्त करा."
 
-#: apps/assessments/marks_upload.py:281
+#: apps/assessments/marks_upload.py:280
 msgid "No marks left to add."
 msgstr "जोडण्यासाठी गुण उरलेले नाहीत."
 
-#: apps/assessments/marks_upload.py:383
+#: apps/assessments/marks_upload.py:379
 msgid "already done."
 msgstr "आधीच दिली आहे."
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:392
+#: apps/assessments/marks_upload.py:388
 msgid "this test has no questions yet."
 msgstr "या चाचणीत अजून प्रश्न नाहीत."
 
-#: apps/assessments/marks_upload.py:397
+#: apps/assessments/marks_upload.py:393
 msgid "this mark was already uploaded."
 msgstr "हे गुण आधीच अपलोड केले आहेत."
 
@@ -1577,7 +1579,7 @@ msgstr "निवडलेल्या आयटमचे सर्व अनु
 msgid "Only a superuser can approve."
 msgstr "फक्त सुपरयूजरच मंजूर करू शकतो."
 
-#: apps/publichelp/admin.py:25
+#: apps/publichelp/admin.py:28
 #, python-format
 msgid "%(n)d translations approved."
 msgstr "%(n)d अनुवाद मंजूर केले."
@@ -6139,13 +6141,13 @@ msgstr "लिंक तयार करा"
 msgid ""
 "Add marks from paper tests for learners already in this batch. They count "
 "like marks from online tests: the best mark counts, results update, and "
-"certificates follow the batch's usual rules. Learners with an issued "
-"certificate are never changed."
+"certificates follow the batch's usual rules. For learners who already have a"
+" certificate, the marks are recorded but the certificate is not changed."
 msgstr ""
-"या बॅचमधील विद्यार्थ्यांचे कागदी चाचण्यांचे गुण जोडा. ते ऑनलाइन चाचण्यांच्या"
-" गुणांसारखेच मोजले जातात: सर्वोत्तम गुण मोजले जातात, निकाल अद्ययावत होतात "
-"आणि प्रमाणपत्रे बॅचच्या नेहमीच्या नियमांनुसार मिळतात. प्रमाणपत्र जारी "
-"झालेल्या विद्यार्थ्यांमध्ये कधीही बदल केला जात नाही."
+"या बॅचमधील विद्यमान शिकणाऱ्यांसाठी कागदी परीक्षांचे गुण जोडा. ते ऑनलाइन "
+"परीक्षेच्या गुणांप्रमाणेच मोजले जातात: सर्वोत्तम गुण मोजला जातो, निकाल अपडेट"
+" होतात आणि प्रमाणपत्रे बॅचच्या नेहमीच्या नियमांनुसार मिळतात. ज्यांच्याकडे "
+"आधीच प्रमाणपत्र आहे, त्यांचे गुण नोंदवले जातात पण प्रमाणपत्र बदलत नाही."
 
 # draft: needs review
 #: templates/mentors/marks.html:16

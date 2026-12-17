@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ccfr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 01:47+0530\n"
+"POT-Creation-Date: 2026-12-17 13:11+0530\n"
 "PO-Revision-Date: 2026-11-13 21:00+0530\n"
 "Language-Team: CCFR translators (drafts pending review)\n"
 "Language: gu\n"
@@ -197,33 +197,33 @@ msgstr "અંતિમ પરીક્ષા"
 msgid "Pre-test"
 msgstr "પ્રી-ટેસ્ટ"
 
-#: apps/assessments/marks_upload.py:166
+#: apps/assessments/marks_upload.py:163
 #, python-format
 msgid "“%(value)s” is not a number."
 msgstr "“%(value)s” નંબર નથી."
 
-#: apps/assessments/marks_upload.py:168
+#: apps/assessments/marks_upload.py:165
 #, python-format
 msgid "%(value)s is outside 0 to %(max)s."
 msgstr "%(value)s 0 થી %(max)s ની બહાર છે."
 
-#: apps/assessments/marks_upload.py:173
+#: apps/assessments/marks_upload.py:170
 #, python-format
 msgid "%(value)s: use at most one decimal place."
 msgstr "%(value)s: વધુમાં વધુ એક દશાંશ અંક વાપરો."
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:180 apps/certificates/direct.py:94
+#: apps/assessments/marks_upload.py:177 apps/certificates/direct.py:94
 #, python-format
 msgid "The file is too large. Split it into files of up to %(n)s rows."
 msgstr "ફાઇલ બહુ મોટી છે. તેને વધુમાં વધુ %(n)s પંક્તિઓની ફાઇલોમાં વહેંચો."
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:185 apps/certificates/direct.py:99
+#: apps/assessments/marks_upload.py:182 apps/certificates/direct.py:99
 msgid "Save the file as CSV UTF-8 and upload it again."
 msgstr "ફાઇલને CSV UTF-8 તરીકે સેવ કરો અને ફરી અપલોડ કરો."
 
-#: apps/assessments/marks_upload.py:201
+#: apps/assessments/marks_upload.py:198
 msgid ""
 "Use the template for this batch: it needs a “name” column and the test "
 "columns."
@@ -231,45 +231,48 @@ msgstr ""
 "આ બેચ માટેનો ટેમ્પ્લેટ વાપરો: તેમાં “name” કૉલમ અને ટેસ્ટની કૉલમ જોઈએ."
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:224
+#: apps/assessments/marks_upload.py:221
 #, python-format
 msgid "Up to %(n)s rows per file. Split the list and upload it in parts."
 msgstr "એક ફાઇલમાં વધુમાં વધુ %(n)s પંક્તિઓ. યાદી વહેંચીને ભાગોમાં અપલોડ કરો."
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:228
+#: apps/assessments/marks_upload.py:225
 msgid "The file has no learners in it."
 msgstr "ફાઇલમાં કોઈ શીખનાર નથી."
 
-#: apps/assessments/marks_upload.py:248
+#: apps/assessments/marks_upload.py:245
 msgid "More than one learner has this name: pick one."
 msgstr "આ નામના એક કરતાં વધુ શીખનાર છે: એક પસંદ કરો."
 
-#: apps/assessments/marks_upload.py:250
+#: apps/assessments/marks_upload.py:247
 msgid "No learner in this batch has this name: pick one or skip."
 msgstr "આ બેચમાં આ નામનો કોઈ શીખનાર નથી: એક પસંદ કરો અથવા છોડી દો."
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:252
+#: apps/assessments/marks_upload.py:249
 msgid "No marks in this row."
 msgstr "આ પંક્તિમાં કોઈ ગુણ નથી."
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:267
+#: apps/assessments/marks_upload.py:264
 #, python-format
 msgid "Same learner as line %(line)s."
 msgstr "પંક્તિ %(line)s જેવો જ શીખનાર."
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:271 apps/assessments/marks_upload.py:358
-msgid "Certificate already issued: nothing is changed."
-msgstr "પ્રમાણપત્ર પહેલેથી જારી થઈ ગયું છે: કંઈ બદલાયું નથી."
+#: apps/assessments/marks_upload.py:270
+msgid ""
+"Certificate already issued: the marks are recorded, the certificate is not "
+"changed."
+msgstr ""
+"પ્રમાણપત્ર પહેલેથી જારી થયું છે: ગુણ નોંધાય છે, પ્રમાણપત્ર બદલાતું નથી."
 
-#: apps/assessments/marks_upload.py:275
+#: apps/assessments/marks_upload.py:274
 msgid "Pre-test already done: its mark is not used."
 msgstr "પ્રી-ટેસ્ટ પહેલેથી આપેલી છે: તેના ગુણ વપરાતા નથી."
 
-#: apps/assessments/marks_upload.py:278
+#: apps/assessments/marks_upload.py:277
 msgid ""
 "Email not verified: no certificate until it is. Fix it on the learner's "
 "page."
@@ -277,20 +280,20 @@ msgstr ""
 "ઈમેલ ચકાસાયેલો નથી: ચકાસણી થાય ત્યાં સુધી પ્રમાણપત્ર નહીં મળે. શીખનારના પેજ "
 "પર તેને સુધારો."
 
-#: apps/assessments/marks_upload.py:281
+#: apps/assessments/marks_upload.py:280
 msgid "No marks left to add."
 msgstr "ઉમેરવા માટે કોઈ ગુણ બાકી નથી."
 
-#: apps/assessments/marks_upload.py:383
+#: apps/assessments/marks_upload.py:379
 msgid "already done."
 msgstr "પહેલેથી આપેલી છે."
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:392
+#: apps/assessments/marks_upload.py:388
 msgid "this test has no questions yet."
 msgstr "આ ટેસ્ટમાં હજુ કોઈ પ્રશ્ન નથી."
 
-#: apps/assessments/marks_upload.py:397
+#: apps/assessments/marks_upload.py:393
 msgid "this mark was already uploaded."
 msgstr "આ ગુણ પહેલેથી અપલોડ થઈ ગયા છે."
 
@@ -1560,7 +1563,7 @@ msgstr "પસંદ કરેલી આઇટમના બધા અનુવ�
 msgid "Only a superuser can approve."
 msgstr "ફક્ત સુપરયુઝર જ મંજૂર કરી શકે છે."
 
-#: apps/publichelp/admin.py:25
+#: apps/publichelp/admin.py:28
 #, python-format
 msgid "%(n)d translations approved."
 msgstr "%(n)d અનુવાદ મંજૂર થયા."
@@ -6104,13 +6107,13 @@ msgstr "લિંક બનાવો"
 msgid ""
 "Add marks from paper tests for learners already in this batch. They count "
 "like marks from online tests: the best mark counts, results update, and "
-"certificates follow the batch's usual rules. Learners with an issued "
-"certificate are never changed."
+"certificates follow the batch's usual rules. For learners who already have a"
+" certificate, the marks are recorded but the certificate is not changed."
 msgstr ""
-"આ બેચમાં પહેલેથી હોય તેવા શીખનાર માટે કાગળની ટેસ્ટના ગુણ ઉમેરો. તે ઓનલાઇન "
-"ટેસ્ટના ગુણની જેમ ગણાય છે: શ્રેષ્ઠ ગુણ ગણાય છે, પરિણામ અપડેટ થાય છે, અને "
-"પ્રમાણપત્ર બેચના સામાન્ય નિયમો મુજબ મળે છે. જેમનું પ્રમાણપત્ર જારી થઈ ગયું "
-"હોય તેમને ક્યારેય બદલવામાં આવતા નથી."
+"આ બેચના હાલના શીખનારાઓ માટે કાગળની પરીક્ષાના ગુણ ઉમેરો. તે ઑનલાઇન પરીક્ષાના "
+"ગુણની જેમ જ ગણાય છે: શ્રેષ્ઠ ગુણ ગણાય છે, પરિણામ અપડેટ થાય છે અને પ્રમાણપત્ર"
+" બેચના સામાન્ય નિયમો મુજબ મળે છે. જેમની પાસે પહેલેથી પ્રમાણપત્ર છે, તેમના "
+"ગુણ નોંધાય છે પણ પ્રમાણપત્ર બદલાતું નથી."
 
 # draft: needs review
 #: templates/mentors/marks.html:16

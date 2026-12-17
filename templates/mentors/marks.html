@@ -8,7 +8,7 @@
   <p><a class="link" href="{% url 'mentor_batch' batch.pk %}">{% icon "arrow-left" "sm" %} {{ batch.code }} · {{ batch.name }}</a></p>
   <div>
     <h1>{% translate "Upload marks" %}</h1>
-    <p class="lede">{% translate "Add marks from paper tests for learners already in this batch. They count like marks from online tests: the best mark counts, results update, and certificates follow the batch's usual rules. Learners with an issued certificate are never changed." %}</p>
+    <p class="lede">{% translate "Add marks from paper tests for learners already in this batch. They count like marks from online tests: the best mark counts, results update, and certificates follow the batch's usual rules. For learners who already have a certificate, the marks are recorded but the certificate is not changed." %}</p>
   </div>
 
   {% if working %}
