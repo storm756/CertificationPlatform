@@ -172,7 +172,7 @@ class AttemptAdmin(ModelAdmin):
         "last_saved_at",
     )
     list_filter = ("status", "counted", "gate_breached", "source")
-    search_fields = ("user__email", "user__first_name", "user__last_name")
+    search_fields = ("user__email", "user__profile__certificate_name")
     readonly_fields = (
         "user",
         "assessment_target",

@@ -288,3 +288,13 @@ def test_staff_can_fix_an_unverified_email_but_not_a_verified_one(world, make_us
     url = reverse("mentor_learner_email", args=[verified.pk])
     assert mentor_client.post(url, {"email": "x@example.com"}).status_code == 403
     assert BatchMentor.objects.exists()
+
+
+def test_admin_attempt_search_by_name_works(world):
+    from django.contrib.admin.sites import site
+
+    from apps.assessments.models import Attempt
+
+    model_admin = site._registry[Attempt]
+    queryset, _ = model_admin.get_search_results(None, Attempt.objects.all(), "Asha")
+    list(queryset)  # raised FieldError before: the user model has no first/last name
