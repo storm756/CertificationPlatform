@@ -7406,3 +7406,68 @@ msgstr "कुल"
 # draft: needs review
 #~ msgid "Privacy"
 #~ msgstr "गोपनीयता"
+
+# draft: needs review
+#: apps/library/models.py:79
+msgid "Master the Trainer"
+msgstr "मास्टर द ट्रेनर"
+
+# draft: needs review
+#: apps/library/models.py:80
+msgid "First Responder & Awareness"
+msgstr "फर्स्ट रिस्पॉन्डर और जागरूकता"
+
+# draft: needs review
+#: apps/library/models.py:81
+msgid "Cyber Security Awareness Workshop"
+msgstr "साइबर सुरक्षा जागरूकता कार्यशाला"
+
+# draft: needs review
+#: apps/library/templates/library/programme.html:25
+msgid "person reached"
+msgid_plural "people reached"
+msgstr[0] "व्यक्ति तक पहुँचे"
+msgstr[1] "लोगों तक पहुँचे"
+
+# draft: needs review
+#: apps/library/templates/library/programme.html:25
+msgid "Counted at the events where attendance was recorded."
+msgstr "उन कार्यक्रमों से गिना गया, जहाँ उपस्थिति दर्ज की गई थी।"
+
+# draft: needs review
+#: apps/library/templates/library/programme.html:37
+#: apps/showcase/templates/showcase/_section.html:21
+#, python-format
+msgid "%(n)s person attended"
+msgid_plural "%(n)s people attended"
+msgstr[0] "%(n)s व्यक्ति शामिल हुआ"
+msgstr[1] "%(n)s लोग शामिल हुए"
+
+# draft: needs review
+#: apps/showcase/templates/showcase/_section.html:6 tests/test_showcase.py:53
+msgid "Out in the community"
+msgstr "समुदाय के बीच"
+
+# draft: needs review
+#: apps/showcase/templates/showcase/_section.html:7
+msgid "Where we've been"
+msgstr "हम कहाँ-कहाँ पहुँचे"
+
+# draft: needs review
+#: apps/showcase/templates/showcase/_section.html:8
+msgid ""
+"Schools, colleges and police stations where we have sat down with people and"
+" talked about staying safe online."
+msgstr ""
+"स्कूल, कॉलेज और पुलिस थाने, जहाँ हमने लोगों के साथ बैठकर ऑनलाइन सुरक्षित "
+"रहने पर बात की।"
+
+# draft: needs review
+#: apps/showcase/templates/showcase/_section.html:15
+msgid "In the press"
+msgstr "अख़बारों में"
+
+# draft: needs review
+#: apps/showcase/templates/showcase/_section.html:22
+msgid "Read more"
+msgstr "और पढ़ें"

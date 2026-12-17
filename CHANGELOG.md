@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-17: "Where we've been" on the homepage, and a Programme timeline
+
+- New `apps/showcase`: photo and press-clipping cards under the homepage hero, managed in the admin
+  in four languages. The Programme page's events become a vertical timeline with programme type,
+  venue, attendees and a "people reached" total. `manage.py load_showcase <folder>` loads the
+  December visits from a folder of photos (photos are not in the repo). Why: show where the
+  training has actually happened.
+- CI: the base-image pull retries three times and falls back to Docker Hub.
+
 ## 2026-12-16: Help finder and public advisories
 
 - New public pages in four languages: "What happened to you?" at /help/what-happened/ (12 incident

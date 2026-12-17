@@ -1,0 +1,68 @@
+/* Homepage "Where we've been". Default: a swipeable row. landing.js adds .is-pinned on wide screens. */
+.showcase { background: var(--bg); padding-block: clamp(2.75rem, 6vw, 4.5rem); }
+.showcase__head { margin-bottom: 1.5rem; }
+.showcase__head h2 { margin-bottom: .5rem; }
+.showcase__head > p:last-child { color: var(--ink-muted); font-size: 1.08rem; max-width: 40rem; }
+.showcase__track {
+  --edge-pad: max(var(--gutter), (100% - var(--content)) / 2);
+  list-style: none; margin: 0; padding: .75rem var(--edge-pad) 1.25rem; display: flex; gap: 1.25rem; align-items: stretch;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge-pad);
+  overscroll-behavior-x: contain; scrollbar-width: thin;
+}
+.showcase__bar { display: none; }
+.show-card {
+  flex: 0 0 min(82vw, 21rem); scroll-snap-align: start; display: flex; flex-direction: column; min-width: 0;
+  background: var(--surface); border: 2px solid var(--edge); border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: 5px 5px 0 var(--c);
+}
+.show-card:nth-child(4n+1) { --c: var(--mustard); }
+.show-card:nth-child(4n+2) { --c: var(--teal); }
+.show-card:nth-child(4n+3) { --c: var(--terracotta-light); }
+.show-card:nth-child(4n+4) { --c: var(--plum); }
+.show-card__photo { background: var(--bg-2); }
+.show-card__photo img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
+.show-card__body { display: grid; gap: .35rem; align-content: start; padding: .9rem 1.1rem 1.1rem; }
+.show-card__body p, .show-card__body h3 { margin: 0; }
+.show-card h3 { font-size: 1.18rem; line-height: 1.25; }
+.show-card__meta { font-size: .88rem; font-weight: 700; color: var(--teal-ink); }
+.show-card__caption { color: var(--ink-muted); font-size: .97rem; line-height: 1.45; }
+.show-card__count {
+  justify-self: start; margin-top: .25rem !important; padding: .2rem .75rem; border-radius: 999px;
+  border: 1px solid rgba(154, 111, 0, .35); background: rgba(255, 200, 61, .22); color: var(--ink); font-size: .88rem; font-weight: 600;
+}
+.show-card__link a { display: inline-flex; align-items: center; min-height: 48px; color: var(--teal-ink); font-weight: 600; text-underline-offset: .2em; }
+
+/* A clipping: paper, a strip of tape, a slight tilt. */
+.show-card--press {
+  position: relative; overflow: visible; margin-top: .5rem; padding: .9rem .9rem 0;
+  background: #fffdf6; border: 1px solid #e4dcc4; border-radius: .35rem;
+  box-shadow: 0 10px 24px -12px rgba(7, 26, 61, .4);
+  transform: rotate(-1.6deg);
+}
+.show-card--press:nth-child(even) { transform: rotate(1.4deg); }
+.show-card--press::before {
+  content: ""; position: absolute; z-index: 1; top: -.55rem; left: 50%; width: 5.5rem; height: 1.3rem;
+  transform: translateX(-50%) rotate(-3deg); background: rgba(255, 200, 61, .55);
+}
+.show-card--press .show-card__photo { background: #fff; border: 1px solid #eee6d0; }
+.show-card--press .show-card__photo img { object-fit: contain; }
+.show-card--press .show-card__body { padding-inline: .2rem; }
+.show-card__label { color: var(--terracotta); text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 700; }
+
+/* Pinned: the section is as tall as the distance to travel; the inner block sticks under the header. */
+.showcase.is-pinned { padding-block: 0; }
+.showcase.is-pinned .showcase__pin {
+  position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.showcase.is-pinned .showcase__track {
+  overflow: visible; scroll-snap-type: none; width: max-content; min-width: 100%; box-sizing: border-box;
+  --edge-pad: max(var(--gutter), (100vw - var(--content)) / 2);
+  will-change: transform; outline-offset: -4px;
+}
+.showcase.is-pinned .show-card { flex-basis: clamp(19rem, 27vw, 23rem); }
+.showcase.is-pinned .show-card__photo img { aspect-ratio: auto; height: clamp(10rem, 33vh, 17rem); }
+.showcase.is-pinned .showcase__bar {
+  display: block; width: min(16rem, 40%); height: 4px; margin: .5rem auto 0; border-radius: 4px; background: var(--line); overflow: hidden;
+}
+.showcase__bar i { display: block; height: 100%; background: var(--mustard); transform-origin: left; transform: scaleX(0); }

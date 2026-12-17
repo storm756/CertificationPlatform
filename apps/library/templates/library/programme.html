@@ -21,17 +21,29 @@
     <div class="shell section">
       <div class="section-title"><h2>{% translate "Engagements" %}</h2></div>
       {% if events %}
+        {% if reached %}
+          <p class="lib-reached"><strong>{{ reached }}</strong> <span>{% blocktranslate count n=reached %}person reached{% plural %}people reached{% endblocktranslate %}<small>{% translate "Counted at the events where attendance was recorded." %}</small></span></p>
+        {% endif %}
         <ol class="lib-timeline">
           {% for event, text in events %}
-            <li class="card">
+            <li>
               <time datetime="{{ event.held_on|date:'Y-m-d' }}">{{ event.held_on|date:"j F Y" }}</time>
-              <h3 lang="{{ text.language }}">{{ text.title }}</h3>
-              <div lang="{{ text.language }}">{{ text.note|linebreaks }}</div>
-              {% if event.photos.all %}
-                <div class="lib-photos">
-                  {% for photo in event.photos.all %}<img src="{% url 'engagement_photo' photo.pk %}" alt="{{ photo.caption }}" loading="lazy">{% endfor %}
-                </div>
-              {% endif %}
+              <article class="card">
+                {% if event.programme_type %}<p class="lib-type lib-type--{{ event.programme_type }}">{{ event.get_programme_type_display }}</p>{% endif %}
+                <h3 lang="{{ text.language }}">{{ text.title }}</h3>
+                {% if text.venue or event.attendees %}
+                  <ul class="lib-facts">
+                    {% if text.venue %}<li>{% icon "flag" "sm" %} <span lang="{{ text.language }}">{{ text.venue }}</span></li>{% endif %}
+                    {% if event.attendees %}<li>{% icon "users" "sm" %} <span>{% blocktranslate count n=event.attendees %}{{ n }} person attended{% plural %}{{ n }} people attended{% endblocktranslate %}</span></li>{% endif %}
+                  </ul>
+                {% endif %}
+                <div class="lib-note-text" lang="{{ text.language }}">{{ text.note|linebreaks }}</div>
+                {% if event.photos.all %}
+                  <div class="lib-photos">
+                    {% for photo in event.photos.all %}<img src="{% url 'engagement_photo' photo.pk %}" alt="{% if photo.caption %}{{ photo.caption }}{% else %}{{ text.title }}{% endif %}" loading="lazy" decoding="async">{% endfor %}
+                  </div>
+                {% endif %}
+              </article>
             </li>
           {% endfor %}
         </ol>

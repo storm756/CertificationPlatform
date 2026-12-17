@@ -969,3 +969,18 @@ mentors for their own batches, admins all). Plan and predicted bugs: `docs/plans
   rounds of 6 (the page carries on by itself); otherwise they wait in "Awaiting approval".
 * Staff may now correct a learner's email when it is not verified (before: direct learners
   only). A verified address still cannot be changed by staff.
+
+## 38. Homepage showcase and Programme timeline (17 Dec 2026)
+
+`apps/showcase` owns the homepage's "Where we've been" section: `ShowcaseItem` (photo or press
+clipping) with one `ShowcaseText` per language, rendered by the `{% showcase_section %}` tag and
+served by a view that only sends published images. Images are re-encoded without EXIF. On screens
+from 768px `landing.js` pins the section and turns vertical scroll into sideways movement; phones,
+reduced motion, short windows and no-JavaScript get a swipeable row.
+
+The Programme page's timeline is separate: `Engagement` gains `programme_type` and `attendees`,
+`EngagementText` gains `venue`, and the total is the sum of attendees of the published past events.
+Neither feature reads the other's rows, so the homepage section can be replaced on its own.
+
+`load_showcase <folder>` creates both sets of rows from `apps/showcase/content.py` and the photos
+in the folder. Rows it made before (`source_key`) are left alone, so it can be run again.

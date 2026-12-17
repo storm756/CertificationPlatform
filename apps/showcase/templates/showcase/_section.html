@@ -1,0 +1,30 @@
+{% load i18n static ccfr %}{% if cards %}
+<link rel="stylesheet" href="{% static 'showcase/showcase.css' %}">
+<section class="showcase" aria-labelledby="showcase-title" data-showcase>
+  <div class="showcase__pin" data-showcase-pin>
+    <header class="shell showcase__head">
+      <p class="eyebrow">{% translate "Out in the community" %}</p>
+      <h2 id="showcase-title">{% translate "Where we've been" %}</h2>
+      <p>{% translate "Schools, colleges and police stations where we have sat down with people and talked about staying safe online." %}</p>
+    </header>
+    <ul class="showcase__track" data-showcase-track tabindex="0" aria-labelledby="showcase-title">
+      {% for item, text in cards %}
+        <li class="show-card show-card--{{ item.kind }}" lang="{{ text.language }}">
+          <div class="show-card__photo"><img src="{% url 'showcase_image' item.pk %}" alt="{{ text.name }}" loading="lazy" decoding="async"></div>
+          <div class="show-card__body">
+            {% if item.kind == "press" %}<p class="show-card__label" lang="{{ language }}">{% translate "In the press" %}</p>{% endif %}
+            <h3>{{ text.name }}</h3>
+            {% if text.town or item.held_on %}
+              <p class="show-card__meta">{{ text.town }}{% if text.town and item.held_on %} <span aria-hidden="true">·</span> {% endif %}{% if item.held_on %}<time datetime="{{ item.held_on|date:'Y-m-d' }}">{{ item.held_on|date:"j F Y" }}</time>{% endif %}</p>
+            {% endif %}
+            {% if text.caption %}<p class="show-card__caption">{{ text.caption }}</p>{% endif %}
+            {% if item.attendees %}<p class="show-card__count" lang="{{ language }}">{% blocktranslate count n=item.attendees %}{{ n }} person attended{% plural %}{{ n }} people attended{% endblocktranslate %}</p>{% endif %}
+            {% if item.link %}<p class="show-card__link"><a href="{{ item.link }}" target="_blank" rel="noopener noreferrer" lang="{{ language }}">{% translate "Read more" %}</a></p>{% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="showcase__bar" aria-hidden="true"><i data-showcase-bar></i></div>
+  </div>
+</section>
+{% endif %}

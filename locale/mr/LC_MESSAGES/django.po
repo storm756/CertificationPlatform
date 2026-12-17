@@ -7409,3 +7409,68 @@ msgstr "एकूण"
 # draft: needs review
 #~ msgid "Privacy"
 #~ msgstr "गोपनीयता"
+
+# draft: needs review
+#: apps/library/models.py:79
+msgid "Master the Trainer"
+msgstr "मास्टर द ट्रेनर"
+
+# draft: needs review
+#: apps/library/models.py:80
+msgid "First Responder & Awareness"
+msgstr "फर्स्ट रिस्पॉन्डर आणि जनजागृती"
+
+# draft: needs review
+#: apps/library/models.py:81
+msgid "Cyber Security Awareness Workshop"
+msgstr "सायबर सुरक्षा जनजागृती कार्यशाळा"
+
+# draft: needs review
+#: apps/library/templates/library/programme.html:25
+msgid "person reached"
+msgid_plural "people reached"
+msgstr[0] "व्यक्तीपर्यंत पोहोचलो"
+msgstr[1] "लोकांपर्यंत पोहोचलो"
+
+# draft: needs review
+#: apps/library/templates/library/programme.html:25
+msgid "Counted at the events where attendance was recorded."
+msgstr "ज्या कार्यक्रमांत उपस्थिती नोंदवली होती, त्यांतून मोजले आहे."
+
+# draft: needs review
+#: apps/library/templates/library/programme.html:37
+#: apps/showcase/templates/showcase/_section.html:21
+#, python-format
+msgid "%(n)s person attended"
+msgid_plural "%(n)s people attended"
+msgstr[0] "%(n)s व्यक्ती सहभागी झाली"
+msgstr[1] "%(n)s लोक सहभागी झाले"
+
+# draft: needs review
+#: apps/showcase/templates/showcase/_section.html:6 tests/test_showcase.py:53
+msgid "Out in the community"
+msgstr "लोकांमध्ये"
+
+# draft: needs review
+#: apps/showcase/templates/showcase/_section.html:7
+msgid "Where we've been"
+msgstr "आम्ही कुठे कुठे पोहोचलो"
+
+# draft: needs review
+#: apps/showcase/templates/showcase/_section.html:8
+msgid ""
+"Schools, colleges and police stations where we have sat down with people and"
+" talked about staying safe online."
+msgstr ""
+"शाळा, महाविद्यालये आणि पोलीस ठाणी, जिथे आम्ही लोकांसोबत बसून ऑनलाइन सुरक्षित"
+" राहण्याबद्दल बोललो."
+
+# draft: needs review
+#: apps/showcase/templates/showcase/_section.html:15
+msgid "In the press"
+msgstr "वृत्तपत्रांत"
+
+# draft: needs review
+#: apps/showcase/templates/showcase/_section.html:22
+msgid "Read more"
+msgstr "आणखी वाचा"
