@@ -19,6 +19,7 @@ from decimal import Decimal, InvalidOperation
 from django.db import transaction
 from django.db.models import Max, Sum
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 
 from apps.accounts.models import User
 from apps.audit.services import audit
@@ -119,13 +120,10 @@ def template_csv(batch) -> str:
 
     cols = columns(batch)
     people = list(learners(batch))
-    issued = _issued([u.pk for u in people])
     buffer = io.StringIO()
     writer = csv.writer(buffer)
     writer.writerow(["name", "email", *[c.header for c in cols]])
     for user in people:
-        if user.pk in issued:
-            continue
         email = "" if is_placeholder_email(user.email) else user.email
         writer.writerow([user.profile.certificate_name, email, *[""] * len(cols)])
     return buffer.getvalue()
@@ -253,6 +251,11 @@ def _match(rows: list[Row], batch) -> None:
     check_learners(rows, batch)
 
 
+ALREADY_CERTIFIED = gettext_lazy(
+    "Certificate already issued: the marks are recorded, the certificate is not changed."
+)
+
+
 def check_learners(rows: list[Row], batch) -> None:
     """Row-level problems once the learner is known (also run after the picks on confirm)."""
     ids = [r.user_id for r in rows if r.user_id]
@@ -268,8 +271,8 @@ def check_learners(rows: list[Row], batch) -> None:
             continue
         seen[row.user_id] = row.line
         if row.user_id in issued:
-            row.skip = _("Certificate already issued: nothing is changed.")
-            continue
+            # Marks are still recorded (results, statistics); the certificate itself is fixed.
+            row.warnings.append(str(ALREADY_CERTIFIED))
         if PRETEST in row.marks and row.user_id in pretest_done:
             del row.marks[PRETEST]
             row.warnings.append(_("Pre-test already done: its mark is not used."))
@@ -354,9 +357,6 @@ def apply_marks(batch, rows: list[dict], cols: list[Column], actor, *, file_name
             if not uid or uid not in enrolled:
                 continue
             user = User.objects.select_for_update().get(pk=uid)
-            if _issued([uid]):
-                _skip(result, row["name"], "", _("Certificate already issued: nothing is changed."))
-                continue
             made = 0
             for key, raw in row["marks"].items():
                 column = by_key.get(key)

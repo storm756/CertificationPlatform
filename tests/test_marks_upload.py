@@ -120,7 +120,7 @@ def test_template_has_a_row_per_learner_and_the_maximum_in_each_header(
     assert rows[0][:2] == ["name", "email"]
     assert f"M1 Part A (/50) [p{parts[1][0].pk}]" in rows[0]
     assert "Final exam (/6) [final]" in rows[0] and "Pre-test (/4) [pretest]" in rows[0]
-    assert len(rows) == 2  # the learner with a certificate is left out
+    assert len(rows) == 3  # certified learners are listed too: their marks are recorded
 
 
 # --- the whole flow ------------------------------------------------------------------------------------
@@ -179,7 +179,9 @@ def test_the_higher_of_online_and_uploaded_counts(world, make_user, mentor_clien
     assert result.modules[0].parts[0].best_shown == D("90.0")
 
 
-def test_a_learner_with_an_issued_certificate_is_never_changed(world, make_user, mentor_client):
+def test_marks_are_recorded_but_an_issued_certificate_is_not_changed(
+    world, make_user, mentor_client
+):
     parts, batch = world
     learner = make_user(batch=batch)
     data = csv_for(batch, lambda n: passing_marks(parts))
@@ -188,9 +190,11 @@ def test_a_learner_with_an_issued_certificate_is_never_changed(world, make_user,
         pdf_path="x", pdf_sha256="0", status="issued", issued_at=timezone.now(),
     )  # fmt: skip
     response = upload(mentor_client, batch, data)
-    assert "Certificate already issued" in response.content.decode()
+    assert "the certificate is not changed" in response.content.decode()
     mentor_client.post(reverse("mentor_marks_confirm", args=[batch.pk]))
-    assert not Attempt.objects.filter(user=learner).exists()
+    assert Attempt.objects.filter(user=learner, source="upload").exists()
+    certificates = Certificate.objects.filter(user=learner)
+    assert certificates.count() == 1 and certificates.get().certificate_no == "X-2"
 
 
 def test_out_of_range_and_bad_marks_are_rejected_cell_by_cell(world, make_user, mentor_client):

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ccfr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 01:47+0530\n"
+"POT-Creation-Date: 2026-12-17 13:11+0530\n"
 "PO-Revision-Date: 2026-11-13 21:00+0530\n"
 "Language-Team: CCFR translators (drafts pending review)\n"
 "Language: hi\n"
@@ -197,33 +197,33 @@ msgstr "अंतिम परीक्षा"
 msgid "Pre-test"
 msgstr "प्री-टेस्ट"
 
-#: apps/assessments/marks_upload.py:166
+#: apps/assessments/marks_upload.py:163
 #, python-format
 msgid "“%(value)s” is not a number."
 msgstr "“%(value)s” कोई संख्या नहीं है।"
 
-#: apps/assessments/marks_upload.py:168
+#: apps/assessments/marks_upload.py:165
 #, python-format
 msgid "%(value)s is outside 0 to %(max)s."
 msgstr "%(value)s, 0 से %(max)s की सीमा से बाहर है।"
 
-#: apps/assessments/marks_upload.py:173
+#: apps/assessments/marks_upload.py:170
 #, python-format
 msgid "%(value)s: use at most one decimal place."
 msgstr "%(value)s: दशमलव के बाद अधिकतम एक अंक रखें।"
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:180 apps/certificates/direct.py:94
+#: apps/assessments/marks_upload.py:177 apps/certificates/direct.py:94
 #, python-format
 msgid "The file is too large. Split it into files of up to %(n)s rows."
 msgstr "फ़ाइल बहुत बड़ी है। इसे %(n)s पंक्तियों तक की फ़ाइलों में बाँटें।"
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:185 apps/certificates/direct.py:99
+#: apps/assessments/marks_upload.py:182 apps/certificates/direct.py:99
 msgid "Save the file as CSV UTF-8 and upload it again."
 msgstr "फ़ाइल को CSV UTF-8 के रूप में सहेजें और फिर से अपलोड करें।"
 
-#: apps/assessments/marks_upload.py:201
+#: apps/assessments/marks_upload.py:198
 msgid ""
 "Use the template for this batch: it needs a “name” column and the test "
 "columns."
@@ -232,46 +232,50 @@ msgstr ""
 "चाहिए।"
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:224
+#: apps/assessments/marks_upload.py:221
 #, python-format
 msgid "Up to %(n)s rows per file. Split the list and upload it in parts."
 msgstr ""
 "एक फ़ाइल में अधिकतम %(n)s पंक्तियाँ। सूची बाँटकर हिस्सों में अपलोड करें।"
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:228
+#: apps/assessments/marks_upload.py:225
 msgid "The file has no learners in it."
 msgstr "फ़ाइल में कोई शिक्षार्थी नहीं है।"
 
-#: apps/assessments/marks_upload.py:248
+#: apps/assessments/marks_upload.py:245
 msgid "More than one learner has this name: pick one."
 msgstr "इस नाम के एक से ज़्यादा शिक्षार्थी हैं: एक चुनें।"
 
-#: apps/assessments/marks_upload.py:250
+#: apps/assessments/marks_upload.py:247
 msgid "No learner in this batch has this name: pick one or skip."
 msgstr "इस बैच में इस नाम का कोई शिक्षार्थी नहीं है: एक चुनें या छोड़ दें।"
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:252
+#: apps/assessments/marks_upload.py:249
 msgid "No marks in this row."
 msgstr "इस पंक्ति में कोई अंक नहीं हैं।"
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:267
+#: apps/assessments/marks_upload.py:264
 #, python-format
 msgid "Same learner as line %(line)s."
 msgstr "पंक्ति %(line)s वाला ही शिक्षार्थी।"
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:271 apps/assessments/marks_upload.py:358
-msgid "Certificate already issued: nothing is changed."
-msgstr "प्रमाणपत्र पहले ही जारी हो चुका है: कुछ नहीं बदला जाएगा।"
+#: apps/assessments/marks_upload.py:270
+msgid ""
+"Certificate already issued: the marks are recorded, the certificate is not "
+"changed."
+msgstr ""
+"प्रमाणपत्र पहले ही जारी हो चुका है: अंक दर्ज किए जाते हैं, प्रमाणपत्र नहीं "
+"बदलता।"
 
-#: apps/assessments/marks_upload.py:275
+#: apps/assessments/marks_upload.py:274
 msgid "Pre-test already done: its mark is not used."
 msgstr "प्री-टेस्ट पहले ही हो चुका है: इसके अंक इस्तेमाल नहीं होंगे।"
 
-#: apps/assessments/marks_upload.py:278
+#: apps/assessments/marks_upload.py:277
 msgid ""
 "Email not verified: no certificate until it is. Fix it on the learner's "
 "page."
@@ -279,20 +283,20 @@ msgstr ""
 "ईमेल सत्यापित नहीं है: सत्यापित होने तक प्रमाणपत्र नहीं मिलेगा। शिक्षार्थी "
 "के पेज पर इसे ठीक करें।"
 
-#: apps/assessments/marks_upload.py:281
+#: apps/assessments/marks_upload.py:280
 msgid "No marks left to add."
 msgstr "जोड़ने के लिए कोई अंक नहीं बचे।"
 
-#: apps/assessments/marks_upload.py:383
+#: apps/assessments/marks_upload.py:379
 msgid "already done."
 msgstr "पहले ही हो चुका है।"
 
 # draft: needs review
-#: apps/assessments/marks_upload.py:392
+#: apps/assessments/marks_upload.py:388
 msgid "this test has no questions yet."
 msgstr "इस टेस्ट में अभी कोई प्रश्न नहीं है।"
 
-#: apps/assessments/marks_upload.py:397
+#: apps/assessments/marks_upload.py:393
 msgid "this mark was already uploaded."
 msgstr "यह अंक पहले ही अपलोड हो चुका है।"
 
@@ -1576,7 +1580,7 @@ msgstr "चुने गए आइटम के सभी अनुवाद स
 msgid "Only a superuser can approve."
 msgstr "केवल सुपरयूज़र ही स्वीकृत कर सकता है।"
 
-#: apps/publichelp/admin.py:25
+#: apps/publichelp/admin.py:28
 #, python-format
 msgid "%(n)d translations approved."
 msgstr "%(n)d अनुवाद स्वीकृत किए गए।"
@@ -6136,13 +6140,14 @@ msgstr "लिंक बनाएँ"
 msgid ""
 "Add marks from paper tests for learners already in this batch. They count "
 "like marks from online tests: the best mark counts, results update, and "
-"certificates follow the batch's usual rules. Learners with an issued "
-"certificate are never changed."
+"certificates follow the batch's usual rules. For learners who already have a"
+" certificate, the marks are recorded but the certificate is not changed."
 msgstr ""
-"इस बैच के शिक्षार्थियों के लिए काग़ज़ वाले टेस्ट के अंक जोड़ें। ये ऑनलाइन "
-"टेस्ट के अंकों की तरह गिने जाते हैं: सबसे अच्छा अंक गिना जाता है, नतीजे "
-"अपडेट होते हैं, और प्रमाणपत्र बैच के सामान्य नियमों के अनुसार मिलते हैं। "
-"जिनका प्रमाणपत्र जारी हो चुका है, उनमें कभी बदलाव नहीं होता।"
+"इस बैच के मौजूदा शिक्षार्थियों के लिए कागज़ी परीक्षाओं के अंक जोड़ें। ये "
+"ऑनलाइन परीक्षा के अंकों की तरह गिने जाते हैं: सबसे अच्छा अंक गिना जाता है, "
+"परिणाम अपडेट होते हैं, और प्रमाणपत्र बैच के सामान्य नियमों के अनुसार मिलते "
+"हैं। जिनके पास पहले से प्रमाणपत्र है, उनके अंक दर्ज होते हैं पर प्रमाणपत्र "
+"नहीं बदलता।"
 
 # draft: needs review
 #: templates/mentors/marks.html:16
