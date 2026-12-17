@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     "apps.publichelp",
     "apps.helpdesk",
     "apps.library",
+    "apps.showcase",
 ]
 
 MIDDLEWARE = [

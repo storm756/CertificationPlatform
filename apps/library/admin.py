@@ -34,7 +34,8 @@ class EngagementPhotoInline(StackedInline):
 
 @admin.register(Engagement)
 class EngagementAdmin(ModelAdmin):
-    list_display = ["__str__", "held_on", "is_published"]
+    list_display = ["__str__", "held_on", "programme_type", "attendees", "is_published"]
+    list_filter = ["programme_type", "is_published"]
     inlines = [EngagementTextInline, EngagementPhotoInline]
 
     def get_queryset(self, request):

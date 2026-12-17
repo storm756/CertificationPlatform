@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static i18n ccfr %}
+{% load static i18n ccfr showcase %}
 {% block head_title %}{{ PROGRAMME_NAME }} ({{ PROGRAMME_SHORT }}){% endblock %}
 {% block head_suffix %}{% endblock %}
 {% block meta_description %}{% blocktranslate with short=PROGRAMME_SHORT %}Become a Community Cyber First Responder. Learn, practise, assess and earn a verifiable {{ short }} certificate in English, Hindi, Marathi or Gujarati.{% endblocktranslate %}{% endblock %}
@@ -75,6 +75,8 @@
     </div>
     <div class="hero-trace" aria-hidden="true"><span></span><i></i><i></i></div>
   </section>
+
+  {% showcase_section %}
 
   <!-- FACTS -->
   <section class="facts" aria-label="{% translate 'Programme facts' %}">

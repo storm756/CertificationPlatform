@@ -56,6 +56,67 @@
     window.requestAnimationFrame(frame);
   });
 
+  // "Where we've been": on wide screens the section pins and scrolling down moves the cards
+  // sideways. Without JavaScript, on phones, with reduced motion, or when the cards don't fit the
+  // window's height, it stays an ordinary swipeable row.
+  $$("[data-showcase]").forEach(function (section) {
+    var pin = section.querySelector("[data-showcase-pin]");
+    var track = section.querySelector("[data-showcase-track]");
+    var bar = section.querySelector("[data-showcase-bar]");
+    if (!pin || !track || !window.matchMedia) { return; }
+    var wide = window.matchMedia("(min-width: 768px)");
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var distance = 0;
+    var queued = false;
+
+    function headerHeight() { return parseFloat(window.getComputedStyle(pin).top) || 0; }
+    function move() {
+      queued = false;
+      if (!distance) { return; }
+      var done = Math.min(Math.max(headerHeight() - section.getBoundingClientRect().top, 0), distance);
+      track.style.transform = "translate3d(" + -done + "px,0,0)";
+      if (bar) { bar.style.transform = "scaleX(" + done / distance + ")"; }
+    }
+    function measure() {
+      section.classList.remove("is-pinned");
+      section.style.height = "";
+      track.style.transform = "";
+      distance = 0;
+      if (!wide.matches || still.matches) { return; }
+      section.classList.add("is-pinned");
+      var content = 0;
+      $$(":scope > *", pin).forEach(function (el) {
+        var style = window.getComputedStyle(el);
+        content += el.offsetHeight + parseFloat(style.marginTop) + parseFloat(style.marginBottom);
+      });
+      var travel = track.scrollWidth - pin.clientWidth;
+      if (travel < 1 || content > pin.clientHeight) { section.classList.remove("is-pinned"); return; }
+      distance = travel;
+      track.scrollLeft = 0;
+      section.style.height = pin.offsetHeight + distance + "px";
+      move();
+    }
+    window.addEventListener("scroll", function () {
+      if (distance && !queued) { queued = true; window.requestAnimationFrame(move); }
+    }, { passive: true });
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+    [wide, still].forEach(function (query) {
+      if (query.addEventListener) { query.addEventListener("change", measure); }
+    });
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(measure); }
+    // A link reached with the keyboard is scrolled into view by moving the page.
+    track.addEventListener("focusin", function (e) {
+      var card = e.target.closest(".show-card");
+      if (!distance || !card) { return; }
+      pin.scrollLeft = 0;
+      var start = section.getBoundingClientRect().top + window.scrollY - headerHeight();
+      var x = card.offsetLeft - parseFloat(window.getComputedStyle(track).paddingLeft);
+      window.scrollTo(0, start + Math.min(Math.max(x, 0), distance));
+    });
+    measure();
+  });
+
   var faqs = $$("[data-faq] details");
   faqs.forEach(function (d) {
     d.addEventListener("toggle", function () {

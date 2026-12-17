@@ -157,10 +157,19 @@ jobs:
       - name: Images build
         run: |
           # Base images come from AWS's copy of the official Docker library, so a Docker Hub
-          # outage or rate limit on GitHub's runners cannot fail the build. Same images.
+          # outage or rate limit on GitHub's runners cannot fail the build. Same images. AWS has
+          # rate limits of its own, so: three tries, then Docker Hub.
+          pull() {
+            local ecr="public.ecr.aws/docker/library/$1"
+            for try in 1 2 3; do
+              if docker pull "$ecr"; then docker tag "$ecr" "$1"; return 0; fi
+              if [ "$try" -lt 3 ]; then sleep $((try * 10)); fi
+            done
+            echo "AWS copy of $1 unavailable, pulling from Docker Hub"
+            docker pull "$1"
+          }
           for img in python:3.12-slim postgres:17; do
-            docker pull "public.ecr.aws/docker/library/$img"
-            docker tag "public.ecr.aws/docker/library/$img" "$img"
+            pull "$img"
           done
           docker build -t csfr-web:ci .
           docker build -t csfr-backup:ci deploy/backup

@@ -75,11 +75,23 @@ def validate_not_future(value):
         raise ValidationError("Only events that have already happened can be published.")
 
 
+class ProgrammeType(models.TextChoices):
+    MASTER_TRAINER = "master_trainer", _("Master the Trainer")
+    FIRST_RESPONDER = "first_responder", _("First Responder & Awareness")
+    WORKSHOP = "workshop", _("Cyber Security Awareness Workshop")
+
+
 class Engagement(models.Model):
     """A past event on the Programme page."""
 
     held_on = models.DateField(validators=[validate_not_future])
+    programme_type = models.CharField(max_length=20, choices=ProgrammeType.choices, blank=True)
+    attendees = models.PositiveIntegerField(
+        null=True, blank=True, help_text="Leave empty if nobody counted."
+    )
     is_published = models.BooleanField(default=True)
+    # Set by load_showcase so a second run recognises its own rows.
+    source_key = models.CharField(max_length=80, unique=True, null=True, blank=True, editable=False)
 
     class Meta:
         ordering = ["-held_on", "-pk"]
@@ -93,6 +105,7 @@ class EngagementText(models.Model):
     engagement = models.ForeignKey(Engagement, models.CASCADE, related_name="texts")
     language = models.CharField(max_length=5, choices=settings.LANGUAGES)
     title = models.CharField(max_length=250)
+    venue = models.CharField(max_length=250, blank=True)
     note = models.TextField(
         "briefing note", help_text="No phone numbers, email addresses or future dates."
     )

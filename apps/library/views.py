@@ -103,7 +103,11 @@ def programme(request):
     return render(
         request,
         "library/programme.html",
-        {"stats": programme_stats(), "events": [(e, t) for e, t in rows if t]},
+        {
+            "stats": programme_stats(),
+            "events": [(e, t) for e, t in rows if t],
+            "reached": sum(e.attendees or 0 for e, t in rows if t),
+        },
     )
 
 
