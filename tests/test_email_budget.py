@@ -83,9 +83,12 @@ def test_purge_unverified_removes_only_stale_unverified_learners(make_user):
     from django.core.management import call_command
     from django.utils import timezone
 
-    from apps.accounts.models import User
+    from apps.accounts.models import ConsentRecord, User
 
     stale = make_user(verified=False)
+    ConsentRecord.objects.create(
+        user=stale, purpose="privacy_notice", notice_version="1", given=True
+    )
     fresh = make_user(verified=False)
     verified = make_user(verified=True)
     User.objects.filter(pk__in=[stale.pk, verified.pk]).update(

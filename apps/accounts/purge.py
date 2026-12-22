@@ -23,10 +23,33 @@ from .models import GuardianConsent, Role, User, UserStatus
 AUDIT_ACTION = "system.purge_unverified"
 
 
+def _keepers():
+    """Never purged: accounts staff added (no sign-up consent), or with marks or a certificate.
+
+    Only people who signed up themselves record the privacy-notice consent, so imported learners
+    and direct-certificate holders (placeholder emails, never verified) are never deleted.
+    """
+    from apps.assessments.models import Attempt
+    from apps.certificates.models import Certificate
+
+    from .models import ConsentRecord
+
+    self_registered = ConsentRecord.objects.filter(user=OuterRef("pk"), purpose="privacy_notice")
+    return (
+        ~Exists(self_registered)
+        | Exists(Certificate.objects.filter(user=OuterRef("pk")))
+        | Exists(Attempt.objects.filter(user=OuterRef("pk")))
+    )
+
+
 def unverified_stale(now):
     cutoff = now - timedelta(days=settings.UNVERIFIED_ACCOUNT_DAYS)
     verified = EmailAddress.objects.filter(user=OuterRef("pk"), verified=True)
-    return User.objects.filter(role=Role.LEARNER, created_at__lt=cutoff).exclude(Exists(verified))
+    return (
+        User.objects.filter(role=Role.LEARNER, created_at__lt=cutoff)
+        .exclude(Exists(verified))
+        .exclude(_keepers())
+    )
 
 
 def guardian_expired_stale(now):
@@ -41,7 +64,7 @@ def guardian_expired_stale(now):
     )
     return User.objects.filter(
         role=Role.LEARNER, status=UserStatus.PENDING_GUARDIAN, pk__in=stale_consents
-    )
+    ).exclude(_keepers())
 
 
 def _lock_verification_rows(user_ids):
