@@ -11,7 +11,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from apps.accounts import guardian, purge
-from apps.accounts.models import EmailLog, GuardianConsent, User, UserStatus
+from apps.accounts.models import ConsentRecord, EmailLog, GuardianConsent, User, UserStatus
 from apps.assessments import services
 from apps.assessments.models import Attempt, AttemptStatus
 
@@ -23,12 +23,21 @@ pytestmark = pytest.mark.django_db
 # --- the purge job must not delete a learner who verifies while it is running --------------------
 
 
+def signed_up(user):
+    """Only the public sign-up form records this; the purge only ever deletes such accounts."""
+    ConsentRecord.objects.get_or_create(
+        user=user, purpose="privacy_notice", defaults={"notice_version": "1", "given": True}
+    )
+
+
 def age(user, days):
+    signed_up(user)
     User.objects.filter(pk=user.pk).update(created_at=timezone.now() - timedelta(days=days))
 
 
 def pending_minor(make_user, link_sent_days_ago):
     user = make_user(status=UserStatus.PENDING_GUARDIAN, verified=True)
+    signed_up(user)
     raw = guardian.create_pending(user, "Guardian", "g@example.com")
     GuardianConsent.objects.filter(user=user).update(
         sent_at=timezone.now() - timedelta(days=link_sent_days_ago)
@@ -92,6 +101,24 @@ def test_the_purge_command_still_removes_the_stale_and_keeps_the_rest(make_user)
     call_command("purge_unverified")
     assert not User.objects.filter(pk=stale.pk).exists()
     assert User.objects.filter(pk=fresh.pk).exists()
+
+
+def test_the_purge_never_deletes_imported_learners_or_ones_with_marks(make_user, make_part):
+    imported = make_user(verified=False)  # added by staff: no sign-up consent, never verifies
+    User.objects.filter(pk=imported.pk).update(created_at=timezone.now() - timedelta(days=30))
+    with_marks = make_user(verified=False)
+    age(with_marks, 30)
+    services.start(with_marks, make_part())
+    stale = make_user(verified=False)
+    age(stale, 30)
+
+    counts = purge.purge_stale_accounts()
+
+    remaining = set(User.objects.values_list("pk", flat=True))
+    assert imported.pk in remaining
+    assert with_marks.pk in remaining
+    assert stale.pk not in remaining
+    assert counts["unverified"] == 1
 
 
 # --- a failed guardian resend keeps the old link -----------------------------------------------

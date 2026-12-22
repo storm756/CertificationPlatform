@@ -8,7 +8,7 @@ from django.core.management import call_command
 from django.utils import timezone
 
 from apps.accounts import guardian
-from apps.accounts.models import GuardianConsent, User, UserStatus
+from apps.accounts.models import ConsentRecord, GuardianConsent, User, UserStatus
 from apps.audit.models import AuditEvent
 from apps.core import periodic
 from apps.core.models import PeriodicRun
@@ -110,7 +110,14 @@ def test_run_periodic_loop_survives_a_failed_wake_up(monkeypatch, keep_test_conn
 # --- the purge job ------------------------------------------------------------------------
 
 
+def signed_up(user):
+    ConsentRecord.objects.get_or_create(
+        user=user, purpose="privacy_notice", defaults={"notice_version": "1", "given": True}
+    )
+
+
 def age(user, days):
+    signed_up(user)
     User.objects.filter(pk=user.pk).update(created_at=timezone.now() - timedelta(days=days))
 
 
@@ -129,6 +136,7 @@ def test_purge_removes_only_learners_unverified_after_seven_days(make_user):
 
 def make_pending_minor(make_user, link_sent_days_ago):
     user = make_user(status=UserStatus.PENDING_GUARDIAN)
+    signed_up(user)
     GuardianConsent.objects.create(
         user=user,
         guardian_name="Guardian",
