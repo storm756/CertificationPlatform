@@ -179,17 +179,3 @@ def test_no_gps_stamped_photo_is_listed():
         assert not any(name.endswith(stamped) for name in names)
 
 
-def test_programme_timeline_shows_type_venue_attendees_and_the_total(client, photo_folder):
-    load(photo_folder)
-    html = client.get(reverse("programme")).content.decode()
-    assert "<strong>566</strong>" in html
-    assert "people reached" in html
-    assert "Master the Trainer" in html
-    assert "Ramtek Police Station, Ramtek, District Nagpur" in html
-    assert "254 people attended" in html
-
-
-def test_hidden_events_do_not_count_towards_the_total(client, photo_folder):
-    load(photo_folder)
-    Engagement.objects.filter(source_key="nagpur-colleges").update(is_published=False)
-    assert "<strong>312</strong>" in client.get(reverse("programme")).content.decode()

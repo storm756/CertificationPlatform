@@ -155,14 +155,16 @@ def make_event(days_ago, published=True, title="Workshop at a college"):
     return event
 
 
-def test_programme_shows_only_published_past_events(client):
+def test_programme_page_no_longer_shows_the_timeline(client):
     make_event(10, title="Past event")
-    make_event(-10, title="Future event")
-    make_event(5, published=False, title="Hidden event")
     html = client.get(reverse("programme")).content.decode()
-    assert "Past event" in html
-    assert "Future event" not in html
-    assert "Hidden event" not in html
+    assert "Past event" not in html
+    assert "Learners registered" in html
+
+
+def test_the_menu_no_longer_links_the_programme_page(client):
+    html = client.get(reverse("home")).content.decode()
+    assert reverse("programme") not in html
 
 
 def test_admin_validation_refuses_a_future_date():
