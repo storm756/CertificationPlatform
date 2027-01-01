@@ -211,7 +211,7 @@ def test_gain_needs_ten_learners():
     assert stats.mean_gain([Decimal("20")] * 9 + [Decimal("30")]) == Decimal("21.0")
 
 
-def test_nav_links_to_both_pages(client):
+def test_nav_links_the_library_but_not_the_programme_page(client):
     html = client.get(reverse("help")).content.decode()
     assert 'href="/library/"' in html
-    assert 'href="/programme/"' in html
+    assert 'href="/programme/"' not in html
