@@ -177,5 +177,3 @@ def test_no_gps_stamped_photo_is_listed():
         "5.49.06 PM (1).jpeg",
     ]:
         assert not any(name.endswith(stamped) for name in names)
-
-
