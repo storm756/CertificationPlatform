@@ -78,6 +78,7 @@
 }
 
 /* Tools page */
+.ph-tools { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; }
 .ph-tool { max-width: 46rem; padding: 1.5rem; background: var(--surface); border: 2px solid var(--edge); border-radius: var(--r-md); box-shadow: 6px 6px 0 var(--teal); }
 .ph-tool__head { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; }
 .ph-tool__head h2 { margin: .2rem 0 0; }

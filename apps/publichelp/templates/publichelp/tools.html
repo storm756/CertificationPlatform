@@ -7,7 +7,7 @@
   <main id="main" tabindex="-1">
     {% translate "Open source" as eyebrow %}{% translate "Free tools" as title %}{% translate "Tools built in the programme, free for anyone to use, study and improve." as lede %}
     {% include "public/_band.html" %}
-    <div class="shell section">
+    <div class="shell section ph-tools">
       <article class="ph-tool">
         <div class="ph-tool__head">
           <img src="{% static 'publichelp/art/message.svg' %}" alt="" width="72" height="72">
@@ -24,6 +24,23 @@
         </ul>
         <p class="ph-tool__note">{% translate "This is a prototype. It can be wrong: when in doubt, do not click links, never share an OTP or PIN, and call 1930 if money is lost." %}</p>
         <p><a class="btn btn-primary" href="{{ cyvach_repo }}" rel="noopener">{% translate "Get CyVach on GitHub" %} {% icon "arrow" "" "icon-arrow" %}</a></p>
+      </article>
+      <article class="ph-tool">
+        <div class="ph-tool__head">
+          <img src="{% static 'publichelp/art/mask.svg' %}" alt="" width="72" height="72">
+          <div>
+            <span class="ph-tag">{% translate "Partner project" %}</span>
+            <h2>TrustTrace</h2>
+            <p class="ph-tool__sub">{% translate "Checks for fake news, images, videos and audio" %}</p>
+          </div>
+        </div>
+        <p>{% translate "TrustTrace helps you check whether a news story, photo, video or voice recording has been faked or edited, including deepfakes. You can open a case and have the content analysed." %}</p>
+        <ul class="ph-tool__facts">
+          <li>{% translate "Works in the browser on phone or computer" %}</li>
+          <li>{% translate "A research project by students of our institute" %}</li>
+        </ul>
+        <p class="ph-tool__note">{% translate "TrustTrace is a separate website with its own privacy rules. Do not upload private photos or documents you do not want to share." %}</p>
+        <p><a class="btn btn-primary" href="{{ trusttrace_url }}" target="_blank" rel="noopener">{% translate "Open TrustTrace" %} {% icon "arrow" "" "icon-arrow" %}</a></p>
       </article>
     </div>
   </main>

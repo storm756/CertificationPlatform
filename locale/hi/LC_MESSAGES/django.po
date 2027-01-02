@@ -7404,10 +7404,6 @@ msgid "Total"
 msgstr "कुल"
 
 # draft: needs review
-#~ msgid "Privacy"
-#~ msgstr "गोपनीयता"
-
-# draft: needs review
 #: apps/library/models.py:79
 msgid "Master the Trainer"
 msgstr "मास्टर द ट्रेनर"
@@ -7471,3 +7467,45 @@ msgstr "अख़बारों में"
 #: apps/showcase/templates/showcase/_section.html:22
 msgid "Read more"
 msgstr "और पढ़ें"
+
+#: apps/publichelp/templates/publichelp/tools.html
+msgid "Partner project"
+msgstr "साझेदार प्रोजेक्ट"
+
+#: apps/publichelp/templates/publichelp/tools.html
+msgid "Checks for fake news, images, videos and audio"
+msgstr "फ़र्ज़ी ख़बर, फ़ोटो, वीडियो और ऑडियो की जाँच"
+
+#: apps/publichelp/templates/publichelp/tools.html
+msgid ""
+"TrustTrace helps you check whether a news story, photo, video or voice "
+"recording has been faked or edited, including deepfakes. You can open a case"
+" and have the content analysed."
+msgstr ""
+"TrustTrace से आप जाँच सकते हैं कि कोई ख़बर, फ़ोटो, वीडियो या आवाज़ की "
+"रिकॉर्डिंग नकली या एडिट की गई है या नहीं, डीपफ़ेक समेत। आप एक केस खोलकर "
+"सामग्री की जाँच करवा सकते हैं।"
+
+#: apps/publichelp/templates/publichelp/tools.html
+msgid "Works in the browser on phone or computer"
+msgstr "फ़ोन या कंप्यूटर के ब्राउज़र में चलता है"
+
+#: apps/publichelp/templates/publichelp/tools.html
+msgid "A research project by students of our institute"
+msgstr "हमारे संस्थान के छात्रों का एक शोध प्रोजेक्ट"
+
+#: apps/publichelp/templates/publichelp/tools.html
+msgid ""
+"TrustTrace is a separate website with its own privacy rules. Do not upload "
+"private photos or documents you do not want to share."
+msgstr ""
+"TrustTrace एक अलग वेबसाइट है जिसके अपने निजता नियम हैं। ऐसी निजी फ़ोटो या "
+"दस्तावेज़ अपलोड न करें जिन्हें आप साझा नहीं करना चाहते।"
+
+#: apps/publichelp/templates/publichelp/tools.html
+msgid "Open TrustTrace"
+msgstr "TrustTrace खोलें"
+
+# draft: needs review
+#~ msgid "Privacy"
+#~ msgstr "गोपनीयता"
