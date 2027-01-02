@@ -98,17 +98,9 @@ def past_engagements():
 
 
 def programme(request):
-    events = past_engagements().prefetch_related("texts", "photos")
-    rows = [(event, pick_text(event.texts.all())) for event in events]
-    return render(
-        request,
-        "library/programme.html",
-        {
-            "stats": programme_stats(),
-            "events": [(e, t) for e, t in rows if t],
-            "reached": sum(e.attendees or 0 for e, t in rows if t),
-        },
-    )
+    # The engagements timeline was removed from the public site (Jan 2027); the records and
+    # their admin stay, so it can come back without re-entering anything.
+    return render(request, "library/programme.html", {"stats": programme_stats()})
 
 
 def engagement_photo(request, pk):
