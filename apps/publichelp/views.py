@@ -180,7 +180,8 @@ def _cached_png(text) -> bytes:
 
 
 CYVACH_REPO = "https://github.com/storm756/CyVach---Offline-SMS-Fraud-Shield"
-TRUSTTRACE_URL = "https://trusttrace.net.in/"  # sends X-Frame-Options: DENY, so linked, not embedded
+# trusttrace.net.in sends X-Frame-Options: DENY, so it is linked, not embedded.
+TRUSTTRACE_URL = "https://trusttrace.net.in/"
 
 
 def tools(request):
