@@ -180,8 +180,10 @@ def _cached_png(text) -> bytes:
 
 
 CYVACH_REPO = "https://github.com/storm756/CyVach---Offline-SMS-Fraud-Shield"
+TRUSTTRACE_URL = "https://trusttrace.net.in/"  # sends X-Frame-Options: DENY, so linked, not embedded
 
 
 def tools(request):
     """Free tools from the programme (objective 5.2: the open-source prototype)."""
-    return render(request, "publichelp/tools.html", {"cyvach_repo": CYVACH_REPO})
+    context = {"cyvach_repo": CYVACH_REPO, "trusttrace_url": TRUSTTRACE_URL}
+    return render(request, "publichelp/tools.html", context)

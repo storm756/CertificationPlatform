@@ -219,6 +219,7 @@ def test_tools_page_opens_and_links_to_cyvach(client, lang):
     response = get(client, reverse("tools"), lang)
     assert response.status_code == 200
     assert views.CYVACH_REPO in response.content.decode()
+    assert views.TRUSTTRACE_URL in response.content.decode()
 
 
 def _run_action(user, queryset):
